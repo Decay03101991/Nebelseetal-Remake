@@ -1,168 +1,173 @@
 {
-  "_zweck": "Die Ressourcenleiste im Kopf: elf Felder als eigener Streifen. T08 (12.11.2026): festes Raster - jede Zelle gleich breit, Name klein oben, Zahl gross rechtsbuendig unten, Rate rechts oben (faellt unter 100 px Zellbreite weg). Zustaende: normal, kritisch (Bestand 0), Unterdeckung (Verbrauch groesser als Ertrag).",
-  "_entscheidung": "T08 (Daniel: »ganz schrecklich«, »total haesslich, der stil ist jetzt komplett weg«). Design: Claude Opus 5.5, Antwort auf Auftrag 5, nachgerechnet in docs/design/PRUEFUNG_CLAUDE_AUFTRAG5_20261112.md (9 von 9 Kontrasten, Raster-Arithmetik exakt). BEFUND vorher (gemessen): Leiste 1446 x 34 px, elf Felder als Text, und sie SHRUMPFT NICHT - bei 1200 px Fenster fehlten rechts zwei bis drei Felder. NEU: Zellbreite folgt dem Fenster (Formel in `main.leiste_raster`), die Rate weicht statt der Zahl, unter 62 px weichen zuerst Punkte, Pferde, Siedler.",
-  "_warum_keine_symbole": "Die frueheren Symbolbilder waren in Daniels Fenster (1920x1080 bei 125 Prozent) 0 von 9 erkennbar (Bogen C06/C07: »Leider zu klein und kaum zu erkennen«). Ein gezeichnetes Zeichen braucht Groesse, eine Beschriftung nicht. Deshalb Name plus Zahl als Text und kein Emoji - Emoji haengen an der Schrift des Rechners.",
-  "_regel": "Namen, Reihenfolge und Rechenquelle stehen NUR hier: `main.leiste_felder()` liest sie, `main.leistenwert()` rechnet den Wert, `main.leisten_rate()` die Rate, `main.leiste_raster()` und `main.leiste_layout()` rechnen die Zellen (ohne Tk, damit pruefbar).",
-  "_offen_namensfarbe": "Der Name steht in #b8862e (Rahmengold des Handbuchs, Claude Teil 1.2). Unser Skin-Gold #FFCC33 waere die Alternative - Kontrast 12,77 statt 5,94 auf der Leiste. Die Wahl ist Daniels Entscheidung; umgestellt wird sie hier in `farben.name`, ohne Codeaenderung.",
-  "hoehe": 34,
-  "band": {
-    "_zweck": "9-Slice-Band (Claude Teil B1): zwei Endstuecke 16 x 34 px und eine Mittelkachel 64 x 34 px, die nur WIEDERHOLT, nie gedehnt wird. Das Layout haengt nicht am Bild: fehlt die Datei, ist das Band eine glatte Flaeche in `farben.grund` mit der Goldlinie unten - kein Pixel verschiebt sich.",
-    "datei": "",
-    "endstueck_breite": 16,
-    "kachel_breite": 64,
-    "kachel_hoehe": 34,
-    "_zweck_enden": "Die zwei Endstuecke (B12, 18.11.2026): Pfade unter ende_links und ende_rechts. Ist eine Datei eingetragen und vorhanden, zeichnet sie das Endstueck (auf 16 x 34 eingepasst, nie verzerrt); ist das Feld leer oder die Datei weg, bleibt die gezeichnete Flaeche mit Goldrand und Goldraute stehen. Kein Pixel verschiebt sich, die Ansicht stirbt nicht an einem fehlenden Bild.",
-    "ende_links": "",
-    "ende_rechts": ""
+ "_zweck": "Die Ressourcenleiste im Kopf: elf Felder als eigener Streifen. T08 (12.11.2026): festes Raster - jede Zelle gleich breit, Name klein oben, Zahl gross rechtsbuendig unten, Rate rechts oben (faellt unter 100 px Zellbreite weg). Zustaende: normal, kritisch (Bestand 0), Unterdeckung (Verbrauch groesser als Ertrag).",
+ "_entscheidung": "T08 (Daniel: »ganz schrecklich«, »total haesslich, der stil ist jetzt komplett weg«). Design: Claude Opus 5.5, Antwort auf Auftrag 5, nachgerechnet in docs/design/PRUEFUNG_CLAUDE_AUFTRAG5_20261112.md (9 von 9 Kontrasten, Raster-Arithmetik exakt). BEFUND vorher (gemessen): Leiste 1446 x 34 px, elf Felder als Text, und sie SHRUMPFT NICHT - bei 1200 px Fenster fehlten rechts zwei bis drei Felder. NEU: Zellbreite folgt dem Fenster (Formel in `main.leiste_raster`), die Rate weicht statt der Zahl, unter 62 px weichen zuerst Punkte, Pferde, Siedler.",
+ "_warum_keine_symbole": "Die frueheren Symbolbilder waren in Daniels Fenster (1920x1080 bei 125 Prozent) 0 von 9 erkennbar (Bogen C06/C07: »Leider zu klein und kaum zu erkennen«). Ein gezeichnetes Zeichen braucht Groesse, eine Beschriftung nicht. Deshalb Name plus Zahl als Text und kein Emoji - Emoji haengen an der Schrift des Rechners.",
+ "_regel": "Namen, Reihenfolge und Rechenquelle stehen NUR hier: `main.leiste_felder()` liest sie, `main.leistenwert()` rechnet den Wert, `main.leisten_rate()` die Rate, `main.leiste_raster()` und `main.leiste_layout()` rechnen die Zellen (ohne Tk, damit pruefbar).",
+ "_offen_namensfarbe": "Der Name steht in #b8862e (Rahmengold des Handbuchs, Claude Teil 1.2). Unser Skin-Gold #FFCC33 waere die Alternative - Kontrast 12,77 statt 5,94 auf der Leiste. Die Wahl ist Daniels Entscheidung; umgestellt wird sie hier in `farben.name`, ohne Codeaenderung.",
+ "hoehe": 34,
+ "band": {
+  "_zweck": "9-Slice-Band (Claude Teil B1): zwei Endstuecke 16 x 34 px und eine Mittelkachel 64 x 34 px, die nur WIEDERHOLT, nie gedehnt wird. Das Layout haengt nicht am Bild: fehlt die Datei, ist das Band eine glatte Flaeche in `farben.grund` mit der Goldlinie unten - kein Pixel verschiebt sich.",
+  "datei": "",
+  "endstueck_breite": 16,
+  "kachel_breite": 64,
+  "kachel_hoehe": 34,
+  "_zweck_enden": "Die zwei Endstuecke (B12, 18.11.2026): Pfade unter ende_links und ende_rechts. Ist eine Datei eingetragen und vorhanden, zeichnet sie das Endstueck (auf 16 x 34 eingepasst, nie verzerrt); ist das Feld leer oder die Datei weg, bleibt die gezeichnete Flaeche mit Goldrand und Goldraute stehen. Kein Pixel verschiebt sich, die Ansicht stirbt nicht an einem fehlenden Bild.",
+  "ende_links": "",
+  "ende_rechts": "",
+  "_herkunft": "01.12.2026: die gelieferte EINE Datei bar_res_elements.png (1536x864) ist mit tools/meshy_baender.py in linkes Ende, Mittelkachel und rechtes Ende geschnitten (assets/meshy_20261130/baender/). Eingetragen sind die drei Pfade NICHT: die Wachen test_ressourcenleiste und test_ressourcenleiste_t08 halten fest, dass die Leiste GEZEICHNET wird (kein Bild auf der Flaeche, feste Teilezahl). Das ist eine Entscheidung von Daniel, nicht des Einbaus."
+ },
+ "farben": {
+  "_zweck": "Farben der Leiste aus Handbuch Teil 1.2. Alle Pflichtkontraste nachgerechnet (Pruefdokument Abschnitt 2): Zahl 15,13, Name 5,94, Warnung 8,36, Erfolg 11,45. Die Flaeche fuer den frueheren Zustand kritisch ist am 12.11.2026 entfallen (Register 490).",
+  "grund": "#1a0a09",
+  "name": "#b8862e",
+  "zahl": "#F2E3BF",
+  "warnung": "#ff8a70",
+  "erfolg": "#a5d67a",
+  "trenner": "#b8862e",
+  "gold": "#FFCC33",
+  "linie_unten": "#b8862e"
+ },
+ "masse": {
+  "_zweck": "Alle Masse in PIXELN (Claude Teil A/C: die Schriftgroessen sind Pixelgroessen, nicht Punkte). Die Zellbreite haengt nur an der Leistenbreite, nie am Text.",
+  "endstueck": 16,
+  "zelle_max": 132,
+  "zelle_min": 62,
+  "zelle_soll": 127,
+  "rate_min": 100,
+  "trenner": 1,
+  "pad": 6,
+  "schrift_name": 10,
+  "schrift_zahl": 15,
+  "schrift_rate": 10,
+  "plus_zelle": 28,
+  "zeile_name": 9,
+  "zeile_zahl": 23,
+  "trenner_oben": 7,
+  "trenner_unten": 27,
+  "linie_y": 33,
+  "ausblenden": [
+   "punkte",
+   "pferde",
+   "siedler"
+  ]
+ },
+ "felder": [
+  {
+   "schluessel": "siedler",
+   "name": "Siedler",
+   "quelle": "bevoelkerung"
   },
-  "farben": {
-    "_zweck": "Farben der Leiste aus Handbuch Teil 1.2. Alle Pflichtkontraste nachgerechnet (Pruefdokument Abschnitt 2): Zahl 15,13, Name 5,94, Warnung 8,36, Erfolg 11,45. Die Flaeche fuer den frueheren Zustand kritisch ist am 12.11.2026 entfallen (Register 490).",
-    "grund": "#1a0a09",
-    "name": "#b8862e",
-    "zahl": "#F2E3BF",
-    "warnung": "#ff8a70",
-    "erfolg": "#a5d67a",
-    "trenner": "#b8862e",
-    "gold": "#FFCC33",
-    "linie_unten": "#b8862e"
+  {
+   "schluessel": "nahrung",
+   "name": "Nahrung",
+   "quelle": "nahrung"
   },
-  "masse": {
-    "_zweck": "Alle Masse in PIXELN (Claude Teil A/C: die Schriftgroessen sind Pixelgroessen, nicht Punkte). Die Zellbreite haengt nur an der Leistenbreite, nie am Text.",
-    "endstueck": 16,
-    "zelle_max": 132,
-    "zelle_min": 62,
-    "zelle_soll": 127,
-    "rate_min": 100,
-    "trenner": 1,
-    "pad": 6,
-    "schrift_name": 10,
-    "schrift_zahl": 15,
-    "schrift_rate": 10,
-    "plus_zelle": 28,
-    "zeile_name": 9,
-    "zeile_zahl": 23,
-    "trenner_oben": 7,
-    "trenner_unten": 27,
-    "linie_y": 33,
-    "ausblenden": ["punkte", "pferde", "siedler"]
+  {
+   "schluessel": "holz",
+   "name": "Holz",
+   "quelle": "holz"
   },
-  "felder": [
-    {
-      "schluessel": "siedler",
-      "name": "Siedler",
-      "quelle": "bevoelkerung"
-    },
-    {
-      "schluessel": "nahrung",
-      "name": "Nahrung",
-      "quelle": "nahrung"
-    },
-    {
-      "schluessel": "holz",
-      "name": "Holz",
-      "quelle": "holz"
-    },
-    {
-      "schluessel": "stein",
-      "name": "Stein",
-      "quelle": "stein"
-    },
-    {
-      "schluessel": "metall",
-      "name": "Metall",
-      "quelle": "metall"
-    },
-    {
-      "schluessel": "gold",
-      "name": "Gold",
-      "quelle": "gold"
-    },
-    {
-      "schluessel": "mana",
-      "name": "Mana",
-      "quelle": "mana"
-    },
-    {
-      "schluessel": "wolle",
-      "name": "Wolle",
-      "quelle": "wolle"
-    },
-    {
-      "schluessel": "leder",
-      "name": "Leder",
-      "quelle": "leder"
-    },
-    {
-      "schluessel": "pferde",
-      "name": "Pferde",
-      "quelle": "pferde"
-    },
-    {
-      "schluessel": "punkte",
-      "name": "Punkte",
-      "quelle": "punkte"
-    }
-  ],
-  "_altes_bild": {
-    "_zweck": "Das gemalte Leistenbild der C2-Lieferung (Register 119/121). Es wird seit T2 NICHT mehr gezeichnet - es hat acht Felder, und Wolle und Leder fehlen darin. Die Datei bleibt im Projekt, damit die Lieferung nicht verloren geht; die alten Rechenwege (`leisten_zusammensetzen`, `_leisten_stuecke`) bleiben als Rueckfall im Code.",
-    "_quelle": "archiv/eingaben/20261102_c2_designs/ressourcenleiste/ressourcenleiste.png (1440x140 RGBA) und LIEFERUNG.md der C2-Lieferung: Reihenfolge Siedler, Nahrung, Holz, Stein, Erz, Gold, Mana, Kelch; Zahlenfeld-Mittelpunkte in Pixeln bei 1440x140.",
-    "datei": "assets/icons/leiste/ressourcenleiste.png",
-    "breite": 1440,
-    "hoehe": 140,
-    "kachel_halbbreite": 55,
-    "skala_max": 1.5,
-    "luecke_max": 1.35,
-    "rest_auffuellen": "kacheln",
-    "skala_hart": 1.75,
-    "felder": [
-      {
-        "schluessel": "siedler",
-        "x": 184,
-        "y": 105,
-        "quelle": "bevoelkerung"
-      },
-      {
-        "schluessel": "nahrung",
-        "x": 342,
-        "y": 105,
-        "quelle": "nahrung"
-      },
-      {
-        "schluessel": "holz",
-        "x": 494,
-        "y": 105,
-        "quelle": "holz"
-      },
-      {
-        "schluessel": "stein",
-        "x": 646,
-        "y": 105,
-        "quelle": "stein"
-      },
-      {
-        "schluessel": "erz",
-        "x": 799,
-        "y": 105,
-        "quelle": "metall"
-      },
-      {
-        "schluessel": "gold",
-        "x": 957,
-        "y": 105,
-        "quelle": "gold"
-      },
-      {
-        "schluessel": "mana",
-        "x": 1110,
-        "y": 105,
-        "quelle": "mana"
-      },
-      {
-        "schluessel": "punkte",
-        "x": 1264,
-        "y": 105,
-        "quelle": "punkte"
-      }
-    ]
+  {
+   "schluessel": "stein",
+   "name": "Stein",
+   "quelle": "stein"
+  },
+  {
+   "schluessel": "metall",
+   "name": "Metall",
+   "quelle": "metall"
+  },
+  {
+   "schluessel": "gold",
+   "name": "Gold",
+   "quelle": "gold"
+  },
+  {
+   "schluessel": "mana",
+   "name": "Mana",
+   "quelle": "mana"
+  },
+  {
+   "schluessel": "wolle",
+   "name": "Wolle",
+   "quelle": "wolle"
+  },
+  {
+   "schluessel": "leder",
+   "name": "Leder",
+   "quelle": "leder"
+  },
+  {
+   "schluessel": "pferde",
+   "name": "Pferde",
+   "quelle": "pferde"
+  },
+  {
+   "schluessel": "punkte",
+   "name": "Punkte",
+   "quelle": "punkte"
   }
+ ],
+ "_altes_bild": {
+  "_zweck": "Das gemalte Leistenbild der C2-Lieferung (Register 119/121). Es wird seit T2 NICHT mehr gezeichnet - es hat acht Felder, und Wolle und Leder fehlen darin. Die Datei bleibt im Projekt, damit die Lieferung nicht verloren geht; die alten Rechenwege (`leisten_zusammensetzen`, `_leisten_stuecke`) bleiben als Rueckfall im Code.",
+  "_quelle": "archiv/eingaben/20261102_c2_designs/ressourcenleiste/ressourcenleiste.png (1440x140 RGBA) und LIEFERUNG.md der C2-Lieferung: Reihenfolge Siedler, Nahrung, Holz, Stein, Erz, Gold, Mana, Kelch; Zahlenfeld-Mittelpunkte in Pixeln bei 1440x140.",
+  "datei": "assets/icons/leiste/ressourcenleiste.png",
+  "breite": 1440,
+  "hoehe": 140,
+  "kachel_halbbreite": 55,
+  "skala_max": 1.5,
+  "luecke_max": 1.35,
+  "rest_auffuellen": "kacheln",
+  "skala_hart": 1.75,
+  "felder": [
+   {
+    "schluessel": "siedler",
+    "x": 184,
+    "y": 105,
+    "quelle": "bevoelkerung"
+   },
+   {
+    "schluessel": "nahrung",
+    "x": 342,
+    "y": 105,
+    "quelle": "nahrung"
+   },
+   {
+    "schluessel": "holz",
+    "x": 494,
+    "y": 105,
+    "quelle": "holz"
+   },
+   {
+    "schluessel": "stein",
+    "x": 646,
+    "y": 105,
+    "quelle": "stein"
+   },
+   {
+    "schluessel": "erz",
+    "x": 799,
+    "y": 105,
+    "quelle": "metall"
+   },
+   {
+    "schluessel": "gold",
+    "x": 957,
+    "y": 105,
+    "quelle": "gold"
+   },
+   {
+    "schluessel": "mana",
+    "x": 1110,
+    "y": 105,
+    "quelle": "mana"
+   },
+   {
+    "schluessel": "punkte",
+    "x": 1264,
+    "y": 105,
+    "quelle": "punkte"
+   }
+  ]
+ }
 }

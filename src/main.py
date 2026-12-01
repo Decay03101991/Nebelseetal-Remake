@@ -9336,7 +9336,16 @@ class NebelseetalApp:
             return None                                               # dann bleibt es beim Text
 
     def _menue_icon(self, punkt: str, px: int = 20):
-        """Das gerahmte Gebaeude-Icon eines Menuepunkts (None fuer Weltpunkte ohne Gebaeude)."""
+        """Das Symbol eines Menuepunkts (None, wenn es keins gibt).
+
+        Meshy-Lieferung 01.12.2026: fuer neun Menuepunkte gibt es gemalte Symbole
+        (`icon_menu_*`). Sie haben Vorrang; sonst bleibt es beim gerahmten Gebaeude-Icon.
+        """
+        _neu = meshy_designs.menue_icon(str(punkt), "")
+        if _neu:
+            _bild = self._motivbild_skaliert(_neu, int(px), "_menue_cache")
+            if _bild is not None:
+                return _bild
         return self._optik_bild(MENU_GEBAEUDE.get(punkt), px, None, "kachel")
 
     def _kasten_label(self, text: str, schrift=None, farbe=None, breite: int = None,
@@ -9654,7 +9663,13 @@ class NebelseetalApp:
         Datendatei - Daniel stellt beide Wege ohne Codeaenderung.
         """
         werte = e or {}
-        if hintergrund_optik.pfad_gebaeude(str(kennung)):                  # 1:1-Bild vorhanden
+        _fraktion = ""
+        try:
+            _fraktion = self._siedlungs_fraktion()                          # fuer die Stadtkulisse
+        except Exception:
+            _fraktion = ""
+        if (hintergrund_optik.pfad_stadtkulisse(_fraktion, str(kennung))    # 1:1-Bild vorhanden
+                or hintergrund_optik.pfad_gebaeude(str(kennung))):
             return (float(werte.get("abdunkeln_prozent_1zu1") or 0.0),
                     float(werte.get("weichzeichnen_px_1zu1") or 0.0))
         return (float(werte.get("abdunkeln_prozent") or 0.0),
@@ -9733,7 +9748,15 @@ class NebelseetalApp:
         # alte Weg (gedeckt, hochskaliert) bleibt fuer die kleinen 538x222-Baender der uebrigen
         # Gebaeude, weil deren Hochskalierung eine eigene, offene Entscheidung ist.
         try:                                                               # 1:1-Weg zuerst
-            pfad = hintergrund_optik.pfad_gebaeude(str(gebaeude_id))
+            # Meshy-Stadtkulissen (01.12.2026): Volk x Gebaeudekategorie, 1142 x 1120 wie die
+            # Panoramen. Steht eine bereit, gilt sie; sonst der alte Weg (drei Elfen-Gebaeude).
+            _fraktion = ""
+            try:
+                _fraktion = self._siedlungs_fraktion()
+            except Exception:
+                _fraktion = ""
+            pfad = (hintergrund_optik.pfad_stadtkulisse(_fraktion, str(gebaeude_id))
+                    or hintergrund_optik.pfad_gebaeude(str(gebaeude_id)))
             if pfad:                                                       # geliefertes Bild da
                 roh = hintergrund_optik.ausschnitt(pfad, int(breite), int(hoehe),
                                                   float(abdunkeln), float(weich))
@@ -18157,7 +18180,10 @@ class NebelseetalApp:
             _angezeigt += 1
             frame = tk.Frame(self.content, bg=self.skin["panel"])
             frame.pack(fill=tk.X, padx=10, pady=2)
-            _bild = self._lade_icon(UNIT_ICONS.get(key, ""))
+            # Meshy-Lieferung 01.12.2026: fuenf Voelker haben eigene Einheitenbilder (Nachlauf).
+            # Ist keins da (Menschen), gilt das neutrale Bild - `einheiten_icon` prueft das selbst.
+            _volk = str(getattr(self.state, "spieler_fraktion", "") or "")
+            _bild = self._lade_icon(meshy_designs.einheiten_icon(key, UNIT_ICONS.get(key, ""), _volk))
             if _bild is not None:
                 tk.Label(frame, image=_bild, bg=self.skin["panel"]).pack(side=tk.LEFT, padx=5)
             tk.Label(frame, text=u.name, fg=self.skin["text"], bg=self.skin["panel"], width=15, anchor=tk.W).pack(side=tk.LEFT, padx=5)

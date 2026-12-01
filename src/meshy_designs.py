@@ -89,12 +89,27 @@ def ware_icon(name: str, alt: str = "") -> str:
     return _pfad("waren", "icon_goods_" + stamm(name)) or alt
 
 
+# Die 25 Fraktions-Einheiten (Nachlauf) tragen im Dateinamen ein ANDERES Volkskuerzel als die
+# Fraktionsnamen des Spiels: zwergisch -> zwerg, Trolle -> troll, Ghule -> ghul, Gnome -> gnome.
+VOLK_PRAEFIX = {"zwergisch": "zwerg", "elfisch": "elfisch", "Trolle": "troll", "Ghule": "ghul",
+                "Gnome": "gnome"}
+
+
 def einheiten_icon(name: str, alt: str = "", volk: str = "") -> str:
-    """Einheitenbild; mit `volk` die Fraktions-Fassung (icon_unit_zwerg_…), sonst die neutrale."""
+    """Einheitenbild; mit `volk` die Fraktions-Fassung (icon_unit_zwerg_…), sonst die neutrale.
+
+    Fehlt die Fraktionsfassung (z. B. fuer die Menschen, die im Nachlauf keine bekommen haben),
+    kommt die neutrale zurueck - nie ein erfundenes Bild.
+    """
     if not aktiv("einheiten"):
         return alt
     name = ALIASE.get(str(name), name)
-    teil = stamm(volk) + "_" if volk else ""
+    praefix = VOLK_PRAEFIX.get(str(volk or "").strip(), "")
+    if praefix:
+        treffer = _pfad("einheiten_fraktion", "icon_unit_" + praefix + "_" + stamm(name))
+        if treffer:
+            return treffer
+    teil = ""
     return _pfad("einheiten" if not volk else "einheiten_fraktion", "icon_unit_" + teil + stamm(name)) or alt
 
 
@@ -106,6 +121,33 @@ def wappen(fraktion: str, alt: str = "") -> str:
     if not stamm_volk:
         return alt
     return _pfad("wappen", "crest_" + stamm_volk) or alt
+
+
+# Menuepunkte des Spiels -> Motiv der gelieferten icon_menu_*-Reihe. Nur die Punkte, fuer die es ein
+# Bild gibt; alles andere behaelt sein bisheriges Symbol (kein Bild erfunden).
+MENUE = {
+    "Übersicht": "overview",
+    "Uebersicht": "overview",
+    "Siedlung": "settlement",
+    "Lager": "settlement",
+    "Dorfzentrum": "village_centre",
+    "Kaserne": "barracks",
+    "Marktplatz": "market",
+    "Gilde": "guild",
+    "Portal": "portal",
+    "Diplomatie": "diplomacy",
+    "Forschung": "research",
+}
+
+
+def menue_icon(punkt: str, alt: str = "") -> str:
+    """Menue-Icon zu einem Menuepunkt - '' wenn keins geliefert oder der Schalter aus ist."""
+    if not aktiv("menue"):
+        return alt
+    motiv = MENUE.get(str(punkt or ""))
+    if not motiv:
+        return alt
+    return _pfad("menue", "icon_menu_" + motiv) or alt
 
 
 def kachel_textur(art: str) -> str:

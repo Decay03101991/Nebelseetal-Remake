@@ -49,6 +49,73 @@ GEBAEUDE = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Meshy-Stadtkulissen (Lieferung 30.11./01.12.2026): 6 Voelker x 5 Kategorien
+# ---------------------------------------------------------------------------
+# Die Zuordnung Gebaeude -> Kategorie steht in `data/stadt_kulissen.json` (VORSCHLAG, von Daniel
+# aenderbar). Hier wird nur gelesen und der Pfad gebaut.
+STADT_ORDNER = os.path.join("assets", "meshy_20261130", "stadt")
+KULISSEN_ORDNER = os.path.join("data", "stadt_kulissen.json")
+_KULISSEN_CACHE = {}
+
+
+def _kulissen() -> dict:
+    """Die Zuordnungsdatei, einmal gelesen. Fehlt sie, gibt es keine Kulissen (kein Fehler)."""
+    if "daten" in _KULISSEN_CACHE:
+        return _KULISSEN_CACHE["daten"]
+    try:
+        import json
+        with open(os.path.join(projektwurzel(), KULISSEN_ORDNER), encoding="utf-8") as f:
+            daten = json.load(f)
+    except (OSError, ValueError):
+        daten = {}
+    _KULISSEN_CACHE["daten"] = daten if isinstance(daten, dict) else {}
+    return _KULISSEN_CACHE["daten"]
+
+
+def pfad_stadtkulisse(fraktion: str, gebaeude_id: str) -> Optional[str]:
+    """Bilddatei der Siedlungskulisse fuer Volk und Gebaeude - None, wenn keine da ist.
+
+    Die Kacheln sind 1142 x 1120 wie die Panoramen; gezeigt wird derselbe mittige 1:1-Ausschnitt
+    (F-44/F-45, Daniel 12.11.2026). Ohne Schalter (`data/meshy_designs.json`, Kategorie `stadt`)
+    kommt None zurueck und die Ansicht bleibt, wie sie war.
+    """
+    try:
+        import meshy_designs
+    except Exception:                                   # Modul fehlt (alter Stand)
+        return None
+    if not meshy_designs.aktiv("stadt"):
+        return None
+    daten = _kulissen()
+    volk = (daten.get("voelker") or {}).get(str(fraktion or "").strip())
+    if volk is None:                                    # Schreibweise pruefen (Trolle/Ghule/Gnome)
+        for kennung, wert in (daten.get("voelker") or {}).items():
+            if kennung.lower() == str(fraktion or "").strip().lower():
+                volk = wert
+                break
+    kategorie = (daten.get("zuordnung") or {}).get(str(gebaeude_id or "").strip().lower())
+    if not volk or not kategorie:
+        return None
+    voll = os.path.join(projektwurzel(), STADT_ORDNER, "bg_town_%s_%s.png" % (volk, kategorie))
+    return voll if os.path.isfile(voll) else None
+
+
+def pfad_ladebild(fraktion: str) -> Optional[str]:
+    """Ladebildschirm eines Volkes (bg_loading_<volk>.png) - None, wenn keins da ist."""
+    try:
+        import meshy_designs
+    except Exception:
+        return None
+    if not meshy_designs.aktiv("ladebilder"):
+        return None
+    stamm = meshy_designs.FRAKTIONEN.get(str(fraktion or "").strip())
+    if not stamm:
+        return None
+    voll = os.path.join(projektwurzel(), "assets", "meshy_20261130", "ladebilder",
+                        "bg_loading_%s.png" % stamm)
+    return voll if os.path.isfile(voll) else None
+
+
 def projektwurzel() -> str:
     """Der Projektordner (zwei Ebenen ueber dieser Datei: src/ -> Wurzel)."""
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

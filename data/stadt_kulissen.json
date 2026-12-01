@@ -1,0 +1,43 @@
+{
+ "stand": "2026-12-01",
+ "zweck": "Zuordnung der gelieferten Meshy-Stadtkulissen (6 Voelker x 5 Gebaeudekategorien, je 1142x1120) zu den 20 Gebaeuden aus data/buildings.json. EINE Stelle - wer die Zuordnung aendert, muss keinen Code anfassen.",
+ "quelle": "assets/meshy_20261130/stadt/bg_town_<volk>_<kategorie>.png, abgeleitet mit tools/meshy_aufbereiten.py aus den 1024er-Mastern (archiv/eingaben/20261130_meshy_bildassets/masters/).",
+ "urteil": "VORSCHLAG: der Auftrag nennt nur fuenf Kategorien (town_center, warehouse, barracks, workshop, temple) fuer 20 Gebaeude. Die Zuordnung unten ist die naheliegende; Daniel kann jede Zeile aendern.",
+ "kategorien": {
+  "town_center": "Dorfzentrum, Rathaus, Marktplatz - die Mitte der Siedlung",
+  "warehouse": "Lager und Vorratshaltung",
+  "barracks": "Ausbildung und Verteidigung",
+  "workshop": "Werkstaetten (Holz, Erz, Stoff, Wagen)",
+  "temple": "Glaube, Forschung, Heilung"
+ },
+ "zuordnung": {
+  "lager": "town_center",
+  "haus": "town_center",
+  "kriegerakademie": "barracks",
+  "verteidigungswall": "barracks",
+  "diebesgilde": "barracks",
+  "schmiede": "workshop",
+  "bogenbauer": "workshop",
+  "naehstube": "workshop",
+  "stellmacher": "workshop",
+  "holzfaeller": "workshop",
+  "steinmetz": "workshop",
+  "erzmine": "workshop",
+  "goldmine": "workshop",
+  "farm": "warehouse",
+  "rinderfarm": "warehouse",
+  "schafszucht": "warehouse",
+  "pferdezucht": "warehouse",
+  "jaeger": "warehouse",
+  "tempel": "temple",
+  "bibliothek": "temple"
+ },
+ "voelker": {
+  "menschlich": "menschlich",
+  "zwergisch": "zwergisch",
+  "elfisch": "elfisch",
+  "Trolle": "trolle",
+  "Ghule": "ghule",
+  "Gnome": "gnome"
+ }
+}

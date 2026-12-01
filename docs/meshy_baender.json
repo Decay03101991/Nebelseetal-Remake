@@ -1,0 +1,182 @@
+[
+ {
+  "datei": "head_menschlich.png",
+  "master": [
+   1536,
+   864
+  ],
+  "band": [
+   0,
+   228,
+   1536,
+   590
+  ],
+  "bandhoehe_master": 362,
+  "ziel": [
+   780,
+   150
+  ]
+ },
+ {
+  "datei": "head_zwergisch.png",
+  "master": [
+   1536,
+   864
+  ],
+  "band": [
+   0,
+   223,
+   1536,
+   608
+  ],
+  "bandhoehe_master": 385,
+  "ziel": [
+   780,
+   150
+  ]
+ },
+ {
+  "datei": "head_elfisch.png",
+  "master": [
+   1536,
+   864
+  ],
+  "band": [
+   0,
+   248,
+   1536,
+   588
+  ],
+  "bandhoehe_master": 340,
+  "ziel": [
+   780,
+   150
+  ]
+ },
+ {
+  "datei": "head_trolle.png",
+  "master": [
+   1536,
+   864
+  ],
+  "band": [
+   0,
+   92,
+   1536,
+   686
+  ],
+  "bandhoehe_master": 594,
+  "ziel": [
+   780,
+   150
+  ]
+ },
+ {
+  "datei": "head_ghule.png",
+  "master": [
+   1536,
+   864
+  ],
+  "band": [
+   0,
+   256,
+   1536,
+   534
+  ],
+  "bandhoehe_master": 278,
+  "ziel": [
+   780,
+   150
+  ]
+ },
+ {
+  "datei": "head_gnome.png",
+  "master": [
+   1536,
+   864
+  ],
+  "band": [
+   0,
+   263,
+   1536,
+   562
+  ],
+  "bandhoehe_master": 299,
+  "ziel": [
+   780,
+   150
+  ]
+ },
+ {
+  "datei": "band_header_neutral.png",
+  "master": [
+   1536,
+   864
+  ],
+  "band": [
+   0,
+   256,
+   1536,
+   552
+  ],
+  "bandhoehe_master": 296,
+  "ziel": [
+   780,
+   150
+  ]
+ },
+ {
+  "datei": "bar_res_left.png",
+  "aus": "bar_res_elements.png",
+  "band": [
+   0,
+   343,
+   1536,
+   505
+  ],
+  "quelle": [
+   92,
+   162
+  ],
+  "ziel": [
+   16,
+   34
+  ]
+ },
+ {
+  "datei": "bar_res_middle.png",
+  "aus": "bar_res_elements.png",
+  "band": [
+   0,
+   343,
+   1536,
+   505
+  ],
+  "quelle": [
+   1352,
+   162
+  ],
+  "ziel": [
+   64,
+   34
+  ]
+ },
+ {
+  "datei": "bar_res_right.png",
+  "aus": "bar_res_elements.png",
+  "band": [
+   0,
+   343,
+   1536,
+   505
+  ],
+  "quelle": [
+   92,
+   162
+  ],
+  "ziel": [
+   16,
+   34
+  ]
+ }
+]
