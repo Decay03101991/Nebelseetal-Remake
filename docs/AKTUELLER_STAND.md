@@ -1,3 +1,28 @@
+# STAND 01.12.2026, 14:35 - V_0.0.5 mit den neuen Designs auf GitHub (Register 687/688)
+
+**Kopf:** `git log -1` ist maßgeblich; Stand `9acb659`, Tag `v_0.0.5`. **Online ist jetzt V_0.0.5**
+(V_0.0.4 abgelöst, alte EXE gesichert). **Sammellauf: 241 von 241 grün, 0 rot, 2 ausgesetzt**,
+243 Dateien, 12.556 Prüfungen, 0 Fehler, 1002 s (`docs/audits/sammellauf_20261201_1400.log`).
+
+## Was diese Sitzung gebaut hat
+
+1. **Meshy-Designs im Spiel:** 18 Waren- und 28 Einheitenbilder (Gauner trägt das Gauklerbild), sieben
+   Geländekacheln als Textur statt gemalter Fläche — auf die Spielfarbe aus `data/gelaende.json`
+   gerechnet (±1 Stufe) und nahtlos (Kantenunterschied 0,88 bis 1,32 des normalen Nachbarunterschieds).
+2. **Schalter `data/meshy_designs.json`** je Kategorie; aus = altes Bild. Wappen bleiben aus (grauer
+   gemalter Grund, bei 40 px nicht lesbar), Stadt/Titel/Lade/Kopfbänder noch nicht eingebaut.
+3. **Release V_0.0.5:** EXE 87.121.728 Byte, Quell-ZIP 195.184.626 Byte, beide Anhänge per API
+   nachgelesen und in der Größe gleich der lokalen Datei.
+
+## Was als Nächstes ansteht
+
+1. **Sechs Wappen** brauchen eine bessere Vorlage (transparent, bei 40 px lesbar).
+2. **Stadt-Kulissen, Titel, Lade, Kopfbänder** einbauen (Ableitungen liegen im Archiv).
+3. **Ressourcenleiste** auf drei Stücke schneiden — Entscheidung von Daniel.
+4. **Claudes Zeichner-Fassung 3** ist weiter nicht nachgerechnet (Übergabe 19.11., Abschnitt 4).
+
+---
+
 # STAND 01.12.2026, 01:35 - Meshy-Lieferung gesichtet und abgelegt, DeepSeek-Export geräumt (Register 681)
 
 **Kopf:** maßgeblich ist `git log -1`. Sitzung `01.12.26_V_0.0.5_Session_03` (online V_0.0.4,
