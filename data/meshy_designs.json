@@ -7,7 +7,7 @@
  "kategorien": {
   "waren": true,
   "einheiten": true,
-  "wappen": false,
+  "wappen": true,
   "marker": false,
   "kacheln": true,
   "stadt": false,
@@ -18,8 +18,8 @@
   "marker": "Die Marker sind Silhouetten fuer 20 bis 50 px; ob sie den Kontrast auf allen sieben Gelaendearten halten, ist nicht gemessen. Eigener Schritt mit Messung.",
   "stadt": "Stadt-Kulissen sind 30 Vollbilder; der Einbau braucht Bildschirmfotos von Daniel, damit die Ruhezone im unteren Drittel stimmt.",
   "titel": "Titel- und Ladebilder haengen am Startbildschirm, der auf Daniels Bildschirmfoto wartet (Platzhalter in index.html).",
-  "kopfbänder": "Die Kopfbänder muessen bei 691 bis 1037 px Breite tragen; Ornamente an den Enden sind ungeprueft.",
-  "wappen": "Gemessen am 01.12.2026: alle sechs crest_*-Bilder haben einen gemalten grauen Grund (kein Flaeche, Randanteil 0,16 bis 0,26 - Freistellen greift nicht), und bei 40 px Anzeigegroesse ist kein Motiv mehr erkennbar (Sichtpruefung docs/wappen_vergleich_20261201.png). Die handgeschnittenen Wappen bleiben deshalb."
+  "kopfbänder": "Die Kopfbänder muessen bei 691 bis 1037 px Breite tragen; Ornamente an den Enden sind ungeprueft."
  },
- "kacheln_hinweis": "Eingeschaltet am 01.12.2026. Die sieben Kacheln sind auf die Spiel-Farben aus data/gelaende.json gerechnet (Mittelwert +-1 Stufe) und nahtlos (Kantenunterschied 0,88 bis 1,32 des normalen Nachbarunterschieds) - Zahlen in docs/meshy_kacheln.json, Werkzeug tools/meshy_kacheln_naht.py."
+ "kacheln_hinweis": "Eingeschaltet am 01.12.2026. Die sieben Kacheln sind auf die Spiel-Farben aus data/gelaende.json gerechnet (Mittelwert +-1 Stufe) und nahtlos (Kantenunterschied 0,88 bis 1,32 des normalen Nachbarunterschieds) - Zahlen in docs/meshy_kacheln.json, Werkzeug tools/meshy_kacheln_naht.py.",
+ "wappen_hinweis": "Eingeschaltet am 01.12.2026, aber NICHT auf der Weltkarte (F-100: dort ist das Abzeichen entfernt, die Fraktion erkennt man an der Burg). Die crest_*-Bilder sind freigestellt (Grund weg, Motiv beschnitten auf 980 bis 1103 px, dann 128 px) und stehen im Detailpanel bei 64 px - bei 19 bis 40 px waeren sie nur Farbflecken. Werkzeug: tools/meshy_wappen_frei.py, Messung: docs/meshy_wappen.json, Vergleich: docs/wappen_vergleich_20261201.png."
 }

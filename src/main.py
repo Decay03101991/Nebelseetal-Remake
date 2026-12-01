@@ -3850,10 +3850,9 @@ def _lade_wappen() -> tuple:
 
 
 WAPPEN, WAPPEN_GROESSE, WAPPEN_ANTEIL = _lade_wappen()
-# Meshy-Lieferung 30.11./01.12.2026: die sechs Wappenschilde (crest_*) ersetzen die handgeschnittenen
-# Wappen, wenn der Schalter an ist. Die BURG bleibt - fuer sie gibt es in dieser Lieferung kein Bild.
-WAPPEN = {_f: dict(_p, wappen=meshy_designs.wappen(_f, _p.get("wappen", "")))
-          for _f, _p in WAPPEN.items()}
+# Meshy-Lieferung 30.11./01.12.2026: die Karte selbst braucht KEIN Wappenbild (F-100, Daniel
+# 13.11.2026: "Abzeichen ganz weg von der Weltkarte"), sie liest aus WAPPEN nur die Burg. Die neuen
+# crest_*-Bilder werden deshalb im Detailpanel gezeigt (siehe _welt_detail_zeichnen).
 # C1 (Daniel 11.11.2026, Testbogen V_0.0.4: "die angriffsflaeche ist viel zu klein, ich erkenne
 # kaum die doerfer" und "alles braun"): die Marker liegen als gemalte Burg auf gedaempftem Gelaende
 # in fast derselben Farbfamilie - auf Steppe bringt Gold nur 2,15 zu 1 Kontrast und Weiss 3,24 zu 1,
@@ -15742,14 +15741,38 @@ class NebelseetalApp:
         self.welt_xsb, self.welt_ysb = xsb, ysb
         ysb.pack(side=tk.RIGHT, fill=tk.Y)
         xsb.pack(side=tk.BOTTOM, fill=tk.X)
-        # FESTE Groesse, nicht expandierend: sonst waechst die Zeichenflaeche auf die Fensterbreite
-        # und bei 48 px passt die ganze Karte hinein — die Scrollbalken waeren ohne Wirkung
-        # (astra A3: „Die gesamte Karte muss nicht gleichzeitig ins Fenster passen").
-        self.map_canvas.pack(side=tk.LEFT)
+        # A3 (anonyme Rueckmeldung 01.12.2026): „Da eventuell das Spielfeld mittig fest platzieren,
+        # damit es immer fester Bestandteil des Gesamten ist. Und die uebrigen Sachen koennen
+        # gescrollt werden." Deshalb fuellt die Zeichenflaeche jetzt den Platz und bleibt stehen;
+        # gescrollt wird INNERHALB (eigene Balken), nicht die Seite. Die Karte startet mittig.
+        self.map_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         self.map_canvas.bind("<Button-1>", self._on_map_click)
         self.map_canvas.bind("<MouseWheel>", self._welt_rad)
         self.map_canvas.bind("<Configure>", lambda _e: self._welt_uebersicht_update())
         self._draw_map()
+        self.map_canvas.after_idle(self._welt_startansicht)
+
+    def _welt_startansicht(self):
+        """A3 (01.12.2026): die Karte startet MITTIG - auf der eigenen Siedlung, sonst auf der Mitte.
+
+        Ohne das stand die Ansicht in der linken oberen Ecke und wirkte wie "die Landschaft scrollt
+        weg", sobald neu gezeichnet wurde.
+        """
+        c = getattr(self, "map_canvas", None)
+        if c is None:
+            return
+        try:
+            if not c.winfo_exists():
+                return
+        except Exception:
+            return
+        ort = self._welt_aktueller_ort()
+        if ort is not None:
+            self._welt_mitte(int(ort.x), int(ort.y))
+        else:
+            c.xview_moveto(0.5)
+            c.yview_moveto(0.5)
+            self._welt_uebersicht_update()
 
     def _welt_ort_name(self, tile) -> str:
         """Eindeutiger Ortsname NUR an echten Orten (astra A3: kein Namensrauschen)."""
@@ -15790,7 +15813,16 @@ class NebelseetalApp:
             # Vorkommen ist kein Bauwerk, es steht deshalb unter „Vorkommen".
             inhalt = stoffe if stoffe else "keine"
             inhalt_label = "Vorkommen" if stoffe else "Gebäude"
-        return {"x": x, "y": y, "tile": tile, "eigene": eigene, "name": name,
+        # F-02 (01.12.2026): die Fraktion des Feldes, damit das Detailpanel das WAPPEN zeigen kann.
+        # Eigene Siedlung: die eigene Fraktion; fremdes Dorf: die Fraktion des Bots (dieselbe Quelle
+        # wie beim Zeichnen, `_bot_doerfer_im_raster`). Kein Treffer -> leerer Text, kein Bild.
+        fraktion = str(getattr(self.state, "spieler_fraktion", "") or "") if eigene is not None else ""
+        if eigene is None:
+            for _bot, _dorf in self._bot_doerfer_im_raster(self._map_size):
+                if int(_dorf.x) == x and int(_dorf.y) == y:
+                    fraktion = str(getattr(_bot, "faction", "") or "")
+                    break
+        return {"x": x, "y": y, "tile": tile, "eigene": eigene, "name": name, "fraktion": fraktion,
                 "koordinate": self._welt_koordinate(x, y),
                 "gelaende": WELT_GELAENDENAMEN.get(tile.terrain, str(tile.terrain)),
                 "status": status, "gebaeude": inhalt, "gebaeude_label": inhalt_label}
@@ -15820,6 +15852,16 @@ class NebelseetalApp:
         tk.Label(rahmen, text=f"{daten['name']} · {daten['koordinate']}", fg=self.skin["gold"],
                  bg=self.skin["panel"], font=("TkDefaultFont", 11, "bold"),
                  wraplength=_umbruch, justify=tk.LEFT).pack(anchor=tk.W, padx=6, pady=(6, 2))
+        # F-02 (01.12.2026): das grosse Wappen gehoert in die Ansicht, wo Platz ist (F-100: von der
+        # Weltkarte ist das Abzeichen entfernt). Die Meshy-Wappen (crest_*) sind dafuer gemacht -
+        # bei 40 px auf der Karte waeren sie nur Farbflecken, bei 64 px im Panel ist das Motiv zu sehen.
+        _wappen = meshy_designs.wappen(str(daten.get("fraktion") or ""), "")
+        if _wappen:
+            _bild = self._motivbild_skaliert(_wappen, 64, "_wappen_cache")
+            if _bild is not None:
+                tk.Label(rahmen, image=_bild, bg=self.skin["panel"]).pack(anchor=tk.W, padx=6, pady=(0, 2))
+                tk.Label(rahmen, text=f"Fraktion: {daten.get('fraktion') or '-'}",
+                         fg=self.skin["text"], bg=self.skin["panel"]).pack(anchor=tk.W, padx=6)
         for zeile in (f"Gelände: {daten['gelaende']}",
                       f"Status: {daten['status']}",
                       f"{daten['gebaeude_label']}: {daten['gebaeude']}"):

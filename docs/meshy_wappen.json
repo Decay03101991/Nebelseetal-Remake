@@ -1,0 +1,86 @@
+[
+ {
+  "datei": "crest_elfisch.png",
+  "master": [
+   1024,
+   1024
+  ],
+  "durchsichtig": 0.731,
+  "motiv_kante": 980,
+  "ziel": 128,
+  "alpha_extrema": [
+   0,
+   255
+  ]
+ },
+ {
+  "datei": "crest_ghule.png",
+  "master": [
+   1024,
+   1024
+  ],
+  "durchsichtig": 0.633,
+  "motiv_kante": 1021,
+  "ziel": 128,
+  "alpha_extrema": [
+   0,
+   255
+  ]
+ },
+ {
+  "datei": "crest_gnome.png",
+  "master": [
+   1024,
+   1024
+  ],
+  "durchsichtig": 0.483,
+  "motiv_kante": 956,
+  "ziel": 128,
+  "alpha_extrema": [
+   0,
+   255
+  ]
+ },
+ {
+  "datei": "crest_menschlich.png",
+  "master": [
+   1024,
+   1024
+  ],
+  "durchsichtig": 0.602,
+  "motiv_kante": 1021,
+  "ziel": 128,
+  "alpha_extrema": [
+   0,
+   255
+  ]
+ },
+ {
+  "datei": "crest_trolle.png",
+  "master": [
+   1024,
+   1024
+  ],
+  "durchsichtig": 0.505,
+  "motiv_kante": 1103,
+  "ziel": 128,
+  "alpha_extrema": [
+   0,
+   255
+  ]
+ },
+ {
+  "datei": "crest_zwergisch.png",
+  "master": [
+   1024,
+   1024
+  ],
+  "durchsichtig": 0.537,
+  "motiv_kante": 946,
+  "ziel": 128,
+  "alpha_extrema": [
+   0,
+   255
+  ]
+ }
+]
