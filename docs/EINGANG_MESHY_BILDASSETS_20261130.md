@@ -79,3 +79,17 @@ bleibt also richtig; hier sind 151 andere Bilder angekommen.
 
 Bis zu diesen Antworten liegt die Lieferung vollstaendig und hashgeprueft im Archiv; im Spiel ist
 noch **kein** Bild eingebaut.
+
+## 6. Was davon seit 01.12.2026 im Spiel ist
+
+| Kategorie | Stand | Beleg |
+|---|---|---|
+| **Waren-Icons (18)** | **eingeschaltet** - ersetzen die Originalbilder im Lager und in Menüs | `data/meshy_designs.json`; 18 von 18 aufgelöst, 0 tote Pfade |
+| **Einheiten-Icons (27 von 28)** | **eingeschaltet** | 27 von 28 aufgelöst; **Gauner** bleibt alt, weil Meshy `icon_unit_gaukler` liefert - Gaukler und Gauner sind im Spiel nicht dasselbe, die Zuordnung ist offen |
+| **Wappen (6)** | **aus** | gemessen: alle sechs haben einen gemalten grauen Grund (Randanteil 0,16 bis 0,26, Freistellen greift nicht), bei 40 px Anzeigegroesse kein Motiv mehr erkennbar (`docs/wappen_vergleich_20261201.png`) |
+| Kacheln, Marker, Stadt, Titel, Lade, Kopfbänder | abgeleitet, aber **aus** | Gründe je Kategorie in `data/meshy_designs.json` unter `warum_noch_aus` |
+
+**Aufbereitung:** `tools/meshy_aufbereiten.py` rechnet die Spielgroessen aus den 1024er-Mastern
+(151 Dateien: 56 Flaechen ohne Freistellung, 20 geflutet, 18 schon transparent, 56 mit gemaltem Grund,
+1 ohne Groesse - `bar_res_elements`). Jede Ableitung ist nachgemessen: `docs/meshy_aufbereitung.json`.
+Der Schalter ist EINE Datei (`data/meshy_designs.json`); aus = altes Bild, fehlende Datei = alter Pfad.

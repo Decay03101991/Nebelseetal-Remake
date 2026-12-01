@@ -28,6 +28,7 @@ import hilfen     # B-5: die eine Schreibweise fuer Mengen (Aufzaehlung der Verl
 import spieldaten
 import gelaende
 import weltkarte_malerei  # D-4 (09.11.2026): die gemalte Weltkarte als EIN Bild
+import meshy_designs  # 01.12.2026: Schalter fuer die Meshy-Lieferung 30.11. (data/meshy_designs.json)
 import baumenue_info  # FIX04: historische Rubriken und begruendete Bauangebote
 import spielerhilfe  # FIX04c: eingeblendete Einstiegshilfe und jederzeit erreichbare Fragen
 import originalkarten  # GPT-OK01: verifizierbarer Kartenkatalog
@@ -3849,6 +3850,10 @@ def _lade_wappen() -> tuple:
 
 
 WAPPEN, WAPPEN_GROESSE, WAPPEN_ANTEIL = _lade_wappen()
+# Meshy-Lieferung 30.11./01.12.2026: die sechs Wappenschilde (crest_*) ersetzen die handgeschnittenen
+# Wappen, wenn der Schalter an ist. Die BURG bleibt - fuer sie gibt es in dieser Lieferung kein Bild.
+WAPPEN = {_f: dict(_p, wappen=meshy_designs.wappen(_f, _p.get("wappen", "")))
+          for _f, _p in WAPPEN.items()}
 # C1 (Daniel 11.11.2026, Testbogen V_0.0.4: "die angriffsflaeche ist viel zu klein, ich erkenne
 # kaum die doerfer" und "alles braun"): die Marker liegen als gemalte Burg auf gedaempftem Gelaende
 # in fast derselben Farbfamilie - auf Steppe bringt Gold nur 2,15 zu 1 Kontrast und Weiss 3,24 zu 1,
@@ -3875,6 +3880,10 @@ for _name, _e in einheiten.alle().items():
         rolle=_e["rolle"],
     )
 del _name, _e
+
+# Meshy-Lieferung 30.11./01.12.2026: neue Einheitenbilder, wenn der Schalter an ist. `meshy_designs`
+# prueft Schalter UND Datei - fehlt eins von beiden, bleibt der alte Pfad stehen.
+UNIT_ICONS = {_n: meshy_designs.einheiten_icon(_n, _p) for _n, _p in UNIT_ICONS.items()}
 
 # Die 21 ORIGINALFORSCHUNGEN aus data/research.json (Handbuch 2009, Abschnitt 5).
 # Vorher standen hier 18 erfundene Gebiete (alchemie_2, zauberei, logistik, taktik …): sie sind
@@ -3907,6 +3916,9 @@ TROPHaeEN_EINTRAEGE: Dict[str, Dict[str, object]] = spieldaten.trophaeen()
 LAGER_WARE_EINTRAEGE: Dict[str, Dict[str, object]] = spieldaten.lager_waren()
 WARE_ICONS: Dict[str, str] = {name: str(eintrag.get("icon") or "")
                               for name, eintrag in LAGER_WARE_EINTRAEGE.items()}
+# Meshy-Lieferung 30.11./01.12.2026: die 18 Warenbilder ersetzen das Originalbild (Schalter in
+# data/meshy_designs.json). Ohne Datei bleibt es beim alten Bild.
+WARE_ICONS = {name: meshy_designs.ware_icon(name, pfad) for name, pfad in WARE_ICONS.items()}
 # B4 (Daniel 12.11.2026, Befund in V_0.0.4: "besser aber immer noch nicht uebersichtlich und schoen
 # genug gestaltet"): die Lagerkacheln hatten KEINE feste Groesse - jede Zelle war so breit wie ihr
 # Inhalt, gemessen 61 bis 168 px in einer Reihe, Hoehen 99 bis 106 px, Symbole 28 bis 49 px. Diese

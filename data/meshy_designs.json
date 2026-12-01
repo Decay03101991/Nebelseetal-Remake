@@ -1,0 +1,25 @@
+{
+ "stand": "2026-12-01",
+ "zweck": "Schalter fuer die Meshy-Lieferung vom 30.11./01.12.2026 (151 Bilder). EINE Stelle, die entscheidet, ob die neuen Designs im Spiel gelten. Aus = alles beim alten Bild.",
+ "quelle": "archiv/eingaben/20261130_meshy_bildassets/ (ZIPs + Master, nicht im Git); Spielgroessen in assets/meshy_20261130/ von tools/meshy_aufbereiten.py.",
+ "regel": "Fehlt eine Datei, kommt der alte Pfad zurueck - es wird nichts erfunden. Die freigestellte Fassung (clean/) hat Vorrang.",
+ "aktiv": true,
+ "kategorien": {
+  "waren": true,
+  "einheiten": true,
+  "wappen": false,
+  "marker": false,
+  "kacheln": false,
+  "stadt": false,
+  "titel": false,
+  "kopfbänder": false
+ },
+ "warum_noch_aus": {
+  "marker": "Die Marker sind Silhouetten fuer 20 bis 50 px; ob sie den Kontrast auf allen sieben Gelaendearten halten, ist nicht gemessen. Eigener Schritt mit Messung.",
+  "kacheln": "Die sieben Kacheln sind nicht als nahtlos belegt; eingebaut aendern sie die ganze Weltkarte. Eigener Schritt mit Kantenmessung.",
+  "stadt": "Stadt-Kulissen sind 30 Vollbilder; der Einbau braucht Bildschirmfotos von Daniel, damit die Ruhezone im unteren Drittel stimmt.",
+  "titel": "Titel- und Ladebilder haengen am Startbildschirm, der auf Daniels Bildschirmfoto wartet (Platzhalter in index.html).",
+  "kopfbänder": "Die Kopfbänder muessen bei 691 bis 1037 px Breite tragen; Ornamente an den Enden sind ungeprueft.",
+  "wappen": "Gemessen am 01.12.2026: alle sechs crest_*-Bilder haben einen gemalten grauen Grund (kein Flaeche, Randanteil 0,16 bis 0,26 - Freistellen greift nicht), und bei 40 px Anzeigegroesse ist kein Motiv mehr erkennbar (Sichtpruefung docs/wappen_vergleich_20261201.png). Die handgeschnittenen Wappen bleiben deshalb."
+ }
+}

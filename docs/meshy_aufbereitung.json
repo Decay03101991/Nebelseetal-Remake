@@ -1,0 +1,2670 @@
+[
+ {
+  "datei": "band_header_neutral.png",
+  "gruppe": "kopfbaender",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   780,
+   150
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bar_res_elements.png",
+  "urteil": "keine Groesse hinterlegt"
+ },
+ {
+  "datei": "bg_loading_elfisch.png",
+  "gruppe": "ladebilder",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_loading_ghule.png",
+  "gruppe": "ladebilder",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_loading_gnome.png",
+  "gruppe": "ladebilder",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_loading_menschlich.png",
+  "gruppe": "ladebilder",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_loading_trolle.png",
+  "gruppe": "ladebilder",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_loading_zwergisch.png",
+  "gruppe": "ladebilder",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_title_elfisch.png",
+  "gruppe": "titel",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   1600,
+   900
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_title_ghule.png",
+  "gruppe": "titel",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   1600,
+   900
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_title_gnome.png",
+  "gruppe": "titel",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   1600,
+   900
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_title_menschlich.png",
+  "gruppe": "titel",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   1600,
+   900
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_title_trolle.png",
+  "gruppe": "titel",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   1600,
+   900
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_title_zwergisch.png",
+  "gruppe": "titel",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   1600,
+   900
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_elfisch_barracks.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_elfisch_temple.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_elfisch_town_center.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_elfisch_warehouse.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_elfisch_workshop.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_ghule_barracks.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_ghule_temple.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_ghule_town_center.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_ghule_warehouse.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_ghule_workshop.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_gnome_barracks.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_gnome_temple.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_gnome_town_center.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_gnome_warehouse.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_gnome_workshop.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_menschlich_barracks.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_menschlich_temple.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_menschlich_town_center.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_menschlich_warehouse.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_menschlich_workshop.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_trolle_barracks.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_trolle_temple.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_trolle_town_center.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_trolle_warehouse.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_trolle_workshop.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_zwergisch_barracks.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_zwergisch_temple.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_zwergisch_town_center.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_zwergisch_warehouse.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "bg_town_zwergisch_workshop.png",
+  "gruppe": "stadt",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   1142,
+   1120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "crest_elfisch.png",
+  "gruppe": "wappen",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   128,
+   128
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   125,
+   124,
+   124
+  ],
+  "randanteil": 0.255,
+  "urteil": "Grund gemalt (Randanteil 0.25) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "crest_ghule.png",
+  "gruppe": "wappen",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   128,
+   128
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   130,
+   129,
+   129
+  ],
+  "randanteil": 0.157,
+  "urteil": "Grund gemalt (Randanteil 0.16) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "crest_gnome.png",
+  "gruppe": "wappen",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   128,
+   128
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.212,
+  "urteil": "Grund gemalt (Randanteil 0.21) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "crest_menschlich.png",
+  "gruppe": "wappen",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   128,
+   128
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   120,
+   119,
+   119
+  ],
+  "randanteil": 0.2,
+  "urteil": "Grund gemalt (Randanteil 0.20) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "crest_trolle.png",
+  "gruppe": "wappen",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   128,
+   128
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   126,
+   126
+  ],
+  "randanteil": 0.197,
+  "urteil": "Grund gemalt (Randanteil 0.20) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "crest_zwergisch.png",
+  "gruppe": "wappen",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   128,
+   128
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   126,
+   125,
+   125
+  ],
+  "randanteil": 0.257,
+  "urteil": "Grund gemalt (Randanteil 0.26) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "head_elfisch.png",
+  "gruppe": "kopfbaender",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   780,
+   120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "head_ghule.png",
+  "gruppe": "kopfbaender",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   780,
+   120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "head_gnome.png",
+  "gruppe": "kopfbaender",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   780,
+   120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "head_menschlich.png",
+  "gruppe": "kopfbaender",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   780,
+   120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "head_trolle.png",
+  "gruppe": "kopfbaender",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   780,
+   120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "head_zwergisch.png",
+  "gruppe": "kopfbaender",
+  "master": [
+   1536,
+   864
+  ],
+  "ziel": [
+   780,
+   120
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "icon_goods_armbrust.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.699,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.903,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.90)"
+ },
+ {
+  "datei": "icon_goods_bogen.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.907,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.951,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.95)"
+ },
+ {
+  "datei": "icon_goods_diebesumhang.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.693,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.986,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_goods_dolch.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.905,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.931,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.93)"
+ },
+ {
+  "datei": "icon_goods_drachenschuppe.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.451,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_fellruestung.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.506,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.973,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.97)"
+ },
+ {
+  "datei": "icon_goods_fellumhang.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.731,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_kettenhemd.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.644,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_kurzbogen.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.905,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.876,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.88)"
+ },
+ {
+  "datei": "icon_goods_kurzschwert.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.374,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_langbogen.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.359,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_lederruestung.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.535,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.974,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.97)"
+ },
+ {
+  "datei": "icon_goods_magischer_paladinharnisch.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.505,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_messer.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.535,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_plattenruestung.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.61,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.981,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.98)"
+ },
+ {
+  "datei": "icon_goods_schwert.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.42,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_goods_wollumhang.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.537,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.983,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.98)"
+ },
+ {
+  "datei": "icon_goods_zweihaender.png",
+  "gruppe": "waren",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.923,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.992,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_menu_barracks.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   45,
+   45,
+   45
+  ],
+  "randanteil": 0.212,
+  "urteil": "Grund gemalt (Randanteil 0.21) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_diplomacy.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   52,
+   51,
+   51
+  ],
+  "randanteil": 0.195,
+  "urteil": "Grund gemalt (Randanteil 0.20) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_guild.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   45,
+   45,
+   45
+  ],
+  "randanteil": 0.299,
+  "urteil": "Grund gemalt (Randanteil 0.30) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_market.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   45,
+   45,
+   45
+  ],
+  "randanteil": 0.219,
+  "urteil": "Grund gemalt (Randanteil 0.22) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_overview.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   47,
+   46,
+   46
+  ],
+  "randanteil": 0.2,
+  "urteil": "Grund gemalt (Randanteil 0.20) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_portal.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   46,
+   45,
+   45
+  ],
+  "randanteil": 0.188,
+  "urteil": "Grund gemalt (Randanteil 0.19) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_research.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   45,
+   45,
+   45
+  ],
+  "randanteil": 0.211,
+  "urteil": "Grund gemalt (Randanteil 0.21) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_settlement.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   46,
+   46,
+   46
+  ],
+  "randanteil": 0.204,
+  "urteil": "Grund gemalt (Randanteil 0.20) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_menu_village_centre.png",
+  "gruppe": "menue",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   43,
+   43,
+   43
+  ],
+  "randanteil": 0.31,
+  "urteil": "Grund gemalt (Randanteil 0.31) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_armbrustschuetze.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.58,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_unit_balliste.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   55,
+   56,
+   55
+  ],
+  "randanteil": 0.103,
+  "urteil": "Grund gemalt (Randanteil 0.10) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_belagerungsturm.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   60,
+   60,
+   60
+  ],
+  "randanteil": 0.148,
+  "urteil": "Grund gemalt (Randanteil 0.15) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_bogenschuetze.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.538,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_unit_buergerwehr.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.532,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_unit_dieb.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.792,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.991,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_unit_einspaenner.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   52,
+   52,
+   52
+  ],
+  "randanteil": 0.218,
+  "urteil": "Grund gemalt (Randanteil 0.22) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_elfisch_buergerwehr.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   29,
+   27,
+   27
+  ],
+  "randanteil": 0.021,
+  "urteil": "Grund gemalt (Randanteil 0.02) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_elfisch_kaempfer.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   30,
+   29,
+   27
+  ],
+  "randanteil": 0.033,
+  "urteil": "Grund gemalt (Randanteil 0.03) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_elfisch_krieger.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   28,
+   26,
+   24
+  ],
+  "randanteil": 0.038,
+  "urteil": "Grund gemalt (Randanteil 0.04) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_elfisch_paladin.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   27,
+   25,
+   23
+  ],
+  "randanteil": 0.024,
+  "urteil": "Grund gemalt (Randanteil 0.02) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_elfisch_ritter.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   35,
+   33,
+   30
+  ],
+  "randanteil": 0.108,
+  "urteil": "Grund gemalt (Randanteil 0.11) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_gaukler.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.693,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.991,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_unit_ghul_buergerwehr.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   40,
+   41,
+   42
+  ],
+  "randanteil": 0.019,
+  "urteil": "Grund gemalt (Randanteil 0.02) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_ghul_kaempfer.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   34,
+   32,
+   31
+  ],
+  "randanteil": 0.047,
+  "urteil": "Grund gemalt (Randanteil 0.05) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_ghul_krieger.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   26,
+   26,
+   25
+  ],
+  "randanteil": 0.024,
+  "urteil": "Grund gemalt (Randanteil 0.02) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_ghul_paladin.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   27,
+   27,
+   27
+  ],
+  "randanteil": 0.051,
+  "urteil": "Grund gemalt (Randanteil 0.05) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_ghul_ritter.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   28,
+   27,
+   27
+  ],
+  "randanteil": 0.042,
+  "urteil": "Grund gemalt (Randanteil 0.04) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_gnome_buergerwehr.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   30,
+   28,
+   26
+  ],
+  "randanteil": 0.029,
+  "urteil": "Grund gemalt (Randanteil 0.03) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_gnome_kaempfer.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   33,
+   33,
+   32
+  ],
+  "randanteil": 0.033,
+  "urteil": "Grund gemalt (Randanteil 0.03) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_gnome_krieger.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   28,
+   28,
+   27
+  ],
+  "randanteil": 0.041,
+  "urteil": "Grund gemalt (Randanteil 0.04) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_gnome_paladin.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   34,
+   32,
+   31
+  ],
+  "randanteil": 0.071,
+  "urteil": "Grund gemalt (Randanteil 0.07) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_gnome_ritter.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   34,
+   33,
+   32
+  ],
+  "randanteil": 0.055,
+  "urteil": "Grund gemalt (Randanteil 0.05) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_grosse_handelskarawane.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   48,
+   48,
+   48
+  ],
+  "randanteil": 0.203,
+  "urteil": "Grund gemalt (Randanteil 0.20) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_grosse_ramme.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   52,
+   52,
+   52
+  ],
+  "randanteil": 0.205,
+  "urteil": "Grund gemalt (Randanteil 0.21) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_grosser_belagerungsturm.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   51,
+   51,
+   51
+  ],
+  "randanteil": 0.171,
+  "urteil": "Grund gemalt (Randanteil 0.17) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_grosses_katapult.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   49,
+   49,
+   48
+  ],
+  "randanteil": 0.099,
+  "urteil": "Grund gemalt (Randanteil 0.10) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_handelskarawane.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   49,
+   49,
+   49
+  ],
+  "randanteil": 0.166,
+  "urteil": "Grund gemalt (Randanteil 0.17) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_handkarren.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   51,
+   51,
+   51
+  ],
+  "randanteil": 0.293,
+  "urteil": "Grund gemalt (Randanteil 0.29) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_kaempfer.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.645,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.983,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.98)"
+ },
+ {
+  "datei": "icon_unit_katapult.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   50,
+   49,
+   49
+  ],
+  "randanteil": 0.22,
+  "urteil": "Grund gemalt (Randanteil 0.22) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_krieger.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.704,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_unit_kundschafter.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.668,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_unit_kurzbogenschuetze.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.764,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.994,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_unit_langbogenschuetze.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.582,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_unit_meisterdieb.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.659,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.995,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 1.00)"
+ },
+ {
+  "datei": "icon_unit_paladin.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.656,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.991,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_unit_ramme.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   49,
+   49,
+   49
+  ],
+  "randanteil": 0.267,
+  "urteil": "Grund gemalt (Randanteil 0.27) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_ritter.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.724,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.986,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_unit_siedlerkarren.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   53,
+   53,
+   53
+  ],
+  "randanteil": 0.155,
+  "urteil": "Grund gemalt (Randanteil 0.16) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_streuner.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.711,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.985,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.99)"
+ },
+ {
+  "datei": "icon_unit_troll_buergerwehr.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   39,
+   37,
+   36
+  ],
+  "randanteil": 0.055,
+  "urteil": "Grund gemalt (Randanteil 0.05) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_troll_kaempfer.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   28,
+   26,
+   25
+  ],
+  "randanteil": 0.036,
+  "urteil": "Grund gemalt (Randanteil 0.04) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_troll_krieger.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   31,
+   31,
+   30
+  ],
+  "randanteil": 0.03,
+  "urteil": "Grund gemalt (Randanteil 0.03) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_troll_paladin.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   33,
+   32,
+   32
+  ],
+  "randanteil": 0.045,
+  "urteil": "Grund gemalt (Randanteil 0.04) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_troll_ritter.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   36,
+   36,
+   36
+  ],
+  "randanteil": 0.07,
+  "urteil": "Grund gemalt (Randanteil 0.07) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_waldlaeufer.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.695,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "icon_unit_zweispaenner.png",
+  "gruppe": "einheiten",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   51,
+   50,
+   50
+  ],
+  "randanteil": 0.238,
+  "urteil": "Grund gemalt (Randanteil 0.24) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_zwerg_buergerwehr.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   40,
+   40,
+   40
+  ],
+  "randanteil": 0.051,
+  "urteil": "Grund gemalt (Randanteil 0.05) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_zwerg_kaempfer.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   33,
+   31,
+   29
+  ],
+  "randanteil": 0.053,
+  "urteil": "Grund gemalt (Randanteil 0.05) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_zwerg_krieger.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   29,
+   27,
+   25
+  ],
+  "randanteil": 0.043,
+  "urteil": "Grund gemalt (Randanteil 0.04) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_zwerg_paladin.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   27,
+   25,
+   24
+  ],
+  "randanteil": 0.038,
+  "urteil": "Grund gemalt (Randanteil 0.04) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "icon_unit_zwerg_ritter.png",
+  "gruppe": "einheiten_fraktion",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   30,
+   29,
+   29
+  ],
+  "randanteil": 0.031,
+  "urteil": "Grund gemalt (Randanteil 0.03) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "mark_elfisch.png",
+  "gruppe": "marker",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   256,
+   256
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   125,
+   124,
+   124
+  ],
+  "randanteil": 0.236,
+  "urteil": "Grund gemalt (Randanteil 0.24) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "mark_ghule.png",
+  "gruppe": "marker",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   256,
+   256
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.641,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "mark_gnome.png",
+  "gruppe": "marker",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   256,
+   256
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.944,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "mark_menschlich.png",
+  "gruppe": "marker",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   256,
+   256
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   126,
+   125,
+   125
+  ],
+  "randanteil": 0.25,
+  "urteil": "Grund gemalt (Randanteil 0.25) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "mark_trolle.png",
+  "gruppe": "marker",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   256,
+   256
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   127,
+   127,
+   127
+  ],
+  "randanteil": 0.919,
+  "urteil": "Alpha schon im Master - unveraendert uebernommen"
+ },
+ {
+  "datei": "mark_zwergisch.png",
+  "gruppe": "marker",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   256,
+   256
+  ],
+  "freigestellt": null,
+  "randfarbe": [
+   135,
+   134,
+   134
+  ],
+  "randanteil": 0.219,
+  "urteil": "Grund gemalt (Randanteil 0.22) - bleibt, Sichtpruefung"
+ },
+ {
+  "datei": "tile_berg.png",
+  "gruppe": "terrain",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "tile_grasland.png",
+  "gruppe": "terrain",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "tile_huegel.png",
+  "gruppe": "terrain",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "tile_nebelsee.png",
+  "gruppe": "terrain",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "tile_steppe.png",
+  "gruppe": "terrain",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "tile_sumpf.png",
+  "gruppe": "terrain",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "tile_wald.png",
+  "gruppe": "terrain",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   64,
+   64
+  ],
+  "freigestellt": null,
+  "urteil": "Flaeche - keine Freistellung noetig"
+ },
+ {
+  "datei": "ui_button.png",
+  "gruppe": "ui",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   48,
+   48
+  ],
+  "freigestellt": 0.338,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.965,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 0.96)"
+ },
+ {
+  "datei": "ui_panel.png",
+  "gruppe": "ui",
+  "master": [
+   1024,
+   1024
+  ],
+  "ziel": [
+   96,
+   96
+  ],
+  "freigestellt": 0.25,
+  "randfarbe": [
+   0,
+   0,
+   0
+  ],
+  "randanteil": 0.999,
+  "urteil": "Grund geflutet (Randfarbe (0, 0, 0), Anteil 1.00)"
+ }
+]
