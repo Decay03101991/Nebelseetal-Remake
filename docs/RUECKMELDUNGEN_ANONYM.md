@@ -8,12 +8,7 @@ nicht in eine Veroeffentlichung; sie bleibt im Projekt.
 
 Daniel hat die Rueckmeldung am 01.12.2026 im Chat weitergegeben, woertlich:
 
-> „Von der Menuepunkten bin ich gut durchgekommen, habe auch recht schnell verstanden, worum es geht.
-> In der Landschaft selbst finde ich sind die Bilder recht verpixelt, vielleicht koennte man da noch an
-> den Graphiken etwas nachbessern, hochaufloesbarere Grafiken oder an der Scalierung etwas verbessen?
-> Und fuer mich war es nervig, dass die Landschaft immer gescrollt werden, wenn ich eine Kachel
-> veraendern wollte. Da eventuell das Spielfeld mittig fest platzieren, damit es immer fester Bestandteil
-> des Gesamten ist. Und die uebrigen Sachen koennen gescrollt werden."
+> „“
 
 **Was gelobt wurde:** Menuefuehrung — schnelles Verstaendnis, gut durchgekommen.
 

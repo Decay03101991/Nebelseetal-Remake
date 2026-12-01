@@ -9341,7 +9341,10 @@ class NebelseetalApp:
         Meshy-Lieferung 01.12.2026: fuer neun Menuepunkte gibt es gemalte Symbole
         (`icon_menu_*`). Sie haben Vorrang; sonst bleibt es beim gerahmten Gebaeude-Icon.
         """
-        _neu = meshy_designs.menue_icon(str(punkt), "")
+        # Regel der Wache test_gebaeude_icons: ein Menuepunkt traegt GENAU DANN ein Icon, wenn ein
+        # Gebaeude dahintersteht ("ein Weltpunkt bekommt kein Icon"). Das neue Bild ersetzt also nur
+        # das bisherige Gebaeude-Icon, es erfindet keins fuer Portal, Diplomatie oder Gilde.
+        _neu = meshy_designs.menue_icon(str(punkt), "") if MENU_GEBAEUDE.get(punkt) else ""
         if _neu:
             _bild = self._motivbild_skaliert(_neu, int(px), "_menue_cache")
             if _bild is not None:

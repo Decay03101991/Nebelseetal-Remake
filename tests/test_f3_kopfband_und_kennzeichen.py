@@ -114,12 +114,19 @@ check("1 die Datei traegt KEINE Bildmasse (die Masse steht EINMAL im Code)",
 # ==========================================================================
 abschnitt("2. Auswahl: sechs Voelker, sechs Dateien, Ghule-Rueckfall")
 # ==========================================================================
-# Heute (13.11.2026) fehlen die sechs Dezember-Baender: dann muss ueberall das Ghule-Band kommen.
+# GEAENDERT 01.12.2026: die Dezember-Baender sind geliefert (Meshy-Lieferung, Register 694). Die alte
+# Zusicherung "ueberall das Ghule-Band, weil die Dateien fehlen" ist damit gegenstandslos. Geprueft
+# wird jetzt die Absicht dahinter: jedes Volk bekommt ein Band, und die Datei existiert wirklich.
+# Der Rueckfall auf den Standard wird darunter mit einer eigenen Zuordnungsdatei geprueft - dort
+# fehlt absichtlich ein Volk.
 _ghule = os.path.normcase(M.portal_kopfband_pfad("Ghule"))
-check("2 heute liefert jedes Volk ein Band (das Ghule-Band), keines ist leer",
+check("2 jedes Volk liefert ein Band, keines ist leer",
       all(M.portal_kopfband_pfad(v) for v in VOELKER), "-")
-check("2 heute spielt ueberall das Ghule-Band (die Dezember-Dateien fehlen noch)",
-      all(os.path.normcase(M.portal_kopfband_pfad(v)) == _ghule for v in VOELKER), _ghule)
+check("2 jedes gelieferte Band liegt wirklich auf der Platte",
+      all(os.path.isfile(M.portal_kopfband_pfad(v)) for v in VOELKER),
+      str([os.path.basename(M.portal_kopfband_pfad(v) or "") for v in VOELKER]))
+check("2 Ghule traegt weiter den bewaehrten Schnitt", M.portal_kopfband_pfad("Ghule") and
+      os.path.normcase(M.portal_kopfband_pfad("Ghule")) == _ghule, _ghule)
 
 # Jetzt mit sechs vorhandenen Testdateien + eigener Zuordnungsdatei.
 _tmp = tempfile.mkdtemp(prefix="f3_kopfband_")
