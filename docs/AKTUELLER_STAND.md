@@ -1,3 +1,52 @@
+# STAND 01.12.2026, 21:05 - V_0.0.6 gebaut, Sammellauf 241/241 (Register 700)
+
+**Kopf:** `git log -1` ist massgeblich. **Sammellauf: 241 von 241 gruen, 0 rot, 2 ausgesetzt**, 243 Dateien,
+**12.569 Pruefungen, 0 Fehler**, 1207 s (`docs/audits/sammellauf_20261201_2039.log`), gestartet 20:39 auf
+`f0cda3c` - also NACH der Reparatur, die den ersten Lauf rot gemacht hatte.
+
+**Gebaut:** `Nebelseetal_Pre_Release_V_0.0.6.exe`, **156.078.552 Byte** (148,8 MB),
+SHA256 `195482f3160f6d8141d5531ac0c771045a6042ba00754e01aa2d0b287cf2396c`, genau eine EXE im Projektordner,
+`build/`, `dist/`, `.spec`, `__pycache__` entfernt. **Startpruefung:** Fenster `Nebelseetal Remake`
+(pid 7408) zeigt das Passworttor („Dieses Spiel ist passwortgeschuetzt“, Knopf „Spiel starten“) - Prozess danach beendet, `game.lock` gesichert und entfernt.
+
+## Was diese Fassung gegenueber 0.0.5 neu hat
+
+| Gruppe | Anzahl | Wirkung |
+|---|---|---|
+| Stadt-Kulissen | 30 | Siedlungsansicht je Volk x Gebaeudekategorie (`data/stadt_kulissen.json`) |
+| Fraktions-Einheiten | 25 | Ausbildung je Volk, fuenf Voelker; Menschen behalten das neutrale Bild |
+| Kopfbaender | 6 + 1 | Portal-Uebersicht, je Fraktion das eigene Band, ohne Wahl das neutrale |
+| Menue-Icons | 4 von 9 | nur Menuepunkte MIT Gebaeude; die fuenf Weltpunkte bleiben bewusst ohne Bild |
+| Wappen | 6 | Detailpanel bei 64 px (nicht auf der Weltkarte, F-100) |
+| A1 Gelaendekacheln | 7 | 256 px statt 64 px - keine Hochrechnung mehr auf der Weltkarte |
+| A2 Ansicht halten | - | die Karte springt nach einer Aenderung nicht mehr an den Anfang |
+| A3 festes Spielfeld | - | Zeichenflaeche fest im Fenster, Scrollen INNERHALB der Karte, Start mittig |
+
+**Bilanz der 151 gelieferten Bilder: 125 im Spiel, 5 ohne Platz, 21 im Archiv** - jede Zeile mit Grund in
+`docs/DESIGNPAKET_20261201.md`.
+
+## Zwei rote Wachen im ersten Lauf - eine Ursache
+
+Der Lauf um 20:14 (auf `6f8a6b0`) war **239 von 241**: `test_textqualitaet` rot, weil der Schreibvorgang der
+Vorsitzung in `docs/DESIGNPAKET_20261201.md` das schliessende Anfuehrungszeichen einer Wache-Aussage durch
+das Steuerzeichen U+0001 ersetzt hatte (die Aussage war damit auch inhaltlich weg) und bei Daniels
+Freigabe-Zitat ein gerades Zeichen stand. `test_stufen_f63` war **die Folge**: die Wache startet
+`test_textqualitaet` als Unterlauf und verlangt Rueckgabewert 0 (Register 698/699).
+
+## Was als Naechstes ansteht
+
+1. **Veroeffentlichung nachlesen** (Register 701): Release-Seite, EXE und ZIP als Anhaenge per API pruefen.
+2. **Die EXE ist von 87 MB auf 156 MB gewachsen** - die 30 Stadt-Kulissen liegen als PNG 1142 x 1120 und
+   machen 65 MB aus. Vorschlag: als JPEG oder in Anzeigegroesse ablegen (spart rund 55 MB). **Entscheidung
+   Daniel**, kein stiller Eingriff in gelieferte Bilder.
+3. **A3 hat noch kein Mensch gesehen** - Karte oeffnen und pruefen.
+4. **Ressourcenleiste** bleibt gezeichnet, bis Daniels eigenes Design kommt.
+5. **Dezember-Bildpaket weiter 0 von 18**; Claudes Zeichner-Fassung 3 ist nicht nachgerechnet.
+6. **Vor jeder weiteren EXE der volle Sammellauf** (`python -X utf8 tools/sammellauf.py`); Register,
+   Protokoll und dieser Block gehoeren zum Fix.
+
+---
+
 # STAND 01.12.2026, 17:36 - Designpaket eingebaut, Sammellauf 241/241 (Register 694/695)
 
 **Kopf:** `git log -1` ist maßgeblich. **Sammellauf: 241 von 241 grün, 0 rot, 2 ausgesetzt**,
@@ -70,7 +119,7 @@ weil nur abgelegt und gemessen wurde; der nächste Einbau bringt den Lauf.
    Größen sind Master (1024², Titel/Bänder 1536 x 864) statt der bestellten Spielgrößen. Nahtlosigkeit
    der sieben Kacheln ist **nicht belegt** — Prüfung erst beim Einbau.
 3. **Diese Lieferung ist der alte Auftrag (151 Assets, Völker-Ebene)**, nicht das Dezember-Bildpaket:
-   „“ bleibt richtig.
+   Diese Einordnung bleibt richtig.
 4. **DeepSeek-Export 01.11. abgelegt und geräumt:** fünfte Ausfertigung, Inhalt gleich, Tagessumme
    weiter 5,6782 USD. **Aus diesem Export wird keine Kostenzeile ins Spielprotokoll gebucht** —
    der Tag enthält Fremdarbeit, und der Export kennt nur Stunde und Modell, keine Sitzung
