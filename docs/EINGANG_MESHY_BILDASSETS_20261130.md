@@ -123,3 +123,15 @@ Auftragspalette als Soll mitgefuehrt).
 **Einschalten ist ein eigener Schritt**, weil die Zielfarben des Auftrags von den heutigen
 Geländefarben des Spiels abweichen: die Kontraste der Dorfmarker (C1, gegen alle sieben Geländearten
 gemessen) gelten dann nicht mehr und müssen neu gemessen werden.
+
+## 8. Berichtigung 01.12.2026: die Kacheln standen zunaechst NICHT auf der Karte
+
+**Mein Fehler, gemessen:** `weltkarte_malerei.kachel()` benutzte die Texturdatei - aber die **Karte**
+(`karte_malen`) malt jedes Feld selbst mit `_MOTIVE` und rief `kachel()` nie auf. Die Aussage "sichtbar:
+ja, Weltkarte" war damit **falsch**; die Textur lag nur in Legende und Pruefbogen.
+
+**Jetzt eingebaut (Register 693):** `karte_malen` fuellt jede Flaeche aus der Texturdatei, gedreht und
+gespiegelt je Feld (acht Fassungen, damit sich das Muster nicht wiederholt). Weil ein blankes Einsetzen
+harte Kachelkanten zeigte, wird nur das **feine Detail** der Textur uebernommen (Hochpass, 40 Prozent)
+und die Farbe plus die weichen Uebergaenge weiter aus dem weichgerechneten Farbfeld genommen. Am Bild
+angesehen: die Karte wirkt gemalt mit Koernung, die sieben Arten bleiben unterscheidbar.

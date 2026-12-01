@@ -239,7 +239,33 @@ def karte_malen(raster, kante: int, hintergrund=(15, 20, 24)):
     # 2,7 s und rund 60 MB - 2fach bei 48 px 0,7 s).
     f = max(1, min(UEBERABTASTUNG, ARBEITSBREITE // max(1, spalten * breite)))
     w, h = spalten * breite * f, zeilen * breite * f          # Arbeitsgroesse der ganzen Karte
-    # 1. Farbfeld: die 20 x 20-Gelaendematrix bilinear hochrechnen -> weiche Farbuebergaenge
+    # 1a. GELIEFERTE KACHELBILDER (Meshy, 01.12.2026): liegen Texturdateien vor (Schalter in
+    # `data/meshy_designs.json`), wird jede Flaeche aus der Textur gefuellt - gedreht je Feld, damit
+    # sich das Muster nicht sichtbar wiederholt. Erst damit steht die Textur WIRKLICH auf der Karte;
+    # bis 01.12. war sie nur in `kachel()` (Legende, Pruefbogen) und die Karte malte weiter selbst.
+    textur_je_art = {a: meshy_designs.kachel_textur(a) for a in gelaende.ARTEN}
+    textur_bild = None
+    if any(textur_je_art.values()):
+        from PIL import Image as _Bild
+        textur_bild = _Bild.new("RGB", (w, h))
+        for y, zeile in enumerate(raster):
+            for x, art in enumerate(zeile):
+                pfad = textur_je_art.get(art) or ""
+                kasten = (x * breite * f, y * breite * f,
+                          (x + 1) * breite * f, (y + 1) * breite * f)
+                if not pfad:
+                    textur_bild.paste(_rgb(gelaende.farbe(art)), kasten)
+                    continue
+                _k = _Bild.open(pfad).convert("RGB")
+                _saat = _feld_saat(x, y)
+                _dreh = _saat % 4                                 # 0/90/180/270 Grad
+                if _dreh:
+                    _k = _k.rotate(-90 * _dreh, expand=False)     # quadratisch: bleibt nahtlos
+                if (_saat // 4) % 2:
+                    _k = _k.transpose(_Bild.FLIP_LEFT_RIGHT)      # acht Fassungen statt vier
+                textur_bild.paste(_k.resize((kasten[2] - kasten[0], kasten[3] - kasten[1]),
+                                            _Bild.LANCZOS), kasten[:2])
+    # 1b. Farbfeld: die 20 x 20-Gelaendematrix bilinear hochrechnen -> weiche Farbuebergaenge
     klein = Image.new("RGB", (spalten, zeilen))
     for y, zeile in enumerate(raster):
         for x, art in enumerate(zeile):
@@ -256,12 +282,27 @@ def karte_malen(raster, kante: int, hintergrund=(15, 20, 24)):
     zeichner = ImageDraw.Draw(motive, "RGBA")
     for y, zeile in enumerate(raster):
         for x, art in enumerate(zeile):
+            if textur_bild is not None and textur_je_art.get(art):
+                continue                      # Textur traegt das Motiv schon selbst
             kasten = (x * breite * f, y * breite * f,
                       (x + 1) * breite * f, (y + 1) * breite * f)
             _MOTIVE[art](zeichner, kasten, random.Random(_feld_saat(x, y)), f)
     # 3. Licht, Pinselstriche, Korn - der Zusammenhalt
     _grundlicht(zeichner, (0, 0, w, h), None, breit=False)
-    bild = Image.alpha_composite(farbe.convert("RGBA"), motive).convert("RGB")
+    # Textur und Uebergaenge zugleich: die Textur liefert nur ihr FEINES Detail (Hochpass), die Farbe
+    # und die weichen Uebergaenge kommen weiter aus dem weichgerechneten Farbfeld. Ein blosses
+    # Ueberblenden zweier Bilder half nicht - die Kachelkanten blieben sichtbar (am 01.12. angesehen).
+    if textur_bild is not None:
+        from PIL import ImageChops, ImageFilter
+        _weich = textur_bild.filter(ImageFilter.GaussianBlur(radius=max(2.0, breite * f / 3.0)))
+        _detail = ImageChops.subtract(textur_bild, _weich, scale=1.0, offset=128)
+        # Nur 40 Prozent des Details: die Karte soll Korn und Struktur bekommen, aber ein GEMALTES
+        # Bild bleiben. Mit vollem Detail dominierte das Kachelmuster (am 01.12. angesehen).
+        _detail = _detail.point(lambda v: int(128 + (v - 128) * 0.40))
+        grund = ImageChops.add(farbe, _detail, scale=1.0, offset=-128).convert("RGB")
+    else:
+        grund = farbe
+    bild = Image.alpha_composite(grund.convert("RGBA"), motive).convert("RGB")
     bild = bild.resize((spalten * breite, zeilen * breite), Image.LANCZOS)
     _einheitslicht(bild, Image)
     if len(_KARTEN) >= KARTENSPEICHER:                        # aelteste Karte vergessen
