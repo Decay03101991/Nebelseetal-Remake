@@ -150,11 +150,19 @@ _standard, _zuordnung = M._lade_portal_kopfbaender()
 check("1 die Datei liegt unter assets/bilder", os.path.exists(pfad), pfad)
 check("1 der Pfad zeigt NICHT ins Archiv (nur die geschnittene Kopie gehoert ins Spiel)",
       "archiv" not in pfad.lower(), pfad)
-check("1 das Standardband der Zuordnung nennt genau diese Datei",
-      _standard == "/".join(BAND), _standard)
-check("1 der Code loest das Ghule-Band auf genau diese Datei auf (keine zweite Wahrheit)",
-      os.path.normcase(M.portal_kopfband_pfad("Ghule")) == os.path.normcase(pfad),
-      M.portal_kopfband_pfad("Ghule"))
+# GEAENDERT 01.12.2026 (Daniels Freigabe): die Meshy-Baender ersetzen den Ghule-Schnitt, jedes Volk
+# traegt sein eigenes Band, ohne Volk gilt das neutrale. Die alte Zusicherung "Standard und Ghule
+# zeigen dieselbe Datei" ist damit gegenstandslos - geprueft wird jetzt die neue Zuordnung, und dass
+# JEDE genannte Datei wirklich existiert (keine zweite Wahrheit heisst: keine tote Pfadangabe).
+check("1 das Standardband der Zuordnung ist das neutrale Band und liegt da",
+      _standard == "assets/meshy_20261130/baender/band_header_neutral.png"
+      and os.path.isfile(os.path.join(ROOT, *_standard.split("/"))), _standard)
+check("1 Ghule loest auf SEIN eigenes Band auf, und die Datei liegt da",
+      M.portal_kopfband_pfad("Ghule").endswith("head_ghule.png")
+      and os.path.isfile(M.portal_kopfband_pfad("Ghule")), M.portal_kopfband_pfad("Ghule"))
+check("1 alle sechs Voelker haben eine eigene, vorhandene Datei",
+      all(os.path.isfile(M.portal_kopfband_pfad(v) or "") for v in
+          ("menschlich", "zwergisch", "elfisch", "Trolle", "Ghule", "Gnome")), "")
 check("1 die Masse im Code sind 780 x 150", tuple(M.PORTAL_KOPFBAND_MASSE) == MASSE,
       str(M.PORTAL_KOPFBAND_MASSE))
 if os.path.exists(pfad):

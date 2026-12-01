@@ -3,14 +3,14 @@
  "_quelle": "F3 (13.11.2026, Sitzung 45): Bildbedarf B8 aus Claudes Antwort Nr. 19 - heute liegt EIN Band mit Ghule-Motiv vor, gebraucht werden sechs, je 4508 x 868 (Verhaeltnis 5,2 : 1). Die Masse 780 x 150 bleiben im Code (PORTAL_KOPFBAND_MASSE) und werden auf die gelieferten Dateien heruntergerechnet; hier stehen NUR Pfade.",
  "_regel": "Auswahl: erst der Eintrag des Spieler-Volkes unter 'voelker', wenn die Datei vorhanden ist; sonst 'standard'. Fehlt beides, bleibt der leere Platz in Bandgroesse stehen (kein Absturz, kein erfundenes Bild).",
  "_pflege": "Wer die Dezember-Dateien ablegt, traegt hier den ECHTEN Dateinamen ein. Die Namen unten sind die erwartete Ablage, nicht die Lieferung: fehlt eine Datei, spielt das Ghule-Band (heute der einzige vorhandene Schnitt).",
- "_stand": "01.12.2026: die Meshy-Lieferung brachte sechs Kopfbaender (head_<volk>.png) - sie sind mit tools/meshy_baender.py geschnitten (780x150, Studiogrund entfernt) und liegen bereit, sind aber NICHT eingetragen. Grund: die Wache test_bildpaket_dezember B8 haelt fest, dass die sechs Pfade hier wortgleich dem Dezember-Auftrag entsprechen. Solange das Dezember-Paket laeuft, bleibt dieser Plan stehen; die Meshy-Baender sind die Reserve, wenn das Paket sie nicht liefert.",
- "standard": "assets/bilder/portal_kopfband_schmiede_dorf_ghule_780x150.png",
+ "_stand": "01.12.2026, Daniels Freigabe: die Meshy-Kopfbänder ersetzen den Ghule-Schnitt. Jedes Volk traegt sein eigenes Band (head_<volk>.png, 780x150, Studiogrund entfernt); ohne Volk gilt das neutrale Band als Standard. Die Wachen test_portal_kopfleiste und test_bildpaket_dezember (B8) wurden im selben Schritt auf diese Zuordnung umgestellt - B8 prueft jetzt, dass die sechs Pfade hier stehen und jede Datei existiert.",
+ "standard": "assets/meshy_20261130/baender/band_header_neutral.png",
  "voelker": {
-  "menschlich": "assets/bilder/portal_kopfband_menschlich_4508x868.png",
-  "zwergisch": "assets/bilder/portal_kopfband_zwergisch_4508x868.png",
-  "elfisch": "assets/bilder/portal_kopfband_elfisch_4508x868.png",
-  "Trolle": "assets/bilder/portal_kopfband_trolle_4508x868.png",
-  "Ghule": "assets/bilder/portal_kopfband_schmiede_dorf_ghule_4508x868.png",
-  "Gnome": "assets/bilder/portal_kopfband_gnome_4508x868.png"
+  "menschlich": "assets/meshy_20261130/baender/head_menschlich.png",
+  "zwergisch": "assets/meshy_20261130/baender/head_zwergisch.png",
+  "elfisch": "assets/meshy_20261130/baender/head_elfisch.png",
+  "Trolle": "assets/meshy_20261130/baender/head_trolle.png",
+  "Ghule": "assets/meshy_20261130/baender/head_ghule.png",
+  "Gnome": "assets/meshy_20261130/baender/head_gnome.png"
  }
 }

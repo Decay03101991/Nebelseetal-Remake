@@ -13,17 +13,25 @@ behauptet, das es nicht ist.
 | **Wappen** | 6 | **im Spiel** | Detailpanel bei 64 px, mit Fraktionsnamen. **Nicht** auf der Weltkarte (F-100: Abzeichen dort entfernt); bei 19–40 px wären es nur Farbflecken |
 | **Menü-Icons** | 9 | **4 im Spiel, 5 ohne Platz** | Dorfzentrum, Lager, Kaserne und Forschung tragen ihr Bild. Die anderen fünf (Übersicht, Markt, Gilde, Portal, Diplomatie) sitzen auf Menüpunkten **ohne Gebäude** — die Wache `test_gebaeude_icons` hält fest: „“. Kein Bild für Weltpunkte. |
 | **Stadt-Kulissen** | 30 | **im Spiel** | Siedlungsansicht: 6 Völker × 5 Kategorien ersetzen das Panorama, 1:1-Ausschnitt wie F-45. Zuordnung Gebäude → Kategorie in `data/stadt_kulissen.json` (**VORSCHLAG**, von Daniel änderbar) |
-| **Kopfbänder** | 6 | **vorbereitet, nicht eingetragen** | geschnitten (aus dem 16:9-Bild, Studiogrund weg, 780 × 150) und gemessen, aber **nicht** in `data/portal_kopfbaender.json`: die Wache `test_bildpaket_dezember` (B8) hält fest, dass dort die sechs Pfade des Dezember-Auftrags wortgleich stehen. Die Meshy-Bänder sind die Reserve. |
-| **Neutrales Band** | 1 | **vorbereitet** | geschnitten und bereit (`band_header_neutral.png`); der Standard der Zuordnung bleibt aus demselben Grund der Ghule-Schnitt. |
-| **Ressourcenleiste** | 1 | **geschnitten, nicht eingetragen** | aus der einen 1536 × 864-Datei sind drei Stücke geworden (16 × 34 / 64 × 34 / 16 × 34). **Nicht** eingetragen: `test_ressourcenleiste` und `test_ressourcenleiste_t08` halten fest, dass die Leiste **gezeichnet** wird (kein Bild, feste Teilezahl). Entscheidung von Daniel. |
-| **Ladebilder** | 6 | **abgeleitet, kein Platz** | der Ladebildschirm zeigt **ein** festes Bild, bevor ein Volk gewählt ist (`assets/loadingpage/`). Ein Volks-Ladebild hätte dort keinen Bezug. Funktion `hintergrund_optik.pfad_ladebild` liegt bereit |
-| **Titelbilder** | 6 | **abgeleitet, kein Platz** | das Spiel hat **keinen** Titelbildschirm; die Startseite im Netz ist `index.html` (wartet auf Daniels Bildschirmfoto). Für einen Titelbildschirm wäre das ein eigener Schnitt |
-| **Dorfmarker** | 6 | **abgeleitet, kein Platz** | die Weltkarte zeigt Dörfer als **Burg** (F-100: kein Abzeichen, Daniel 13.11.2026). Die Silhouetten gehören zu einem Marker-Konzept, das es so nicht mehr gibt |
-| **UI-Knopf und -Panel** | 2 | **abgeleitet, kein Platz** | Knöpfe und Panels werden im Code gezeichnet (`gebaeude_optik.kasten_bild`); einen 9-Slice-Leser für `ui_panel`/`ui_button` gibt es nicht. Ein eigener Schnitt |
+| **Kopfbänder** | 6 | **im Spiel** | jedes Volk trägt sein eigenes Band in der Portal-Übersicht (780 × 150, aus dem 16:9-Bild geschnitten, Studiogrund entfernt). Daniels Freigabe 01.12.2026: „je nach fraktion die man spielt soll das jeweilige fraktions design verwendet werden" |
+| **Neutrales Band** | 1 | **im Spiel** | der Standard der Zuordnung: greift, wenn kein Volk gewählt ist oder für ein Volk keine Datei da ist |
+| **Ressourcenleiste** | 1 | **im Archiv, Reserve** | in drei Stücke geschnitten (16 × 34 / 64 × 34 / 16 × 34), aber nicht eingetragen: die Leiste bleibt gezeichnet, weil Daniel sie **eigenständig designen lassen will**. Liegt in `archiv/eingaben/20261130_meshy_bildassets/ableitungen/leiste_reserve/` |
+| **Ladebilder** | 6 | **im Archiv** | der Ladebildschirm zeigt **ein** festes Bild, bevor ein Volk gewählt ist (`assets/loadingpage/`); ein Volks-Ladebild hätte dort keinen Bezug. Im Archiv abgelegt, nicht in `assets` |
+| **Titelbilder** | 6 | **im Archiv** | das Spiel hat **keinen** Titelbildschirm; die Startseite im Netz ist `index.html`. Im Archiv abgelegt |
+| **Dorfmarker** | 6 | **im Archiv** | die Weltkarte zeigt Dörfer als **Burg** (F-100: kein Abzeichen). Im Archiv abgelegt |
+| **UI-Knopf und -Panel** | 2 | **im Archiv** | Knöpfe und Panels werden im Code gezeichnet; einen 9-Slice-Leser für `ui_panel`/`ui_button` gibt es nicht. Im Archiv abgelegt |
 
 **Summe:** 7 + 18 + 28 + 25 + 6 + 9 + 30 + 6 + 1 + 1 + 6 + 6 + 6 + 2 = **151**.
 
-**Bilanz nach Stand:** **118 im Spiel** (Kacheln 7, Waren 18, Einheiten 28, Fraktions-Einheiten 25, Wappen 6, Menü 4, Stadt 30) · **13 vorbereitet** (Menü 5, Kopfbänder 7, Leiste 1) · **20 ohne Platz im Spiel** (Ladebilder 6, Titelbilder 6, Marker 6, UI 2). Jede Zeile oben nennt den Grund.
+**Bilanz nach Stand (01.12.2026, nach Daniels Freigabe):** **125 im Spiel** (Kacheln 7, Waren 18, Einheiten 28,
+Fraktions-Einheiten 25, Wappen 6, Menü 4 von 9, Stadt 30, Kopfbänder 6, neutrales Band 1) · **5 Menü-Icons ohne Platz**
+(Menüpunkte ohne Gebäude) · **21 im Archiv** (Ladebilder 6, Titelbilder 6, Marker 6, UI 2, Leistenstücke 1).
+Jede Zeile oben nennt den Grund.
+
+**Ablage in `assets/meshy_20261130/` (nur was benutzt wird):** `baender`, `clean`, `einheiten`,
+`einheiten_fraktion`, `menue`, `stadt`, `terrain`, `wappen`, `waren`. Alles Ungenutzte liegt im Archiv
+(`archiv/eingaben/20261130_meshy_bildassets/ableitungen/`), damit der Bildordner übersichtlich bleibt. Regenerierbar
+mit den vier Werkzeugen in `tools/`.
 
 **EINE Schaltstelle:** `data/meshy_designs.json` mit den Kategorien `waren`, `einheiten`, `wappen`,
 `menue`, `stadt`, `kacheln`, `marker`, `ladebilder`, `titel`, `kopfbänder`. Aus = altes Bild, fehlende

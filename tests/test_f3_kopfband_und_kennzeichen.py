@@ -94,7 +94,10 @@ abschnitt("1. Die Zuordnung in data/portal_kopfbaender.json")
 # ==========================================================================
 check("1 die Zuordnungsdatei liegt in data/", os.path.exists(DATEI), DATEI)
 _standard, _zuordnung = M._lade_portal_kopfbaender()
-check("1 der Standard ist das Ghule-Band (Rueckfall fuer alle)", _standard == BAND, _standard)
+# GEAENDERT 01.12.2026 (Daniels Freigabe): Standard ist jetzt das neutrale Band, weil jedes Volk
+# sein eigenes Band traegt. Der Rueckfall bleibt derselbe Weg, nur die Datei ist eine andere.
+_STANDARD = "assets/meshy_20261130/baender/band_header_neutral.png"
+check("1 der Standard ist das neutrale Band (Rueckfall fuer alle)", _standard == _STANDARD, _standard)
 check("1 es gibt genau sechs Eintraege", len(_zuordnung) == 6, str(sorted(_zuordnung)))
 check("1 die Kennungen sind die aus data/voelker.json (kein zweiter Volksbegriff)",
       sorted(_zuordnung) == sorted(VOELKER), str(sorted(_zuordnung)))
@@ -119,14 +122,19 @@ abschnitt("2. Auswahl: sechs Voelker, sechs Dateien, Ghule-Rueckfall")
 # wird jetzt die Absicht dahinter: jedes Volk bekommt ein Band, und die Datei existiert wirklich.
 # Der Rueckfall auf den Standard wird darunter mit einer eigenen Zuordnungsdatei geprueft - dort
 # fehlt absichtlich ein Volk.
-_ghule = os.path.normcase(M.portal_kopfband_pfad("Ghule"))
+# Die Pruefungen unten bauen eine EIGENE Zuordnungsdatei mit dem Ghule-Schnitt als Standard; geprueft
+# wird dort der Rueckfall-WEG, nicht welche Datei im Spiel als Standard eingetragen ist (das ist die
+# Freigabe vom 01.12.2026 und steht in Block 1). Deshalb zeigt _ghule auf den Standard dieser
+# Testdatei, also auf BAND.
+# BAND ist eine PFADZEICHENKETTE, kein Tupel - os.path.join(ROOT, BAND), nicht *BAND.
+_ghule = os.path.normcase(os.path.join(ROOT, BAND))
 check("2 jedes Volk liefert ein Band, keines ist leer",
       all(M.portal_kopfband_pfad(v) for v in VOELKER), "-")
 check("2 jedes gelieferte Band liegt wirklich auf der Platte",
       all(os.path.isfile(M.portal_kopfband_pfad(v)) for v in VOELKER),
       str([os.path.basename(M.portal_kopfband_pfad(v) or "") for v in VOELKER]))
-check("2 Ghule traegt weiter den bewaehrten Schnitt", M.portal_kopfband_pfad("Ghule") and
-      os.path.normcase(M.portal_kopfband_pfad("Ghule")) == _ghule, _ghule)
+check("2 Ghule traegt sein eigenes Band (Freigabe 01.12.2026)",
+      (M.portal_kopfband_pfad("Ghule") or "").endswith("head_ghule.png"), M.portal_kopfband_pfad("Ghule"))
 
 # Jetzt mit sechs vorhandenen Testdateien + eigener Zuordnungsdatei.
 _tmp = tempfile.mkdtemp(prefix="f3_kopfband_")
@@ -159,7 +167,7 @@ try:
               M.portal_kopfband_pfad(VOELKER[0]).endswith("f3_probe_0_%d.png" % os.getpid()),
               M.portal_kopfband_pfad(VOELKER[0]))
     # Volk ohne Eintrag, Volk mit fehlender Datei -> Ghule-Band
-    check("2 ein unbekanntes Volk bekommt das Ghule-Band",
+    check("2 ein unbekanntes Volk bekommt das Standardband",
           os.path.normcase(M.portal_kopfband_pfad("Wolpertinger")) == _ghule, "-")
     _anlage2 = dict(_anlage)
     _anlage2["voelker"] = dict(_anlage["voelker"])
@@ -169,7 +177,7 @@ try:
     _ohne = M.portal_kopfband_pfad("Trolle")
     _erwartet = os.path.join(ROOT, *_anlage["voelker"]["Trolle"].split("/")) \
         if _anlage["voelker"].get("Trolle") else ""
-    check("2 eine fehlende Datei faellt auf das Ghule-Band zurueck (kein Absturz)",
+    check("2 eine fehlende Datei faellt auf das Standardband zurueck (kein Absturz)",
           os.path.normcase(_ohne) == _ghule, _ohne)
     # Standard selbst fehlt -> gar kein Bild, die Ansicht bleibt beim leeren Platz
     with open(_probe_datei, "w", encoding="utf-8") as f:
@@ -302,7 +310,7 @@ try:
                   bild is not None and abs(int(bild.height()) - round(150 * 780 / 780.0)) <= 3,
                   "-" if bild is None else str(bild.height()))
             app.state.spieler_fraktion = "Gnome"                     # Volk ohne eigene Datei
-            check("5 ein Volk ohne eigene Datei spielt das Ghule-Band",
+            check("5 ein Volk ohne eigene Datei spielt das Standardband",
                   os.path.normcase(M.portal_kopfband_pfad(app._kopfband_volk())) == _ghule,
                   M.portal_kopfband_pfad("Gnome"))
         finally:

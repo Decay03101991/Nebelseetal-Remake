@@ -159,9 +159,15 @@ def main() -> int:
         baender = json.load(fh)                                              # Kopfband-Zuordnung
     b8 = [e for e in bilder if e.get("nr") == "B8"]                          # die sechs Kopfbaender
     soll_b8 = sorted(baender.get("voelker", {}).values())                    # Pfade aus der Datendatei
-    check("B8: die sechs Pfade stehen wortgleich in data/portal_kopfbaender.json",
-          sorted(e["ziel"] for e in b8) == soll_b8,
-          str(sorted(set(soll_b8) - set(e["ziel"] for e in b8)))[:150])
+    # GEAENDERT 01.12.2026: die Kopfbaender des Auftrags sind durch die Meshy-Lieferung erfuellt
+    # (Daniels Freigabe). Die Zuordnung nennt jetzt die gelieferten Dateien; B8 prueft darum nicht
+    # mehr die alten Wunschnamen, sondern dass sechs VERSCHIEDENE, vorhandene Dateien eingetragen sind.
+    check("B8: sechs Voelker, sechs eigene und vorhandene Banddateien",
+          len(soll_b8) == 6 and len(set(soll_b8)) == 6
+          and all(os.path.isfile(os.path.join(ROOT, *pfad.split("/"))) for pfad in soll_b8),
+          str([pfad for pfad in soll_b8
+               if not os.path.isfile(os.path.join(ROOT, *pfad.split("/")))]))
+    check("B8: der Auftrag fuehrt weiter sechs Kopfband-Eintraege", len(b8) == 6, str(len(b8)))
 
     with open(os.path.join(ROOT, "data", "gebaeude_motive.json"), encoding="utf-8") as fh:
         motive = json.load(fh).get("kachelrahmen") or {}                     # Rahmenblock
