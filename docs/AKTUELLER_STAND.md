@@ -1,3 +1,33 @@
+# STAND 01.12.2026, 17:36 - Designpaket eingebaut, Sammellauf 241/241 (Register 694/695)
+
+**Kopf:** `git log -1` ist maßgeblich. **Sammellauf: 241 von 241 grün, 0 rot, 2 ausgesetzt**,
+243 Dateien, **12.567 Prüfungen, 0 Fehler**, 1048 s (`docs/audits/sammellauf_20261201_1736.log`).
+
+## Was jetzt im Spiel ist
+
+| Gruppe | Anzahl | Wirkung |
+|---|---|---|
+| Geländekacheln | 7 | Weltkarte: Textur als feines Detail (Hochpass 40 %) über dem weichgerechneten Farbfeld |
+| Waren-Icons | 18 | Lager, Handel, Menüs |
+| Einheiten-Icons | 28 | Ausbildung (Gauner trägt das Gauklerbild) |
+| Fraktions-Einheiten | 25 | Ausbildung je Volk (fünf Völker; Menschen neutral) |
+| Wappen | 6 | Detailpanel bei 64 px, nicht auf der Karte (F-100) |
+| Menü-Icons | 4 von 9 | nur Menüpunkte MIT Gebäude (Wache: Weltpunkte ohne Icon) |
+| Stadt-Kulissen | 30 | Siedlungsansicht je Volk × Gebäudekategorie |
+
+**118 im Spiel · 13 vorbereitet · 20 ohne Platz** — jede Zeile mit Grund in `docs/DESIGNPAKET_20261201.md`.
+Vorbereitet: Kopf- und Neutralbänder (B8 hält die Dezember-Pfade) und die drei Leistenstücke (Wachen halten
+die gezeichnete Leiste). Ohne Platz: Ladebilder, Titelbilder, Marker, UI-Knopf/-Panel.
+
+## Was als Nächstes ansteht
+
+1. **V_0.0.6** bauen und veröffentlichen (Zähler 6) — der Plan steht in der Übergabe.
+2. **Ressourcenleiste und Kopfbänder** brauchen Daniels Entscheidung (Bild statt Zeichnung, B8 ablösen).
+3. **A3 (festes Spielfeld)** ist gebaut, aber von keinem Menschen gesehen.
+4. **Dezember-Bildpaket weiter 0 von 18**; Claudes Fassung 3 nicht nachgerechnet.
+
+---
+
 # STAND 01.12.2026, 14:35 - V_0.0.5 mit den neuen Designs auf GitHub (Register 687/688)
 
 **Kopf:** `git log -1` ist maßgeblich; Stand `9acb659`, Tag `v_0.0.5`. **Online ist jetzt V_0.0.5**
