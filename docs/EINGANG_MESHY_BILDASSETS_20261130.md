@@ -85,7 +85,7 @@ noch **kein** Bild eingebaut.
 | Kategorie | Stand | Beleg |
 |---|---|---|
 | **Waren-Icons (18)** | **eingeschaltet** - ersetzen die Originalbilder im Lager und in Menüs | `data/meshy_designs.json`; 18 von 18 aufgelöst, 0 tote Pfade |
-| **Einheiten-Icons (27 von 28)** | **eingeschaltet** | 27 von 28 aufgelöst; **Gauner** bleibt alt, weil Meshy `icon_unit_gaukler` liefert - Gaukler und Gauner sind im Spiel nicht dasselbe, die Zuordnung ist offen |
+| **Einheiten-Icons (28 von 28)** | **eingeschaltet** | alle aufgelöst; **Gauner** bekommt das Gauklerbild (`ALIASE` in `src/meshy_designs.py`) - Daniels Entscheidung 01.12.2026: „ein gauner stellt aber auch dar was noetig ist zum betruegen". Die Datei behaelt ihren Namen, damit belegbar bleibt, welches Bild woher kommt |
 | **Wappen (6)** | **aus** | gemessen: alle sechs haben einen gemalten grauen Grund (Randanteil 0,16 bis 0,26, Freistellen greift nicht), bei 40 px Anzeigegroesse kein Motiv mehr erkennbar (`docs/wappen_vergleich_20261201.png`) |
 | Kacheln, Marker, Stadt, Titel, Lade, Kopfbänder | abgeleitet, aber **aus** | Gründe je Kategorie in `data/meshy_designs.json` unter `warum_noch_aus` |
 
@@ -93,3 +93,26 @@ noch **kein** Bild eingebaut.
 (151 Dateien: 56 Flaechen ohne Freistellung, 20 geflutet, 18 schon transparent, 56 mit gemaltem Grund,
 1 ohne Groesse - `bar_res_elements`). Jede Ableitung ist nachgemessen: `docs/meshy_aufbereitung.json`.
 Der Schalter ist EINE Datei (`data/meshy_designs.json`); aus = altes Bild, fehlende Datei = alter Pfad.
+
+## 7. Geländekacheln: nachgerechnet, noch nicht eingeschaltet
+
+Wie geliefert waren die sieben Kacheln **bis zu 98 Stufen je Kanal zu dunkel** gegenüber der im Auftrag
+genannten Zielfarbe und die Kanten passten nicht zusammen (13 bis 25 Stufen Sprung — im 64er-Raster ein
+sichtbares Gitter). `tools/meshy_kacheln_naht.py` rechnet beides nach, ohne das Master zu verändern:
+
+| Kachel | Mittelwert vorher | nachher | Soll | Seam-Verhältnis (Naht ÷ normaler Nachbarunterschied) |
+|---|---|---|---|---|
+| grasland | #47461C | #85A84E | #86A84E | 1,00 |
+| steppe | #AF8A4F | #CEB577 | #CDB577 | 0,92 |
+| wald | #24361E | #3E6F44 | #3E6E44 | 1,32 |
+| huegel | #603C1E | #AF8059 | #B0805A | 1,10 |
+| berg | #626A71 | #A7ACBD | #A7ADBD | 1,10 |
+| nebelsee | #426379 | #4D89B0 | #4E89B0 | 0,90 |
+| sumpf | #3D422E | #5F7A6A | #5E7A6A | 0,88 |
+
+Ein Seam-Verhältnis um 1,0 heißt: der Unterschied zwischen linker und rechter Kante ist so groß wie
+der zwischen zwei beliebigen Nachbarspalten — also keine Schnittkante. Zahlen: `docs/meshy_kacheln.json`.
+
+**Einschalten ist ein eigener Schritt**, weil die Zielfarben des Auftrags von den heutigen
+Geländefarben des Spiels abweichen: die Kontraste der Dorfmarker (C1, gegen alle sieben Geländearten
+gemessen) gelten dann nicht mehr und müssen neu gemessen werden.

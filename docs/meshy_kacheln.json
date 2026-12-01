@@ -1,0 +1,219 @@
+[
+ {
+  "datei": "tile_berg.png",
+  "ziel": [
+   167,
+   173,
+   189
+  ],
+  "vorher": {
+   "mittel": [
+    98,
+    106,
+    113
+   ],
+   "kanten": [
+    13.66,
+    14.78
+   ]
+  },
+  "nachher": {
+   "mittel": [
+    167,
+    172,
+    189
+   ],
+   "kanten": [
+    9.59,
+    9.45
+   ]
+  },
+  "abweichung_ziel": 1
+ },
+ {
+  "datei": "tile_grasland.png",
+  "ziel": [
+   134,
+   168,
+   78
+  ],
+  "vorher": {
+   "mittel": [
+    71,
+    70,
+    28
+   ],
+   "kanten": [
+    13.3,
+    10.3
+   ]
+  },
+  "nachher": {
+   "mittel": [
+    133,
+    168,
+    78
+   ],
+   "kanten": [
+    4.05,
+    4.14
+   ]
+  },
+  "abweichung_ziel": 1
+ },
+ {
+  "datei": "tile_huegel.png",
+  "ziel": [
+   176,
+   128,
+   90
+  ],
+  "vorher": {
+   "mittel": [
+    96,
+    60,
+    30
+   ],
+   "kanten": [
+    10.95,
+    9.64
+   ]
+  },
+  "nachher": {
+   "mittel": [
+    175,
+    128,
+    89
+   ],
+   "kanten": [
+    7.12,
+    6.2
+   ]
+  },
+  "abweichung_ziel": 1
+ },
+ {
+  "datei": "tile_nebelsee.png",
+  "ziel": [
+   78,
+   137,
+   176
+  ],
+  "vorher": {
+   "mittel": [
+    66,
+    99,
+    121
+   ],
+   "kanten": [
+    12.92,
+    24.68
+   ]
+  },
+  "nachher": {
+   "mittel": [
+    77,
+    137,
+    176
+   ],
+   "kanten": [
+    2.6,
+    4.85
+   ]
+  },
+  "abweichung_ziel": 1
+ },
+ {
+  "datei": "tile_steppe.png",
+  "ziel": [
+   205,
+   181,
+   119
+  ],
+  "vorher": {
+   "mittel": [
+    175,
+    138,
+    79
+   ],
+   "kanten": [
+    12.34,
+    12.34
+   ]
+  },
+  "nachher": {
+   "mittel": [
+    206,
+    181,
+    119
+   ],
+   "kanten": [
+    6.59,
+    7.33
+   ]
+  },
+  "abweichung_ziel": 1
+ },
+ {
+  "datei": "tile_sumpf.png",
+  "ziel": [
+   94,
+   122,
+   106
+  ],
+  "vorher": {
+   "mittel": [
+    61,
+    67,
+    46
+   ],
+   "kanten": [
+    14.2,
+    9.71
+   ]
+  },
+  "nachher": {
+   "mittel": [
+    95,
+    122,
+    106
+   ],
+   "kanten": [
+    4.97,
+    6.32
+   ]
+  },
+  "abweichung_ziel": 1
+ },
+ {
+  "datei": "tile_wald.png",
+  "ziel": [
+   62,
+   110,
+   68
+  ],
+  "vorher": {
+   "mittel": [
+    36,
+    54,
+    30
+   ],
+   "kanten": [
+    9.15,
+    9.26
+   ]
+  },
+  "nachher": {
+   "mittel": [
+    62,
+    111,
+    68
+   ],
+   "kanten": [
+    8.49,
+    6.55
+   ]
+  },
+  "abweichung_ziel": 1
+ }
+]

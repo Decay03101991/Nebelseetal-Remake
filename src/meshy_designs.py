@@ -75,6 +75,13 @@ def _pfad(gruppe: str, datei: str) -> str:
     return ""
 
 
+# Daniels Entscheidung 01.12.2026: das Bild zeigt einen Gaukler ("das bild stellt zwar einen gaukler
+# dar, ein gauner stellt aber auch dar was noetig ist zum betruegen usw") - das Gauklerbild gilt
+# darum fuer die Einheit GAUNER. Die Datei behaelt ihren Namen (icon_unit_gaukler), die Zuordnung
+# steht hier und nicht in einer umbenannten Kopie: so bleibt belegbar, welches Bild woher kommt.
+ALIASE = {"Gauner": "Gaukler"}
+
+
 def ware_icon(name: str, alt: str = "") -> str:
     """Warenbild: 'Schwert' -> 'assets/meshy_20261130/…/icon_goods_schwert.png' (sonst alt)."""
     if not aktiv("waren"):
@@ -86,6 +93,7 @@ def einheiten_icon(name: str, alt: str = "", volk: str = "") -> str:
     """Einheitenbild; mit `volk` die Fraktions-Fassung (icon_unit_zwerg_…), sonst die neutrale."""
     if not aktiv("einheiten"):
         return alt
+    name = ALIASE.get(str(name), name)
     teil = stamm(volk) + "_" if volk else ""
     return _pfad("einheiten" if not volk else "einheiten_fraktion", "icon_unit_" + teil + stamm(name)) or alt
 
