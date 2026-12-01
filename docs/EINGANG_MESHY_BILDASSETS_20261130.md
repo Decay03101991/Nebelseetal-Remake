@@ -1,0 +1,81 @@
+# Eingang: Meshy-Bildassets (30.11./01.12.2026) — gesichtet, gezaehlt, abgelegt
+
+**Stand 01.12.2026, 01:30. Quelle:** Daniel lieferte den Desktop-Ordner `Meshy Bildassets`
+(26 ZIPs, 232 MB) plus den alten Auftrag und vier Referenzbilder. Dieses Blatt haelt fest, was
+wirklich geliefert wurde — jede Zahl gemessen, nicht aus der Selbstauskunft uebernommen.
+
+**Ablage (nicht im Git, `/archiv/` ist ausgenommen):**
+
+```
+archiv/eingaben/20261130_meshy_bildassets/
+    zips/            26 ZIPs, Hash je Datei geprueft (Quelle = Kopie)
+    masters/         151 PNGs unveraendert, so wie geliefert
+    beipack/         Asset-Manifest.txt, AUFTRAG_MESHY_BILDASSETS.txt, 4 alte Referenzbilder
+    MANIFEST_SHA256.txt
+```
+
+Der Desktop-Ordner ist nach der Hashpruefung geraeumt. `archiv/` steht in `.gitignore`, das Repo
+waechst also nicht; die Ablage ist 413 MB.
+
+## 1. Was geliefert wurde (gemessen mit Pillow, `csv`-Inventar im Scratch)
+
+| Gruppe | Dateien | Groesse | Farbtyp |
+|---|---|---|---|
+| Terrain-Kacheln `tile_*` | 7 | 1024 x 1024 | RGB |
+| Stadt-Hintergruende `bg_town_*` (6 Voelker x 5 Gebaeude) | 30 | 1024 x 1024 | RGB |
+| Titelbilder `bg_title_*` | 6 | 1536 x 864 | RGB |
+| Ladebilder `bg_loading_*` | 6 | 1024 x 1024 | RGB |
+| Titelbaender `head_*` | 6 | 1536 x 864 | RGB |
+| Leiste + neutrales Band | 2 | 1536 x 864 | RGB / RGBA |
+| Dorfmarker `mark_*` | 6 | 1024 x 1024 | 3 davon RGBA |
+| Wappen `crest_*` | 6 | 1024 x 1024 | RGB |
+| Menue-Icons `icon_menu_*` | 9 | 1024 x 1024 | RGB |
+| UI `ui_button`, `ui_panel` | 2 | 1024 x 1024 | RGB |
+| Einheiten `icon_unit_*` (Hauptauftrag) | 28 | 1024 x 1024 | 8 davon RGBA |
+| Fraktions-Einheiten `icon_unit_<volk>_*` (Nachlauf) | 25 | 1024 x 1024 | RGB |
+| Waren `icon_goods_*` | 18 | 1024 x 1024 | 8 davon RGBA |
+| **Summe** | **151** | 137 x 1024², 14 x 1536x864 | 19 RGBA, 132 RGB |
+
+**Namensabgleich gegen `Asset-Manifest.txt`:** 151 Namen im Manifest, 151 geliefert,
+**0 fehlend, 0 zusaetzlich**. Die Dateinamen sind genau die bestellten (klein, Unterstriche,
+keine Umlaute). Bildgleiche Dubletten: **keine** (Pixel-Hash je Datei verglichen).
+
+## 2. Abweichungen vom Auftrag (`AUFTRAG_MESHY_BILDASSETS.txt`)
+
+1. **Transparenz fehlt bei 132 von 151 Dateien** (§3.2 verlangt Alpha fuer jedes Objekt). Gemessen
+   am Rand: 19 Dateien haben echte Transparenz; bei den uebrigen ist der Grund eine Flaeche.
+   Wichtig fuer die Nutzung: viele haben einen **schwarzen** Grund (verschwindet auf dem dunklen
+   Spiel-UI von selbst), die **Wappen und zwei Marker** einen **grauen** (127,127,127 — wuerde als
+   graue Platte sichtbar), der Rest einen **gemalten** Grund.
+2. **Groessen sind Master, nicht Spielgroessen.** Bestellt waren u. a. 64 x 64 (Kacheln),
+   96 x 96 (Waren, Einheiten), 128 x 128 (Wappen), 256 x 256 (Marker), 1142 x 1120 (Stadt).
+   Geliefert ist durchgehend 1024 x 1024 (Titel/Baender 1536 x 864) — also **herunterzurechnen**,
+   nicht unbrauchbar, aber ein eigener Arbeitsschritt.
+3. **Nahtlosigkeit der Kacheln ist nicht belegt.** Der Auftrag verlangt nahtlose Kacheln auf allen
+   vier Kanten; eine Einzelkachel beweist das nicht. Pruefung erst beim Einbau (Kante links gegen
+   rechts, oben gegen unten messen), nicht vorher behaupten.
+4. **Kein Text, kein Wasserzeichen** in den Bildern (Stichproben Kanten/Gruppen angesehen).
+
+## 3. Abrechnung laut Beipack (Selbstauskunft Meshy, NICHT von uns gemessen)
+
+`Asset-Manifest.txt` nennt 9 Credits je Bild: 126 Assets Hauptauftrag (1.134 Credits) plus
+25 Fraktions-Einheiten (225 Credits) = **151 Assets, 1.350 Credits**. Das ist die Angabe des
+Anbieters; unser Konto zeigt aktuell **1 Credit** Rest — die Bestellung ist also bezahlt und
+verbraucht. Pruefbar ist nur der Reststand, nicht die 1.350.
+
+## 4. Was das NICHT ist
+
+Diese Lieferung ist der **alte Auftrag (151 Assets, Voelker-Ebene)** — nicht das Dezember-Bildpaket
+mit den 18 Bloecken aus Claudes Zeichner-Fassung. Die Zeile „Bilder: 0 von 18" im Stand-Blatt
+bleibt also richtig; hier sind 151 andere Bilder angekommen.
+
+## 5. Offen — Daniels Entscheidungen
+
+1. **Freistellen:** nur die grauen/gemalten Gruende (Wappen, zwei Marker, Menue) oder alle 132?
+2. **Spielgroessen ableiten** als zweite Fassung (Originale bleiben) — ja/nein?
+3. **Reihenfolge des Einbaus:** Kacheln → Marker/Wappen → Waren → Einheiten → Stadt → Titel/Menue?
+4. **25 Fraktions-Einheiten:** ins Spiel oder nur Vorrat?
+5. **Nahtlose Kacheln:** reicht Herunterrechnen, oder eigener Neubau der sieben Kacheln?
+
+Bis zu diesen Antworten liegt die Lieferung vollstaendig und hashgeprueft im Archiv; im Spiel ist
+noch **kein** Bild eingebaut.

@@ -1,3 +1,35 @@
+# STAND 01.12.2026, 01:35 - Meshy-Lieferung gesichtet und abgelegt, DeepSeek-Export geräumt (Register 681)
+
+**Kopf:** maßgeblich ist `git log -1`. Sitzung `01.12.26_V_0.0.5_Session_03` (online V_0.0.4,
+gearbeitet wird an V_0.0.5; laufende Nummer 03 aus `state.db` gemessen, nicht aus der Startzeile).
+**Prüfstand:** liegt bei 241 von 241 (Lauf 18.11., 23:19) — in dieser Sitzung **kein** Sammellauf,
+weil nur abgelegt und gemessen wurde; der nächste Einbau bringt den Lauf.
+
+## Was diese Sitzung gebracht hat
+
+1. **Meshy-Lieferung eingegangen und geprüft:** 26 ZIPs, **151 PNGs**, Namensabgleich gegen
+   `Asset-Manifest.txt` **151 von 151, 0 fehlend, 0 zusätzlich**, keine bildgleichen Dubletten.
+   Ablage hashgeprüft unter `archiv/eingaben/20261130_meshy_bildassets/` (nicht im Git),
+   Desktop-Ordner danach geräumt. Blatt: `docs/EINGANG_MESHY_BILDASSETS_20261130.md`.
+2. **Zwei Befunde gegen den Auftrag:** 132 von 151 Bildern **ohne Transparenz** (§3.2), und alle
+   Größen sind Master (1024², Titel/Bänder 1536 x 864) statt der bestellten Spielgrößen. Nahtlosigkeit
+   der sieben Kacheln ist **nicht belegt** — Prüfung erst beim Einbau.
+3. **Diese Lieferung ist der alte Auftrag (151 Assets, Völker-Ebene)**, nicht das Dezember-Bildpaket:
+   „Bilder 0 von 18" bleibt richtig.
+4. **DeepSeek-Export 01.11. abgelegt und geräumt:** fünfte Ausfertigung, Inhalt gleich, Tagessumme
+   weiter 5,6782 USD. **Aus diesem Export wird keine Kostenzeile ins Spielprotokoll gebucht** —
+   der Tag enthält Fremdarbeit, und der Export kennt nur Stunde und Modell, keine Sitzung
+   (Rechenweg und Verwerfen der Schätzung: `D:\Arbeiten\Finanzen\00_Uebersicht\DeepSeek_Kosten\README_Kostenuebersicht.md`, Nachtrag 01.12.).
+
+## Was als Nächstes ansteht
+
+1. **Fünf Entscheidungen von Daniel** (Freistellen, Spielgrößen, Reihenfolge, Fraktions-Einheiten,
+   nahtlose Kacheln) — dann Einbau in der Reihenfolge Kacheln → Marker/Wappen → Waren → Einheiten →
+   Stadt → Titel/Menü, je Schritt Prüfstand und Commit.
+2. **Claudes Zeichner-Fassung 3 ist weiter NICHT nachgerechnet** (Übergabe 19.11., Abschnitt 4).
+
+---
+
 # STAND 18.11.2026, 23:55 - Bilder-Abnahme misst Farbtyp und Seitenverhältnis (Register 676)
 
 **Kopf:** maßgeblich ist `git log -1`. Sitzung `18.11.26_V_0.0.5_Session_02` (online ist V_0.0.4,
