@@ -8,7 +8,7 @@ nicht in eine Veroeffentlichung; sie bleibt im Projekt.
 
 Daniel hat die Rueckmeldung am 01.12.2026 im Chat weitergegeben, woertlich:
 
-> „“
+> „[Textverlust]“
 
 **Was gelobt wurde:** Menuefuehrung — schnelles Verstaendnis, gut durchgekommen.
 

@@ -66,7 +66,7 @@ verbraucht. Pruefbar ist nur der Reststand, nicht die 1.350.
 ## 4. Was das NICHT ist
 
 Diese Lieferung ist der **alte Auftrag (151 Assets, Voelker-Ebene)** — nicht das Dezember-Bildpaket
-mit den 18 Bloecken aus Claudes Zeichner-Fassung. Die Zeile „“ im Stand-Blatt
+mit den 18 Bloecken aus Claudes Zeichner-Fassung. Die Zeile „[Textverlust]“ im Stand-Blatt
 bleibt also richtig; hier sind 151 andere Bilder angekommen.
 
 ## 5. Offen — Daniels Entscheidungen
@@ -85,7 +85,7 @@ noch **kein** Bild eingebaut.
 | Kategorie | Stand | Beleg |
 |---|---|---|
 | **Waren-Icons (18)** | **eingeschaltet** - ersetzen die Originalbilder im Lager und in Menüs | `data/meshy_designs.json`; 18 von 18 aufgelöst, 0 tote Pfade |
-| **Einheiten-Icons (28 von 28)** | **eingeschaltet** | alle aufgelöst; **Gauner** bekommt das Gauklerbild (`ALIASE` in `src/meshy_designs.py`) - Daniels Entscheidung 01.12.2026: „“. Die Datei behaelt ihren Namen, damit belegbar bleibt, welches Bild woher kommt |
+| **Einheiten-Icons (28 von 28)** | **eingeschaltet** | alle aufgelöst; **Gauner** bekommt das Gauklerbild (`ALIASE` in `src/meshy_designs.py`) - Daniels Entscheidung 01.12.2026: „[Textverlust]“. Die Datei behaelt ihren Namen, damit belegbar bleibt, welches Bild woher kommt |
 | **Wappen (6)** | **aus** | gemessen: alle sechs haben einen gemalten grauen Grund (Randanteil 0,16 bis 0,26, Freistellen greift nicht), bei 40 px Anzeigegroesse kein Motiv mehr erkennbar (`docs/wappen_vergleich_20261201.png`) |
 | Kacheln, Marker, Stadt, Titel, Lade, Kopfbänder | abgeleitet, aber **aus** | Gründe je Kategorie in `data/meshy_designs.json` unter `warum_noch_aus` |
 

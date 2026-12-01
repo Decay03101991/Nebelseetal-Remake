@@ -9,7 +9,7 @@ nichts, du startest kein Spiel, du committest nicht.
   schreiben: `docs/design/SPIELSPANNUNG_UND_BOTTAKTIK_20261101.md`.
 * **Verboten:** jede andere Datei ändern, löschen, verschieben; `git` irgendeines Befehls benutzen;
   Tests oder das Spiel starten; Zahlen erfinden, die als Originalwert auftreten.
-* **Sprache:** Deutsch. **Anführungszeichen paarig** („“), nie ein gerades Zeichen allein — eine
+* **Sprache:** Deutsch. **Anführungszeichen paarig** („[Textverlust]“), nie ein gerades Zeichen allein — eine
   Prüfdatei zählt sie sonst und wird rot.
 
 ## 1. Daniels Vorgabe — wörtlich
@@ -116,7 +116,7 @@ Mana-Erzeugung gegen Transferkosten, Götterschutz gegen Reisefreigabe).
 
 **G. Top 10 nach Wirkung je Aufwand.** Tabelle `Rang | Maßnahme | Wirkung auf Spannung (1–5) |
 Aufwand S/M/L | betroffene Dateien | Prüfdatei | Risiko`. Reihenfolge so, dass **jeder Schritt einzeln
-spielbar bleibt**. Danach ein kurzer Abschnitt „“ mit Begründung.
+spielbar bleibt**. Danach ein kurzer Abschnitt „[Textverlust]“ mit Begründung.
 
 **H. Was du nicht belegen kannst.** Liste: jede Stelle, an der die Quellen (Handbuch, Code) schweigen
 und dein Vorschlag reine Design-Entscheidung ist. Diese Liste ist Pflicht — sie trennt Originaltreue

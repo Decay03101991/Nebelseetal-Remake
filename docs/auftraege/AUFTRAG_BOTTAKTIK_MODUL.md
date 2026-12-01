@@ -62,7 +62,7 @@ Lies außerdem, bevor du schreibst:
    `random.Random("nebel-bot-<name>-<n>")` — gleicher Bot, gleiche Lage, auch nach einem Neustart.
    Höchstens 3 Dörfer je Bot. Innerhalb des Rasters bleiben (Welt ist 20 x 20 Felder, `MAPS` in
    `src/main.py`).
-6. **`entfernung(a, b)`**: Manhattan-Abstand, als Ersatz für die heutige Schätzung „“.
+6. **`entfernung(a, b)`**: Manhattan-Abstand, als Ersatz für die heutige Schätzung „[Textverlust]“.
 7. **`tick(bot, welt, jetzt, rng)` → `dict`**: EINE Entscheidung je Aufruf, Rückgabe mindestens
    `{"zustand", "taktik", "aktion", "ziel", "signal", "grund"}`. Aktionen: `sammeln`, `wachsen`,
    `sichern`, `suchen`, `marschieren`, `raeubern`, `fliehen`, `raechen`, `warten`.
