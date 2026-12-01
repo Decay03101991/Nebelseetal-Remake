@@ -1,8 +1,11 @@
-# STAND 01.12.2026, 21:05 - V_0.0.6 gebaut, Sammellauf 241/241 (Register 700)
+# STAND 01.12.2026, 21:16 - V_0.0.6 ONLINE, Sammellauf 241/241 (Register 700/701)
 
 **Kopf:** `git log -1` ist massgeblich. **Sammellauf: 241 von 241 gruen, 0 rot, 2 ausgesetzt**, 243 Dateien,
 **12.569 Pruefungen, 0 Fehler**, 1207 s (`docs/audits/sammellauf_20261201_2039.log`), gestartet 20:39 auf
 `f0cda3c` - also NACH der Reparatur, die den ersten Lauf rot gemacht hatte.
+
+**Online ist V_0.0.6** (Release 01.12.2026, 21:15, `prerelease`): EXE und Quell-ZIP als Anhaenge per API
+nachgelesen, beide `uploaded`; die Dateien stehen nur unter `/releases/tag/v_0.0.6`.
 
 **Gebaut:** `Nebelseetal_Pre_Release_V_0.0.6.exe`, **156.078.552 Byte** (148,8 MB),
 SHA256 `195482f3160f6d8141d5531ac0c771045a6042ba00754e01aa2d0b287cf2396c`, genau eine EXE im Projektordner,
