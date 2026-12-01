@@ -23,7 +23,11 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER = os.path.join(WURZEL, "archiv", "eingaben", "20261130_meshy_bildassets", "masters")
 ZIELORDNER = os.path.join(WURZEL, "assets", "meshy_20261130", "terrain")
 BERICHT = os.path.join(WURZEL, "docs", "meshy_kacheln.json")
-KANTE = 64
+# A1 (anonyme Rueckmeldung 01.12.2026: "die Bilder recht verpixelt"): die Weltkarte zeichnet je
+# Feld in 16 bis 96 px (WELT_ZOOM_STUFEN). Eine 64-px-Kachel wird bei 96 px HOCHGERECHNET und
+# dadurch unscharf. Deshalb 256 px: das Spiel rechnet immer herunter, nie hoch. Der Auftrag
+# nennt 64 px als ANZEIGEgroesse - die bleibt, die Datei ist nur groesser.
+KANTE = 256
 
 # Die ZIELFARBE kommt aus data/gelaende.json - das ist die Farbe, die das Spiel heute zeichnet
 # (D-5a, 09.11.2026). Wuerde man stattdessen die Palette aus dem Auftrag (#86A84E usw.) nehmen,

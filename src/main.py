@@ -15884,6 +15884,13 @@ class NebelseetalApp:
                 return
         except Exception:
             return
+        # A2 (anonyme Rueckmeldung 01.12.2026: "die Landschaft scrollt immer, wenn ich eine Kachel
+        # veraendern wollte"): die Ansicht VOR dem Neuzeichnen merken und danach zuruecksetzen.
+        # Vorher sprang die Karte nach jedem Zeichnen an den Anfang.
+        try:
+            _ansicht = (canvas.xview()[0], canvas.yview()[0])
+        except Exception:
+            _ansicht = None
         canvas.delete("all")
         gitter = max(1, int(self._map_size or size or 20))
         zelle = int(getattr(self, "welt_zelle", WELT_ZOOM_STANDARD))
@@ -15986,6 +15993,12 @@ class NebelseetalApp:
             canvas.create_text(cx, cy, text=f"{stunden:02d}:{minuten:02d}:{sekunden:02d}",
                                fill="#FFD166", font=("TkDefaultFont", 8, "bold"))
         self._welt_uebersicht_zeichnen()
+        if _ansicht is not None:                                   # A2: Ansicht zurueckholen
+            try:
+                canvas.xview_moveto(_ansicht[0])
+                canvas.yview_moveto(_ansicht[1])
+            except Exception:
+                pass
     # ---------- Angriff: kampf + kampfbericht (Umsetzungsplan, Abschnitte 1.3 und 2) ----------
     #
     # Vorher rechnete die Oberflaeche mit einer eigenen Daumenformel ("mehr Kampfkraft als der
