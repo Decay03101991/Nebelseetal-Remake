@@ -19,7 +19,7 @@ gelieferten Bildern und dem Platz oder Grund je Bild steht in `docs/DESIGNPAKET_
 | **Wappen** | sechs Wappen freigestellt und im Detailpanel bei 64 px, mit Fraktionsnamen. **Nicht** auf der Weltkarte (F-100) — bei 19 bis 40 px waeren es Farbflecken | **ja** |
 | **A1 Gelaendekacheln** | von 64 auf **256 px**: die Weltkarte zeichnet je Feld 16 bis 96 px, eine 64-px-Datei wurde bei 96 px hochgerechnet und unscharf | **ja** — Weltkarte |
 | **A2 Ansicht halten** | die Karte springt nach dem Aendern einer Kachel nicht mehr an den Anfang; die Ansicht wird vorher gemerkt und zurueckgesetzt | **ja** |
-| **A3 festes Spielfeld** | die Zeichenflaeche steht fest im Fenster, gescrollt wird **innerhalb** der Karte, und die Karte startet mittig auf der eigenen Siedlung | **ja** |
+| **A3 festes Spielfeld** | **berichtigt am 02.12.2026 (Register 703):** die Siedlungskarte ist schon ein festes Spielfeld (658 x 658 px gemessen), die Seite rollt nicht, die Textspalte rollt innen - das ist die Zusage der Rueckmeldung. Der Einbau von Register 692 landete dagegen in der seit 01.11.2026 STILLGELEGTEN Weltkarten-Ansicht und hat keine Wirkung | **ja, aber nicht durch den Einbau von 692** |
 | **Schalter** | `data/meshy_designs.json` entscheidet je Kategorie; aus = altes Bild, fehlende Datei = alter Pfad | nein |
 
 ## Pruefstand dieser Fassung
@@ -47,3 +47,16 @@ gelieferten Bildern und dem Platz oder Grund je Bild steht in `docs/DESIGNPAKET_
   auf Voelker-Ebene, nicht das Paket aus Claudes Zeichner-Fassung 3.
 - **Der Bildschirmfoto-Platzhalter auf der Startseite ist noch leer** — das Foto kommt von Daniel.
 - **Kein Sieg, sondern Ruhm:** vier Auszeichnungen; die Partie endet nicht mit einem Siegbildschirm.
+
+
+## Berichtigung (02.12.2026, Register 703)
+
+Diese Fassung hat A3 (festes Spielfeld) als eingebaut gefuehrt. Nachgemessen am 02.12.2026 gilt:
+
+- Der Einbau von Register 692 steht in `_render_maps` - der am 01.11.2026 (S-2, Daniels Wort: „Die Weltkarte soll weg“)
+  stillgelegten Weltkarten-Ansicht. Sie ist in keiner Ansichtstabelle verdrahtet und wird nirgends aufgerufen.
+- Die Zusage der Rueckmeldung traegt bereits die lebende Siedlungskarte: Seite rollt nicht (Rollbereich 785 = sichtbare
+  785 px), Textspalte rollt innen (eigener Rollbalken), Spielfeld steht als eigene Leinwand 658 x 658 px und bleibt beim
+  Rollen der Spalte an seiner Stelle (Versatz 0,0). Neue Wache: `tests/test_a3_festes_spielfeld.py` (13 Pruefungen).
+- Was weiter offen ist, ist nur „mittig“: das Spielfeld steht rechts neben der Textspalte - so ist es mit F-47
+  entschieden.

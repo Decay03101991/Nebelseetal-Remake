@@ -23,7 +23,7 @@ SHA256 `195482f3160f6d8141d5531ac0c771045a6042ba00754e01aa2d0b287cf2396c`, genau
 | Wappen | 6 | Detailpanel bei 64 px (nicht auf der Weltkarte, F-100) |
 | A1 Gelaendekacheln | 7 | 256 px statt 64 px - keine Hochrechnung mehr auf der Weltkarte |
 | A2 Ansicht halten | - | die Karte springt nach einer Aenderung nicht mehr an den Anfang |
-| A3 festes Spielfeld | - | Zeichenflaeche fest im Fenster, Scrollen INNERHALB der Karte, Start mittig |
+| A3 festes Spielfeld | - | **berichtigt 02.12.2026 (Register 703):** die lebende Siedlungskarte ist schon ein festes Feld (658 x 658 gemessen, Seite rollt nicht, Spalte rollt innen); der Einbau von 692 steht in der stillgelegten Weltkarten-Ansicht und hat keine Wirkung |
 
 **Bilanz der 151 gelieferten Bilder: 125 im Spiel, 5 ohne Platz, 21 im Archiv** - jede Zeile mit Grund in
 `docs/DESIGNPAKET_20261201.md`.
@@ -42,7 +42,7 @@ Freigabe-Zitat ein gerades Zeichen stand. `test_stufen_f63` war **die Folge**: d
 2. **Die EXE ist von 87 MB auf 156 MB gewachsen** - die 30 Stadt-Kulissen liegen als PNG 1142 x 1120 und
    machen 65 MB aus. Vorschlag: als JPEG oder in Anzeigegroesse ablegen (spart rund 55 MB). **Entscheidung
    Daniel**, kein stiller Eingriff in gelieferte Bilder.
-3. **A3 hat noch kein Mensch gesehen** - Karte oeffnen und pruefen.
+3. **A3 ist nachgemessen, nicht mehr nur behauptet** (Register 703): die Zusage traegt die lebende Siedlungskarte, der Einbau von 692 ist toter Beleg. Offen bleibt nur `mittig` - das widerspraeche F-47 (Spielfeld rechts neben der Spalte). Daniels Entscheidung dazu steht noch aus.
 4. **Ressourcenleiste** bleibt gezeichnet, bis Daniels eigenes Design kommt.
 5. **Dezember-Bildpaket weiter 0 von 18**; Claudes Zeichner-Fassung 3 ist nicht nachgerechnet.
 6. **Vor jeder weiteren EXE der volle Sammellauf** (`python -X utf8 tools/sammellauf.py`); Register,
