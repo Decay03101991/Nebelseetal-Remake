@@ -113,6 +113,13 @@ sichtbares Gitter). `tools/meshy_kacheln_naht.py` rechnet beides nach, ohne das 
 Ein Seam-Verhältnis um 1,0 heißt: der Unterschied zwischen linker und rechter Kante ist so groß wie
 der zwischen zwei beliebigen Nachbarspalten — also keine Schnittkante. Zahlen: `docs/meshy_kacheln.json`.
 
+**Entscheidung beim Einbau (01.12.2026):** die Kacheln werden auf die **Spiel-Farben aus
+`data/gelaende.json`** gerechnet, nicht auf die Palette aus dem Auftrag. Grund: die Auftragspalette ist
+deutlich heller (Grasland #86A84E statt #64794A) und wuerde alle sieben Gelaendefarben der Karte
+aendern - damit waere die Kontrastmessung der Dorfmarker (C1) ungueltig. Die hellere Palette bleibt
+eine eigene Entscheidung von Daniel; die Zahlen stehen in `docs/meshy_kacheln.json` (dort ist die
+Auftragspalette als Soll mitgefuehrt).
+
 **Einschalten ist ein eigener Schritt**, weil die Zielfarben des Auftrags von den heutigen
 Geländefarben des Spiels abweichen: die Kontraste der Dorfmarker (C1, gegen alle sieben Geländearten
 gemessen) gelten dann nicht mehr und müssen neu gemessen werden.

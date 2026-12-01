@@ -25,15 +25,33 @@ ZIELORDNER = os.path.join(WURZEL, "assets", "meshy_20261130", "terrain")
 BERICHT = os.path.join(WURZEL, "docs", "meshy_kacheln.json")
 KANTE = 64
 
-ZIELE = {
-    "tile_grasland.png": (0x86, 0xA8, 0x4E),
-    "tile_steppe.png": (0xCD, 0xB5, 0x77),
-    "tile_wald.png": (0x3E, 0x6E, 0x44),
-    "tile_huegel.png": (0xB0, 0x80, 0x5A),
-    "tile_berg.png": (0xA7, 0xAD, 0xBD),
-    "tile_nebelsee.png": (0x4E, 0x89, 0xB0),
-    "tile_sumpf.png": (0x5E, 0x7A, 0x6A),
+# Die ZIELFARBE kommt aus data/gelaende.json - das ist die Farbe, die das Spiel heute zeichnet
+# (D-5a, 09.11.2026). Wuerde man stattdessen die Palette aus dem Auftrag (#86A84E usw.) nehmen,
+# aenderten sich alle sieben Gelaendefarben der Karte und die Kontrastmessung der Dorfmarker (C1)
+# waere ungueltig. Diese Entscheidung gehoert Daniel, nicht in ein Aufbereitungswerkzeug.
+DATEI_ZU_ART = {
+    "tile_grasland.png": "grasland",
+    "tile_steppe.png": "steppe",
+    "tile_wald.png": "wald",
+    "tile_huegel.png": "huegel",
+    "tile_berg.png": "berg",
+    "tile_nebelsee.png": "nebelsee",
+    "tile_sumpf.png": "sumpf",
 }
+GELAENDE = os.path.join(WURZEL, "data", "gelaende.json")
+
+
+def _hex_rgb(text: str) -> tuple:
+    text = str(text).lstrip("#")
+    return (int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16))
+
+
+def ziele() -> dict:
+    """Zielfarbe je Kachelname aus data/gelaende.json (EINE Quelle, keine zweite Farbtabelle)."""
+    with open(GELAENDE, encoding="utf-8") as f:
+        daten = json.load(f)
+    farben = {g["id"]: g["farbe"] for g in daten.get("gelaendearten", []) if g.get("farbe")}
+    return {name: _hex_rgb(farben[art]) for name, art in DATEI_ZU_ART.items() if art in farben}
 
 
 def kantenunterschied(bild: Image.Image) -> tuple:
@@ -79,7 +97,7 @@ def nahtlos(bild: Image.Image, band: int = 96) -> Image.Image:
 def main() -> int:
     bericht = []
     os.makedirs(ZIELORDNER, exist_ok=True)
-    for name, ziel in sorted(ZIELE.items()):
+    for name, ziel in sorted(ziele().items()):
         quelle = os.path.join(MASTER, name)
         if not os.path.exists(quelle):
             print("fehlt:", name)

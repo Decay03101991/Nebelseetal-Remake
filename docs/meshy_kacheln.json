@@ -2,9 +2,9 @@
  {
   "datei": "tile_berg.png",
   "ziel": [
-   167,
-   173,
-   189
+   142,
+   147,
+   166
   ],
   "vorher": {
    "mittel": [
@@ -19,13 +19,13 @@
   },
   "nachher": {
    "mittel": [
-    167,
-    172,
-    189
+    142,
+    146,
+    166
    ],
    "kanten": [
     9.59,
-    9.45
+    9.44
    ]
   },
   "abweichung_ziel": 1
@@ -33,9 +33,9 @@
  {
   "datei": "tile_grasland.png",
   "ziel": [
-   134,
-   168,
-   78
+   100,
+   121,
+   74
   ],
   "vorher": {
    "mittel": [
@@ -50,9 +50,9 @@
   },
   "nachher": {
    "mittel": [
-    133,
-    168,
-    78
+    99,
+    121,
+    74
    ],
    "kanten": [
     4.05,
@@ -64,9 +64,9 @@
  {
   "datei": "tile_huegel.png",
   "ziel": [
-   176,
-   128,
-   90
+   107,
+   86,
+   62
   ],
   "vorher": {
    "mittel": [
@@ -81,9 +81,9 @@
   },
   "nachher": {
    "mittel": [
-    175,
-    128,
-    89
+    106,
+    86,
+    61
    ],
    "kanten": [
     7.12,
@@ -95,9 +95,9 @@
  {
   "datei": "tile_nebelsee.png",
   "ziel": [
-   78,
-   137,
-   176
+   65,
+   89,
+   122
   ],
   "vorher": {
    "mittel": [
@@ -112,9 +112,9 @@
   },
   "nachher": {
    "mittel": [
-    77,
-    137,
-    176
+    64,
+    89,
+    122
    ],
    "kanten": [
     2.6,
@@ -126,9 +126,9 @@
  {
   "datei": "tile_steppe.png",
   "ziel": [
-   205,
-   181,
-   119
+   169,
+   138,
+   92
   ],
   "vorher": {
    "mittel": [
@@ -143,9 +143,9 @@
   },
   "nachher": {
    "mittel": [
-    206,
-    181,
-    119
+    170,
+    138,
+    92
    ],
    "kanten": [
     6.59,
@@ -157,9 +157,9 @@
  {
   "datei": "tile_sumpf.png",
   "ziel": [
-   94,
-   122,
-   106
+   71,
+   74,
+   52
   ],
   "vorher": {
    "mittel": [
@@ -174,9 +174,9 @@
   },
   "nachher": {
    "mittel": [
-    95,
-    122,
-    106
+    72,
+    74,
+    52
    ],
    "kanten": [
     4.97,
@@ -188,9 +188,9 @@
  {
   "datei": "tile_wald.png",
   "ziel": [
-   62,
-   110,
-   68
+   46,
+   69,
+   39
   ],
   "vorher": {
    "mittel": [
@@ -205,9 +205,9 @@
   },
   "nachher": {
    "mittel": [
-    62,
-    111,
-    68
+    46,
+    70,
+    39
    ],
    "kanten": [
     8.49,
