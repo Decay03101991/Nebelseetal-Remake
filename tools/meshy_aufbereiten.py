@@ -24,6 +24,11 @@ from PIL import Image, ImageDraw
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER = os.path.join(WURZEL, "archiv", "eingaben", "20261130_meshy_bildassets", "masters")
 ZIEL = os.path.join(WURZEL, "assets", "meshy_20261130")
+# Die drei schweren Gruppen (Stadt, Titel, Ladebilder, zusammen rund 90 MB) haengen noch NICHT im
+# Spiel. Sie gehoeren deshalb NICHT in `assets` - sonst traegt jede EXE sie mit und der Paketbau
+# muesste sie wieder ausschliessen. Sie landen im lokalen Archiv neben den Mastern.
+SCHWER = {"stadt", "titel", "ladebilder"}
+ZIEL_SCHWER = os.path.join(WURZEL, "archiv", "eingaben", "20261130_meshy_bildassets", "ableitungen")
 BERICHT = os.path.join(WURZEL, "docs", "meshy_aufbereitung.json")
 
 # Bestellte Spielgroessen je Namenspraefix (Auftrag Abschnitt 6). Laengster Praefix gewinnt.
@@ -121,7 +126,7 @@ def main() -> int:
         bild = Image.open(quelle)
         urfassung = bild.size
         klein = bild.convert("RGB").resize((breite, hoehe), Image.LANCZOS)
-        ziel_ordner = os.path.join(ZIEL, gruppe)
+        ziel_ordner = os.path.join(ZIEL_SCHWER if gruppe in SCHWER else ZIEL, gruppe)
         os.makedirs(ziel_ordner, exist_ok=True)
         klein.save(os.path.join(ziel_ordner, name), "PNG", optimize=True)
         eintrag = {"datei": name, "gruppe": gruppe, "master": list(urfassung),

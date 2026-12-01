@@ -69,10 +69,6 @@ docs/audits/messwerte/
 # Lokaler Scratch-Ordner des Spiels (gehoert nicht ins Repo)
 /cache/
 
-# Meshy-Ableitungen 30.11.2026
-# Die 1024er-Master liegen vollstaendig im lokalen Archiv (archiv/eingaben/20261130_meshy_bildassets/).
-# Diese drei Ordner sind grosse Ableitungen (91 MB) fuer Kategorien, die NOCH NICHT im Spiel haengen;
-# neu erzeugen mit: python tools/meshy_aufbereiten.py
-/assets/meshy_20261130/stadt/
-/assets/meshy_20261130/titel/
-/assets/meshy_20261130/ladebilder/
+# Meshy-Ableitungen 30.11.2026: die drei schweren Gruppen (Stadt, Titel, Ladebilder)
+# liegen NICHT in assets, sondern unter archiv/eingaben/20261130_meshy_bildassets/ableitungen/
+# (archiv/ ist ohnehin ausgenommen). Erzeugt von tools/meshy_aufbereiten.py.

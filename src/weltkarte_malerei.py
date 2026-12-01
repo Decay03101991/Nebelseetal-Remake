@@ -152,21 +152,6 @@ def kachel(art: str, kante: int, variante: int = 0):
     if art not in gelaende.ARTEN:
         raise MalereiFehler("Unbekannte Geländeart: %r - bekannt sind %s."
                            % (art, ", ".join(arten())))
-    # Meshy-Lieferung 30.11.2026: liegt eine gemalte Kachel als Bilddatei vor (Schalter in
-    # data/meshy_designs.json), wird SIE genommen statt der gemalten Flaeche - gleiche Zielfarbe,
-    # gemessene Naht. Ohne Datei oder bei ausgeschaltetem Schalter bleibt alles beim Malen.
-    textur = meshy_designs.kachel_textur(str(art))
-    if textur:
-        treffer = _KACHE.get((str(art), int(kante), "textur"))
-        if treffer is None:
-            try:
-                from PIL import Image
-                treffer = Image.open(textur).convert("RGB").resize((int(kante), int(kante)), Image.LANCZOS)
-            except Exception:
-                treffer = None
-        if treffer is not None:
-            _KACHE[(str(art), int(kante), "textur")] = treffer
-            return treffer
     breite = int(kante)
     if breite < 4:
         raise MalereiFehler("Kachelkante %d px ist zu klein (mindestens 4 px)." % breite)
@@ -175,6 +160,25 @@ def kachel(art: str, kante: int, variante: int = 0):
     treffer = _KACHE.get(schluessel)
     if treffer is not None:
         return treffer
+    # Meshy-Lieferung 30.11.2026: liegt eine gemalte Kachel als Bilddatei vor (Schalter in
+    # data/meshy_designs.json), wird SIE genommen statt der gemalten Flaeche - gleiche Zielfarbe,
+    # gemessene Naht. Ohne Datei oder bei ausgeschaltetem Schalter bleibt alles beim Malen.
+    # Die Varianten entstehen durch DREHEN um 90 Grad: das bleibt nahtlos (quadratisch) und
+    # liefert wirklich verschiedene Bilder - eine unveraenderte Kopie je Variante waere nur
+    # scheinbar verschieden (Wache test_weltkarte_malerei prueft das).
+    textur = meshy_designs.kachel_textur(str(art))
+    if textur:
+        try:
+            from PIL import Image
+            roh = Image.open(textur).convert("RGB")
+            if nummer:
+                roh = roh.rotate(-90 * nummer, expand=False)
+            treffer = roh.resize((breite, breite), Image.LANCZOS)
+        except Exception:
+            treffer = None
+        if treffer is not None:
+            _KACHE[schluessel] = treffer
+            return treffer
     try:
         from PIL import Image, ImageDraw
     except Exception as fehler:                                  # kein Pillow
