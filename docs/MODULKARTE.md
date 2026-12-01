@@ -2,13 +2,13 @@
 
 **Erzeugt von `tools/modulkarte_bauen.py` — nicht von Hand ändern.** Stand: siehe Git-Historie.
 
-66 Dateien in `src/`, 42369 Zeilen, 1201 Funktionen und Klassen auf oberster Ebene.
+67 Dateien in `src/`, 42500 Zeilen, 1209 Funktionen und Klassen auf oberster Ebene.
 
 ## Die Karte
 
 | Datei | Zeilen | Zweck (erste Zeile des Docstrings) | wird gebraucht von |
 |---|---:|---|---|
-| `main.py` | 19479 | Nebelseetal Remake — Core Game Engine | public_start.py |
+| `main.py` | 19491 | Nebelseetal Remake — Core Game Engine | public_start.py |
 | `spieloekonomie.py` | 1942 | Nebelseetal Remake — deterministischer Kern der Spielökonomie (Ökonomie-Paket, Schritt 2). | admin_teststand.py, admin_werkzeuge.py, botkern.py, main.py, spielschicht.py, verwundete.py |
 | `diplomatie.py` | 994 | Diplomatie der Bots - Gunst, Status (S4 Teil 1, 06.11.2026). | main.py |
 | `spielschicht.py` | 970 | Nebelseetal Remake - FACH-SCHICHT (Spielebene) fuer die Oberflaeche. | main.py |
@@ -64,6 +64,7 @@
 | `baumenue_info.py` | 133 | FIX04 – Datenmodell fuer das historische Baumenue der Siedlungskarte. | main.py |
 | `gpt_versorgungsdiagnose.py` | 126 | Nur-lesende Versorgungsdiagnose fuer Nebelseetal. | — (Einstieg oder ungenutzt) |
 | `admin_teststand.py` | 125 | Reproduzierbarer Admin-Teststand: keine Aenderung von Originalertraegen. | main.py |
+| `meshy_designs.py` | 119 | Neue Meshy-Designs (Lieferung 30.11./01.12.2026) - EINE Stelle, die sagt, welche Bilddatei gilt. | main.py |
 | `voelker.py` | 118 | Die sechs Fraktionen (Voelker) als eigene Datenschicht - Lesen, Pruefen, Verteilen (A2, 03.11.2026). | bottaktik.py, main.py |
 | `zeitbasis.py` | 110 | Eine einzige Trennung von Rechnerzeit, Laufzeit und Spielzeit. | botkern.py, diplomatie.py, main.py, punkte.py, spieloekonomie.py |
 | `stimmen.py` | 107 | Stimmen der fuenf Bots (Story 2, 04.11.2026). | main.py |

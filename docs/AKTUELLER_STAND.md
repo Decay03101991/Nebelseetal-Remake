@@ -15,7 +15,7 @@ weil nur abgelegt und gemessen wurde; der nächste Einbau bringt den Lauf.
    Größen sind Master (1024², Titel/Bänder 1536 x 864) statt der bestellten Spielgrößen. Nahtlosigkeit
    der sieben Kacheln ist **nicht belegt** — Prüfung erst beim Einbau.
 3. **Diese Lieferung ist der alte Auftrag (151 Assets, Völker-Ebene)**, nicht das Dezember-Bildpaket:
-   „Bilder 0 von 18" bleibt richtig.
+   „“ bleibt richtig.
 4. **DeepSeek-Export 01.11. abgelegt und geräumt:** fünfte Ausfertigung, Inhalt gleich, Tagessumme
    weiter 5,6782 USD. **Aus diesem Export wird keine Kostenzeile ins Spielprotokoll gebucht** —
    der Tag enthält Fremdarbeit, und der Export kennt nur Stunde und Modell, keine Sitzung

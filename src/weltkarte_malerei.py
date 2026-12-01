@@ -37,6 +37,7 @@ import math
 import random
 
 import gelaende
+import meshy_designs  # 01.12.2026: Kacheln aus der Meshy-Lieferung (data/meshy_designs.json)
 
 # Vierfach ueberabgetastet malen, dann verkleinern = weiche Kanten ("weiche Schatten").
 UEBERABTASTUNG = 4
@@ -151,6 +152,21 @@ def kachel(art: str, kante: int, variante: int = 0):
     if art not in gelaende.ARTEN:
         raise MalereiFehler("Unbekannte Geländeart: %r - bekannt sind %s."
                            % (art, ", ".join(arten())))
+    # Meshy-Lieferung 30.11.2026: liegt eine gemalte Kachel als Bilddatei vor (Schalter in
+    # data/meshy_designs.json), wird SIE genommen statt der gemalten Flaeche - gleiche Zielfarbe,
+    # gemessene Naht. Ohne Datei oder bei ausgeschaltetem Schalter bleibt alles beim Malen.
+    textur = meshy_designs.kachel_textur(str(art))
+    if textur:
+        treffer = _KACHE.get((str(art), int(kante), "textur"))
+        if treffer is None:
+            try:
+                from PIL import Image
+                treffer = Image.open(textur).convert("RGB").resize((int(kante), int(kante)), Image.LANCZOS)
+            except Exception:
+                treffer = None
+        if treffer is not None:
+            _KACHE[(str(art), int(kante), "textur")] = treffer
+            return treffer
     breite = int(kante)
     if breite < 4:
         raise MalereiFehler("Kachelkante %d px ist zu klein (mindestens 4 px)." % breite)

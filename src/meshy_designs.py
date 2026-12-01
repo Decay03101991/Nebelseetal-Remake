@@ -108,6 +108,17 @@ def wappen(fraktion: str, alt: str = "") -> str:
     return _pfad("wappen", "crest_" + stamm_volk) or alt
 
 
+def kachel_textur(art: str) -> str:
+    """Gelaendekachel als Bilddatei (tile_<art>.png) - '' wenn die Kacheln aus sind.
+
+    Die Kacheln sind auf die SPIEL-Farben aus `data/gelaende.json` gerechnet (±1 Stufe) und
+    nahtlos (tools/meshy_kacheln_naht.py), damit die Karte ihre Lesbarkeit behaelt.
+    """
+    if not aktiv("kacheln"):
+        return ""
+    return _pfad("terrain", "tile_" + stamm(art))
+
+
 def marker(fraktion: str, alt: str = "") -> str:
     """Dorfmarker-Silhouette (mark_…) - getrennt schaltbar, weil sie die Karte veraendert."""
     if not aktiv("marker"):
