@@ -1,3 +1,34 @@
+# STAND 02.12.2026, 14:15 - V_0.0.7 GEBAUT, STARTGEPRUEFT und ONLINE (Register 713/714)
+
+**Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.7** (`/releases/tag/v_0.0.7`), `data/version.json`
+steht auf **zaehler 7**. Beide Anhaenge per API nachgelesen, die EXE zusaetzlich heruntergeladen und
+gehasht: **SHA256 `5ae307f2…` identisch**.
+**Sammellauf: 240 von 240 gruen, 0 rot, 0 ausgesetzt**, 240 Dateien, **12.382 Pruefungen, 0 Fehler**, 1196 s
+(`docs/audits/sammellauf_20261202_1325.log`). Der Bau lief auf genau diesem Stand.
+
+## Was diese Fassung gegenueber 0.0.6 hat
+
+| Register | Was | Wirkung |
+|---|---|---|
+| 705 | Stadt-Kulissen PNG auf JPEG q95 | 64,8 auf 16,5 MB; EXE **156,1 auf 105,5 MB** |
+| 704/708 | alte Weltkarten-Ansicht und toter Cluster geloescht | `main.py` 19.428 auf **18.794** Zeilen |
+| 706 | A3 senkrecht mittig | 63/64 px gemessen |
+| 707 | zwei dauerhaft ausgesetzte Wachen ins Archiv | **keine** ausgesetzte Pruefdatei mehr |
+| 713 | Bau V_0.0.7, Startpruefung, Quell-ZIP | EXE 105.457.892 Byte, ZIP 161,3 MB / 1.483 Dateien |
+| 714 | Release `v_0.0.7` per REST | beide Assets `uploaded`, EXE-Hash nach Download gleich |
+
+## Was als Naechstes ansteht
+
+1. **Karte mittig (Weg 1)** - der eigentliche offene Auftrag. Bauform ist bewiesen (Karte 558 x 558 px,
+   296/297 px Luft, Spalte 1134 x 195 px darunter, 1.376 goldene Textpixel). Zu tun: Spalten-Renderer von
+   Canvas-Elementen auf Widgets umstellen (Canvas nur als Rollbehaelter), `siedlungs_masse` gestapelt
+   rechnen, Sollwerte in a9/a10/f51 nachziehen, danach der Sammellauf. **F-52 ist entschieden:** der
+   Klebekopf bleibt, die Spalte wird hoeher, das Feld faellt von 64 auf 54 px (Daniel 02.12.2026).
+2. **Ressourcenleiste** bleibt gezeichnet, bis Daniels Design kommt; **Dezember-Bildpaket 0 von 18**.
+3. **Bildschirmfoto der Startseite** fehlt weiter - das braucht Daniel.
+
+---
+
 # STAND 02.12.2026, 13:47 - Sitzungsende: 240/240 gruen, 0.0.7 NICHT gebaut (Bau = naechster Schritt)
 
 **Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.6.** `data/version.json` steht auf **zaehler 6**.
@@ -7619,6 +7650,12 @@ Truppen sind während des Marsches nicht doppelt verfügbar, kein Pfad ohne Mars
 - Keine reale Windows-EXE, keine vollständige Windows- oder Gesamtspielabnahme. Release-Status: **NEIN**.
 
 ## Next actions für den temporären Coding-Agenten
+
+> **GELTENDER STAND 02.12.2026, 14:15:** V_0.0.7 ist **veroeffentlicht** (Tag `v_0.0.7`, Register 714,
+> EXE-Hash nach echtem Download geprueft). Die naechste Arbeit ist **Karte mittig (Weg 1)**, F-52 ist
+> entschieden (Klebekopf bleibt, Feld 54 px). Der Abschnitt darunter (18.11.2026) ist HISTORIE und bleibt
+> als Beleg stehen - er beschreibt den Stand zur V_0.0.4.
+
 
 > **GELTENDER STAND 18.11.2026, 20:54 (Hermes, Sitzung 01).** V_0.0.4 ist **veröffentlicht** (Tag
 > `v_0.0.4`, Release mit EXE und ZIP, Register 667) und **der Monat ist für Nebelseetal zu** (Daniel:
