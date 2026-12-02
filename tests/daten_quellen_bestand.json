@@ -107,12 +107,6 @@
       "grund": "Schalter, kein Wert."
     },
     {
-      "datei": "welt_optik_fein.py",
-      "name": "LICHT_ABLEITUNG_FAKTOR",
-      "art": "technisch",
-      "grund": "Zeichenoptik (Lichtableitung), kein Spielwert."
-    },
-    {
       "datei": "werkstatt.py",
       "name": "STUFE_TEMPO_PROZENT",
       "art": "balance",

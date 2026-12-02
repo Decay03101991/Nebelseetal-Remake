@@ -79,12 +79,11 @@ import dorfwall  # GPT extern W-02: ein Wallzustand je Ort, originaltreue Schwel
 # liefern Zeichenplaene als DATEN und zeichnen sie ueber `zeichne` auf eine beliebige Leinwand.
 # Sie ersetzen die duennen Einzelstriche der ersten Fassung — Siedlungskarte UND Weltkarte.
 import karten_optik   # Siedlungskarte: der Renderer (`zeichne`) fuer beide Plan-Fassungen
-import welt_optik     # Weltkarte: der Renderer (`zeichne`) fuer beide Plan-Fassungen
-# Zweite astra-Auswertung (05.10.2026) — die FEINERE Fassung. Beide Module liefern nur Plaene
-# (Daten), gezeichnet werden sie mit `karten_optik.zeichne` bzw. `welt_optik.zeichne`.
+# Zweite astra-Auswertung (05.10.2026) — die FEINERE Fassung fuer die SIEDLUNGSKARTE. Die alten
+# Weltkarten-Renderer `welt_optik.py`/`welt_optik_fein.py` sind mit der toten Ansicht ins Archiv
+# gewandert (02.12.2026, Register 708).
 import originalkarten_grafik  # Authentische Kartenhintergruende aus 127 Originalbildern
 import karten_optik_fein   # Baukoerper 44x46, Ufer nur an echten Grenzen, Wege, Leiste, Pips
-import welt_optik_fein     # zusammenhängende Landschaften, Ortssilhouetten, Panelmasse
 # Vorgabe Daniel 05.10.2026: Einheiten brauchen ihre AUSRUESTUNG, nicht nur die Forschung.
 # `ausruestung` liest den Warenbedarf aus data/units.json und rechnet Fehlmengen und Verbrauch.
 import ausruestung
@@ -3852,7 +3851,7 @@ def _lade_wappen() -> tuple:
 WAPPEN, WAPPEN_GROESSE, WAPPEN_ANTEIL = _lade_wappen()
 # Meshy-Lieferung 30.11./01.12.2026: die Karte selbst braucht KEIN Wappenbild (F-100, Daniel
 # 13.11.2026: "Abzeichen ganz weg von der Weltkarte"), sie liest aus WAPPEN nur die Burg. Die neuen
-# crest_*-Bilder werden deshalb im Detailpanel gezeigt (siehe _welt_detail_zeichnen).
+# crest_*-Bilder werden deshalb im Detailpanel der Siedlungsansicht gezeigt (A3-Umbau 02.12.2026).
 # C1 (Daniel 11.11.2026, Testbogen V_0.0.4: "die angriffsflaeche ist viel zu klein, ich erkenne
 # kaum die doerfer" und "alles braun"): die Marker liegen als gemalte Burg auf gedaempftem Gelaende
 # in fast derselben Farbfamilie - auf Steppe bringt Gold nur 2,15 zu 1 Kontrast und Weiss 3,24 zu 1,
@@ -15410,517 +15409,30 @@ class NebelseetalApp:
     # eine kleine Übersichtskarte oben rechts, ein festes Detailpanel rechts — und ein einfacher
     # Klick wählt nur aus (vorher erforschte und erledigte er still Nebenwirkungen).
 
-    def _welt_gebiet_status(self, map_id: str) -> str:
-        """hier / aktiv / freigeschaltet / gesperrt — dieselbe Einteilung wie in den Spieldaten."""
-        if map_id == self.state.current_map:
-            return "hier"
-        if map_id in self.state.active_maps:
-            return "aktiv"
-        if map_id in self.state.unlocked_maps:
-            return "freigeschaltet"
-        return "gesperrt"
-
-    def _welt_gebiet_name(self, map_id: str) -> str:
-        cfg = next((m for m in MAPS if m["id"] == map_id), None)
-        return str(cfg["name"]) if cfg else str(map_id)
-
-    def _welt_gebiet_beschriftung(self, map_id: str) -> str:
-        """Der Text im Gebietsmenü — gesperrte Gebiete ausdrücklich benannt (astra A3)."""
-        status = self._welt_gebiet_status(map_id)
-        name = self._welt_gebiet_name(map_id)
-        if status == "hier":
-            return f"{name} (hier)"
-        if status == "aktiv":
-            return name
-        if status == "freigeschaltet":
-            return f"{name} – nicht betreten"
-        return f"{name} – gesperrt"
-
-    def _welt_gebiet_wechseln(self, beschriftung: str):
-        for m in MAPS:
-            if self._welt_gebiet_beschriftung(m["id"]) == beschriftung:
-                self.welt_gebiet = m["id"]
-                self.welt_auswahl = None
-                self._render_view()
-                return
-
-    def _welt_koordinate(self, x: int, y: int) -> str:
-        """A1, G12 — dieselbe Schreibweise wie auf der Siedlungskarte."""
-        return f"{self._spaltenname(int(x))}{int(y) + 1}"
-
-    def _welt_zoom_prozent(self) -> int:
-        zelle = float(getattr(self, "welt_zelle", WELT_ZOOM_STANDARD))
-        return int(round(100.0 * zelle / WELT_ZOOM_STANDARD))
-
-    def _welt_zoom(self, richtung: int):
-        """Eine Zoomstufe weiter/zurück; die Mitte der Ansicht bleibt stehen (astra A3)."""
-        stufen = list(WELT_ZOOM_STUFEN)
-        aktuell = int(getattr(self, "welt_zelle", WELT_ZOOM_STANDARD))
-        i = stufen.index(aktuell) if aktuell in stufen else stufen.index(WELT_ZOOM_STANDARD)
-        neu = stufen[max(0, min(len(stufen) - 1, i + richtung))]
-        if neu == aktuell:
-            return
-        c = getattr(self, "map_canvas", None)
-        mitte = (0.5, 0.5)
-        if c is not None and c.winfo_exists():
-            alt = max(1.0, self._map_size * aktuell)
-            mitte = (c.canvasx(max(1, c.winfo_width()) / 2.0) / alt,
-                     c.canvasy(max(1, c.winfo_height()) / 2.0) / alt)
-        self.welt_zelle = neu
-        self._draw_map()
-        beschriftung = getattr(self, "welt_zoom_label", None)
-        if beschriftung is not None:
-            beschriftung.config(text=f"{self._welt_zoom_prozent()} %")
-        if c is not None and c.winfo_exists():
-            neu_gesamt = max(1.0, self._map_size * neu)
-            c.xview_moveto(max(0.0, min(1.0, mitte[0] - (c.winfo_width() / 2.0) / neu_gesamt)))
-            c.yview_moveto(max(0.0, min(1.0, mitte[1] - (c.winfo_height() / 2.0) / neu_gesamt)))
-            self._welt_uebersicht_update()
-
-    def _welt_rad(self, ereignis):
-        """Mausrad über der Karte scrollt die KARTE, nicht die Seite."""
-        c = getattr(self, "map_canvas", None)
-        if c is None or not c.winfo_exists():
-            return
-        c.yview_scroll(int(-ereignis.delta / 120), "units")
-        self._welt_uebersicht_update()
-
-    def _welt_mitte(self, x: int, y: int):
-        """Die Ansicht auf ein Feld ziehen (für „Zum aktuellen Ort")."""
-        c = getattr(self, "map_canvas", None)
-        if c is None or not c.winfo_exists():
-            return
-        gesamt = max(1.0, int(self._map_size or 20) * int(self.welt_zelle))
-        bw = float(c.winfo_width() if c.winfo_width() > 10 else 640)
-        bh = float(c.winfo_height() if c.winfo_height() > 10 else 470)
-        zx = (x + 0.5) * self.welt_zelle - bw / 2.0
-        zy = (y + 0.5) * self.welt_zelle - bh / 2.0
-        c.xview_moveto(max(0.0, min(1.0, zx / gesamt)))
-        c.yview_moveto(max(0.0, min(1.0, zy / gesamt)))
-        self._welt_uebersicht_update()
-
-    def _welt_aktueller_ort(self):
-        """Der eigene Ort auf der gezeigten Karte (oder None)."""
-        return next((s for s in self.state.settlements if s.map_id == self.state.current_map), None)
-
-    def _welt_zum_aktuellen_ort(self):
-        ort = self._welt_aktueller_ort()
-        if ort is None:
-            self._log("Noch kein eigener Ort auf dieser Karte.")
-            return
-        self.welt_auswahl = (int(ort.x), int(ort.y))
-        self._welt_detail_zeichnen()
-        self._draw_map()
-        self._welt_mitte(int(ort.x), int(ort.y))
-
-    def _welt_uebersicht_update(self):
-        """Den SICHTBAREN Ausschnitt als Rechteck in der kleinen Übersichtskarte zeigen."""
-        klein = getattr(self, "welt_uebersicht", None)
-        rahmen = getattr(self, "_welt_uebersicht_rahmen", None)
-        c = getattr(self, "map_canvas", None)
-        if klein is None or rahmen is None or c is None:
-            return
-        try:
-            if not klein.winfo_exists() or not c.winfo_exists():
-                return
-            kante = self._welt_uebersicht_kante()
-            gesamt = max(1.0, int(self._map_size or 20) * int(self.welt_zelle))
-            x0 = c.canvasx(0) / gesamt * kante
-            y0 = c.canvasy(0) / gesamt * kante
-            x1 = c.canvasx(max(1, c.winfo_width())) / gesamt * kante
-            y1 = c.canvasy(max(1, c.winfo_height())) / gesamt * kante
-            klein.coords(rahmen, x0, y0, max(2.0, min(kante, x1)), max(2.0, min(kante, y1)))
-            klein.tag_raise(rahmen)
-        except Exception:
-            pass
-
-    def _welt_uebersicht_kante(self) -> float:
-        """Kantenlänge der Übersichtskarte in px (astra Welt 3: „4 × 4 px je Weltfeld").
-
-        Die Zahl kommt aus dem Feinmodul (``WELT3_UEBERSICHT_KACHEL``) und wächst mit dem Raster
-        — 20 Felder ergeben 80 px. Vorher war die Übersicht fest 132 px breit, also 6,6 px je
-        Feld, und der Sichtrahmen rechnete gegen die Fensterbreite statt gegen die Kachelzahl.
-        """
-        return float(welt_optik_fein.WELT3_UEBERSICHT_KACHEL * max(1, int(self._map_size or 20)))
-
-    def _welt_uebersicht_zeichnen(self):
-        """Die kleine Übersichtskarte (Geländefarben, eigener Ort, aktuelles Feld).
-
-        astra Welt 3: „Übersicht oben rechts mit 4 × 4 px je Weltfeld, ohne Geländeornamente";
-        der Sichtausschnitt trägt einen weißen 1-px-Rahmen #F2EEDB. Beides kommt aus
-        `src/welt_optik_fein.py` — die Kachelzahl folgt dem Bild (`_welt_uebersicht_kante`).
-        """
-        klein = getattr(self, "welt_uebersicht", None)
-        if klein is None or not klein.winfo_exists():
-            return
-        klein.delete("all")
-        self._welt_uebersicht_rahmen = None
-        kante = self._welt_uebersicht_kante()
-        if self.welt_gebiet != self.state.current_map or not self.state.map_tiles:
-            klein.create_text(kante / 2.0, kante / 2.0, text="nicht betreten", fill="#8A94A0",
-                              font=("TkDefaultFont", 8))
-            return
-        gitter = max(1, int(self._map_size or 20))
-        orte = [(int(s.x), int(s.y)) for s in self.state.settlements
-                if s.map_id == self.state.current_map]
-        # Die Uebersicht zeichnet der Plan aus `src/welt_optik_fein.py` (400 Kacheln + Ortspunkte +
-        # Auswahlmarkierung); die Ausschnittsmarke darueber legt `_welt_uebersicht_update` nach.
-        welt_optik.zeichne(klein, welt_optik_fein.uebersicht_plan_fein(
-            self.state.map_tiles, kante, gitter, orte=orte, auswahl=self.welt_auswahl))
-        self._welt_uebersicht_rahmen = klein.create_rectangle(
-            0, 0, 0, 0, outline=welt_optik_fein.WELT3_SICHT_RAHMEN,
-            width=welt_optik_fein.WELT3_SICHT_RAHMEN_BREITE)
-        self._welt_uebersicht_update()
-
-    def _welt_legende(self, eltern):
-        """Legende als eigene Beschriftungen — Gelände, Ortszeichen und der eigene Ort."""
-        legende = tk.Frame(eltern, bg=self.skin["panel"])
-        legende.pack(fill=tk.X, padx=6, pady=(8, 0))
-        tk.Label(legende, text="Legende", fg=self.skin["gold"], bg=self.skin["panel"],
-                 font=("TkDefaultFont", 10, "bold")).pack(anchor=tk.W)
-        for art in WELT_GELAENDEREIHENFOLGE:
-            zeile = tk.Frame(legende, bg=self.skin["panel"])
-            zeile.pack(anchor=tk.W, fill=tk.X)
-            tk.Label(zeile, text="      ", bg=WELT_GELAENDEFARBEN[art]).pack(side=tk.LEFT, padx=(0, 4))
-            tk.Label(zeile, text=WELT_GELAENDENAMEN[art], fg="#E6E9EE",
-                     bg=self.skin["panel"]).pack(side=tk.LEFT)
-        tk.Label(legende, text="●  Vorkommen (Rohstoffe — kein Gebäude)", fg="#E6E9EE",
-                 bg=self.skin["panel"]).pack(anchor=tk.W, pady=(4, 0))
-        tk.Label(legende, text="▁  Lager eines fremden Volkes", fg="#E6E9EE",
-                 bg=self.skin["panel"]).pack(anchor=tk.W)
-        tk.Label(legende, text="▨  Ruine (Ort mit Aufgabe)", fg="#E6E9EE",
-                 bg=self.skin["panel"]).pack(anchor=tk.W)
-        tk.Label(legende, text="⚑  Hier — deine Siedlung", fg="#E6E9EE",
-                 bg=self.skin["panel"]).pack(anchor=tk.W)
-
-    def _welt_gebiet_panel(self, eltern, map_id: str):
-        """Was rechts vom Gebietsmenü steht, wenn dieses Gebiet nicht die eigene Karte ist."""
-        status = self._welt_gebiet_status(map_id)
-        name = self._welt_gebiet_name(map_id)
-        rahmen = tk.Frame(eltern, bg=self.skin["panel"])
-        rahmen.pack(fill=tk.BOTH, expand=True, padx=18, pady=18)
-        if status == "gesperrt":
-            tk.Label(rahmen, text=f"{name} ist gesperrt.", fg=self.skin["gold"],
-                     bg=self.skin["panel"], font=("TkDefaultFont", 13, "bold")).pack(anchor=tk.W)
-            # Teil 8 (Entwurf Z. 785): hier stand die Zusage "Zugang: die Forschung „Vermessung“
-            # auf Stufe 1". Diese Forschung gibt es unter den 21 Originalforschungen NICHT — die
-            # Zusage war also nie erfuellbar. An ihrer Stelle steht jetzt die Wahrheit: die fuenf
-            # Weltregionen sind das ALTE Kartensystem, und neue Spielkarten kommen ueber den
-            # Kartenvorrat bei der Gruendung (Wagenbau + Siedlerkarren) — die Regionen selbst sind
-            # KEINE Siedlungskarten.
-            tk.Label(rahmen, text="Dieses Gebiet gehört zum alten Weltkartensystem und wird im "
-                                  "Remake nicht freigeschaltet: die Forschung „Vermessung“ gibt "
-                                  "es unter den 21 Originalforschungen nicht (Original und "
-                                  "Handbuch kennen sie nicht). Neue Spielkarten kommen über den "
-                                  "Kartenvorrat bei der Gründung (Wagenbau + Siedlerkarren); die "
-                                  "fünf Weltregionen sind keine Siedlungskarten.",
-                     fg=self.skin["text"], bg=self.skin["panel"], wraplength=560,
-                     justify=tk.LEFT).pack(anchor=tk.W, pady=(2, 10))
-            tk.Button(rahmen, text="Zum Portal", command=lambda: self._switch_view("Portal"),
-                      bg=self.skin["button"], fg=self.skin["gold"]).pack(anchor=tk.W, pady=2)
-            tk.Button(rahmen, text="Zur Forschung", command=lambda: self._switch_view("Forschung"),
-                      bg=self.skin["button"], fg=self.skin["gold"]).pack(anchor=tk.W, pady=2)
-            return
-        tk.Label(rahmen, text=f"{name} — noch nicht betreten.", fg=self.skin["gold"],
-                 bg=self.skin["panel"], font=("TkDefaultFont", 13, "bold")).pack(anchor=tk.W)
-        besatzung = sum(self.state.map_garrison.get(map_id, {}).values())
-        tk.Label(rahmen, text=f"Besatzung: {besatzung} Einheiten.", fg=self.skin["text"],
-                 bg=self.skin["panel"]).pack(anchor=tk.W, pady=(2, 10))
-        if map_id in self.state.active_maps:
-            tk.Button(rahmen, text=f"Betreten ({self.state.map_switch_cost} Gold)",
-                      command=lambda mid=map_id: self._enter_map(mid), bg=self.skin["button"],
-                      fg=self.skin["gold"]).pack(anchor=tk.W, pady=2)
-            # astra A3 verlangt „Stationieren" nur im Detailbereich eines AUSGEWÄHLTEN Ortes.
-            # Hier steht bewusst ein anderer Fall: das ganze Gebiet ist noch nicht betreten, es
-            # gibt dort also nichts auszuwählen — der Knopf sagt deshalb ausdrücklich, wohin die
-            # Truppen gehen (Prüfbericht des Unteragenten vom 05.10.2026, 11:29).
-            tk.Button(rahmen, text="Einheiten auf dieses Gebiet stationieren",
-                      command=lambda mid=map_id: self._station_on_map(mid),
-                      bg=self.skin["button"], fg=self.skin["gold"]).pack(anchor=tk.W, pady=2)
-            if map_id != "kontinent":
-                # Entscheidung 1 (01.11.2026): auch der Kartenangriff REIST. Der Knopf sagt das
-                # jetzt - vorher hiess er "Angreifen" und war sofort fertig.
-                tk.Button(rahmen, text="Angriff entsenden (reist)",
-                          command=lambda mid=map_id: self._attack_map(mid),
-                          bg=self.skin["button"], fg=self.skin["red"]).pack(anchor=tk.W, pady=2)
-                tk.Button(rahmen, text="Karte zerstören",
-                          command=lambda mid=map_id: self._destroy_map(mid),
-                          bg=self.skin["button"], fg=self.skin["red"]).pack(anchor=tk.W, pady=2)
-        else:
-            tk.Label(rahmen, text="Freigeschaltet, aber noch nicht betreten — der Wechsel "
-                                  "kostet Gold.", fg=self.skin["text"], bg=self.skin["panel"],
-                     wraplength=560, justify=tk.LEFT).pack(anchor=tk.W)
 
 
 
 
-    def _welt_ort_name(self, tile) -> str:
-        """Eindeutiger Ortsname NUR an echten Orten (astra A3: kein Namensrauschen)."""
-        eigene = next((s for s in self.state.settlements
-                       if s.map_id == self.state.current_map
-                       and int(s.x) == int(tile.x) and int(s.y) == int(tile.y)), None)
-        if eigene is not None:
-            return str(eigene.name)[:16]
-        if tile.npc_faction:
-            return str(tile.npc_faction)[:16]
-        if tile.quest and not tile.quest_done:
-            return str(tile.quest)[:18]
-        return ""
 
-    def _welt_auswahl_daten(self):
-        """Alle Angaben zum ausgewählten Feld für das Detailpanel (eine Quelle)."""
-        auswahl = getattr(self, "welt_auswahl", None)
-        if not auswahl or self.welt_gebiet != self.state.current_map:
-            return None
-        x, y = int(auswahl[0]), int(auswahl[1])
-        tile = self.state.get_tile(x, y, self._map_size)
-        if tile is None:
-            return None
-        eigene = next((s for s in self.state.settlements
-                       if s.map_id == self.state.current_map
-                       and int(s.x) == x and int(s.y) == y), None)
-        if eigene is not None:
-            name = str(eigene.name)
-            gebaut = len(getattr(eigene, "bauten", {}) or {})
-            inhalt, inhalt_label = (f"{gebaut} Gebäude" if gebaut else "keine"), "Gebäude"
-            status = "Eigene Siedlung"
-        else:
-            name = self._welt_ort_name(tile) or "Unbenannter Ort"
-            status = "Unpassierbar (Wasser)" if tile.terrain == "water" else (
-                "Zugänglich" if tile.discovered else "Unbetreten")
-            stoffe = ", ".join(f"{k} {int(v)}" for k, v in (tile.resources or {}).items())
-            # astra (05.10.2026): „Rohstoffvorkommen nicht als Gebäude bezeichnen" — ein
-            # Vorkommen ist kein Bauwerk, es steht deshalb unter „Vorkommen".
-            inhalt = stoffe if stoffe else "keine"
-            inhalt_label = "Vorkommen" if stoffe else "Gebäude"
-        # F-02 (01.12.2026): die Fraktion des Feldes, damit das Detailpanel das WAPPEN zeigen kann.
-        # Eigene Siedlung: die eigene Fraktion; fremdes Dorf: die Fraktion des Bots (dieselbe Quelle
-        # wie beim Zeichnen, `_bot_doerfer_im_raster`). Kein Treffer -> leerer Text, kein Bild.
-        fraktion = str(getattr(self.state, "spieler_fraktion", "") or "") if eigene is not None else ""
-        if eigene is None:
-            for _bot, _dorf in self._bot_doerfer_im_raster(self._map_size):
-                if int(_dorf.x) == x and int(_dorf.y) == y:
-                    fraktion = str(getattr(_bot, "faction", "") or "")
-                    break
-        return {"x": x, "y": y, "tile": tile, "eigene": eigene, "name": name, "fraktion": fraktion,
-                "koordinate": self._welt_koordinate(x, y),
-                "gelaende": WELT_GELAENDENAMEN.get(tile.terrain, str(tile.terrain)),
-                "status": status, "gebaeude": inhalt, "gebaeude_label": inhalt_label}
 
-    def _welt_detail_zeichnen(self):
-        """Das feste Detailpanel rechts — Ort, Gelände, Status, Gebäude, Aktion."""
-        rahmen = getattr(self, "welt_detail", None)
-        if rahmen is None:
-            return
-        try:
-            if not rahmen.winfo_exists():
-                return
-        except Exception:
-            return
-        for kind in rahmen.winfo_children():
-            kind.destroy()
-        # astra Welt 3: „12 px Innenabstand" — die Textbreite bleibt INNERHALB des 248-px-Panels,
-        # sonst schneidet der Rahmen die Zeilen ab (pack_propagate(False) auf der rechten Spalte).
-        _masse = getattr(self, "_panel_masse", None) or welt_optik_fein.detail_masse()
-        _umbruch = int(_masse["breite"]) - 2 * int(_masse["innenabstand"])
-        daten = self._welt_auswahl_daten()
-        if daten is None:
-            tk.Label(rahmen, text="Ein Feld auf der Karte anklicken.", fg=self.skin["text"],
-                     bg=self.skin["panel"], wraplength=_umbruch, justify=tk.LEFT).pack(
-                anchor=tk.W, padx=6, pady=6)
-            return
-        tk.Label(rahmen, text=f"{daten['name']} · {daten['koordinate']}", fg=self.skin["gold"],
-                 bg=self.skin["panel"], font=("TkDefaultFont", 11, "bold"),
-                 wraplength=_umbruch, justify=tk.LEFT).pack(anchor=tk.W, padx=6, pady=(6, 2))
-        # F-02 (01.12.2026): das grosse Wappen gehoert in die Ansicht, wo Platz ist (F-100: von der
-        # Weltkarte ist das Abzeichen entfernt). Die Meshy-Wappen (crest_*) sind dafuer gemacht -
-        # bei 40 px auf der Karte waeren sie nur Farbflecken, bei 64 px im Panel ist das Motiv zu sehen.
-        _wappen = meshy_designs.wappen(str(daten.get("fraktion") or ""), "")
-        if _wappen:
-            _bild = self._motivbild_skaliert(_wappen, 64, "_wappen_cache")
-            if _bild is not None:
-                tk.Label(rahmen, image=_bild, bg=self.skin["panel"]).pack(anchor=tk.W, padx=6, pady=(0, 2))
-                tk.Label(rahmen, text=f"Fraktion: {daten.get('fraktion') or '-'}",
-                         fg=self.skin["text"], bg=self.skin["panel"]).pack(anchor=tk.W, padx=6)
-        for zeile in (f"Gelände: {daten['gelaende']}",
-                      f"Status: {daten['status']}",
-                      f"{daten['gebaeude_label']}: {daten['gebaeude']}"):
-            tk.Label(rahmen, text=zeile, fg=self.skin["text"], bg=self.skin["panel"],
-                     wraplength=_umbruch, justify=tk.LEFT).pack(anchor=tk.W, padx=6)
-        eigene = daten["eigene"]
-        tile = daten["tile"]
-        if eigene is not None:
-            tk.Button(rahmen, text="Siedlung öffnen",
-                      command=lambda s=eigene: self._oeffne_siedlungskarte(s),
-                      bg="#2563EB", fg="#FFFFFF").pack(anchor=tk.W, padx=6, pady=(6, 2))
-        elif tile.quest and not tile.quest_done:
-            tk.Button(rahmen, text="Ort erkunden",
-                      command=lambda x=daten["x"], y=daten["y"]: self._welt_ort_erkunden(x, y),
-                      bg=self.skin["button"], fg=self.skin["gold"]).pack(anchor=tk.W, padx=6, pady=(6, 2))
-        elif tile.terrain != "water" and not tile.discovered:
-            tk.Button(rahmen, text="Ort erkunden",
-                      command=lambda x=daten["x"], y=daten["y"]: self._welt_ort_erkunden(x, y),
-                      bg=self.skin["button"], fg=self.skin["gold"]).pack(anchor=tk.W, padx=6, pady=(6, 2))
-        if self.state.current_map in self.state.active_maps and \
-                sum(self.state.units[u].count for u in self.state.units) > 0:
-            tk.Button(rahmen, text="Einheiten stationieren",
-                      command=lambda: self._station_on_map(self.state.current_map),
-                      bg=self.skin["button"], fg=self.skin["gold"]).pack(anchor=tk.W, padx=6, pady=2)
-        start = getattr(self, "_welt_start", None)
-        if start is None:
-            if sum(self.state.units[u].count for u in self.state.units) > 0:
-                tk.Button(rahmen, text="Truppen von hier bewegen",
-                          command=lambda: self._welt_bewegung_starten(),
-                          bg=self.skin["button"], fg=self.skin["gold"]).pack(anchor=tk.W, padx=6, pady=2)
-        else:
-            tk.Label(rahmen, text=f"Start {self._welt_koordinate(start[0], start[1])}: jetzt ein "
-                                  f"Nachbarfeld anklicken.", fg="#FDBA74", bg=self.skin["panel"],
-                     wraplength=_umbruch, justify=tk.LEFT).pack(anchor=tk.W, padx=6, pady=(4, 0))
-            tk.Button(rahmen, text="Abbrechen", command=self._welt_bewegung_abbrechen,
-                      bg=self.skin["button"], fg=self.skin["text"]).pack(anchor=tk.W, padx=6, pady=2)
-    def _enter_map(self, map_id: str):
-        self._activate_map(map_id)
-        self._render_view()
 
-    def _destroy_map(self, map_id: str):
-        self.state.destroy_map(map_id)
-        self._render_view()
 
-    def _toggle_buildings(self):
-        self._show_buildings = not getattr(self, "_show_buildings", True)
-        self._draw_map()
 
-    def _draw_map(self, size: int = None):
-        """Zeichnet die Weltkarte auf die Zeichenfläche (astra A3: feste Zellgröße, Scrollbereich).
 
-        ``size`` bleibt als Parameter erhalten, weil der Zeitlauf die Methode aufruft; die
-        maßgebliche Größe ist die aktuelle Karte (``self._map_size``).
-        """
-        if self.welt_gebiet != self.state.current_map:
-            return
-        canvas = getattr(self, "map_canvas", None)
-        if canvas is None:
-            return
-        try:
-            if not canvas.winfo_exists():
-                return
-        except Exception:
-            return
-        # A2 (anonyme Rueckmeldung 01.12.2026: "die Landschaft scrollt immer, wenn ich eine Kachel
-        # veraendern wollte"): die Ansicht VOR dem Neuzeichnen merken und danach zuruecksetzen.
-        # Vorher sprang die Karte nach jedem Zeichnen an den Anfang.
-        try:
-            _ansicht = (canvas.xview()[0], canvas.yview()[0])
-        except Exception:
-            _ansicht = None
-        canvas.delete("all")
-        gitter = max(1, int(self._map_size or size or 20))
-        zelle = int(getattr(self, "welt_zelle", WELT_ZOOM_STANDARD))
-        canvas.config(scrollregion=(0, 0, gitter * zelle, gitter * zelle))
-        # Nachbararten vorab aus den Feldern (fuer Innenkanten und Ufersaeume, astra Welt 1).
-        gelaende_von = {(int(t.x), int(t.y)): t.terrain for t in self.state.map_tiles}
 
-        def _nachbar_gelaende(x: int, y: int) -> dict:
-            """Nachbararten des Weltfeldes (x, y) fuer Innenkanten und Ufersaeume."""
-            arten: dict = {}
-            for richtung, dx, dy in (("norden", 0, -1), ("sueden", 0, 1),
-                                     ("westen", -1, 0), ("osten", 1, 0)):
-                art = gelaende_von.get((x + dx, y + dy))
-                if art is not None:
-                    arten[richtung] = art
-            return arten
 
-        for tile in self.state.map_tiles:
-            x1, y1 = tile.x * zelle, tile.y * zelle
-            feldtag = f"weltfeld:{tile.x}:{tile.y}"
-            # Feinere Landschaftsmalerei je Feld aus `src/welt_optik_fein.py` (zweite astra-
-            # Auswertung, Kinder-Arbeit, nachgerechnet): Flaechenfarbe, 1-px-Rasterlinien nur zu
-            # ungleichen Nachbarn, Ufersaum an Land-Wasser-Grenzen und die Gelaendeformen. Die
-            # Detailstufe waehlt das Modul selbst (16/24 einfach, 32 reduziert, ab 48 voll), und
-            # die Varianten kommen DETERMINISTISCH aus den Feldkoordinaten — nichts springt beim
-            # Neuzeichnen.
-            plan = welt_optik_fein.gelaende_plan_fein(
-                tile.terrain, x1, y1, zelle, feld=(tile.x, tile.y),
-                nachbarn=_nachbar_gelaende(int(tile.x), int(tile.y)))
-            # Das erste Element ist die Gelaendeflaeche; NUR sie traegt das Sammel-Tag 'weltfeld'
-            # — daran haengt die Pruefung „jedes Feld ist gezeichnet" (400 Objekte).
-            welt_optik.zeichne(canvas, plan[:1], tags=(feldtag, "weltfeld"))
-            if len(plan) > 1:
-                welt_optik.zeichne(canvas, plan[1:], tags=(feldtag,))
-        if zelle >= 24:
-            # Regionsnamen einmal je Region in ~18 px mit 1 px versetztem dunklem Schatten
-            # (astra Welt 2). Die Schatten tragen zusaetzlich 'weltschatten', damit die neun
-            # NAMEN zaehlbar bleiben (tests/test_weltkarte.py).
-            regionen = welt_optik_fein.regionen_plan_fein(gitter, float(zelle), anzahl=3)
-            welt_optik.zeichne(canvas, [e for e in regionen if e.get("rolle") == "schatten"],
-                               tags=("weltregion", "weltschatten"))
-            welt_optik.zeichne(canvas, [e for e in regionen if e.get("rolle") != "schatten"],
-                               tags=("weltregion", "weltname"))
-        if getattr(self, "_show_buildings", True):
-            orte = {(int(s.x), int(s.y)) for s in self.state.settlements
-                    if s.map_id == self.state.current_map}
-            for tile in self.state.map_tiles:
-                if (int(tile.x), int(tile.y)) in orte:
-                    continue
-                x1, y1 = tile.x * zelle, tile.y * zelle
-                if tile.npc_faction:
-                    # Lager eines fremden Volkes: niedrige Einfriedung (astra Welt 2).
-                    welt_optik.zeichne(
-                        canvas, welt_optik_fein.ortsilhouette_plan("lager", x1, y1, zelle),
-                        tags=("weltort", "weltlager"))
-                elif tile.quest and not tile.quest_done:
-                    # Ort mit Aufgabe: gebrochene Mauerlinie.
-                    welt_optik.zeichne(
-                        canvas, welt_optik_fein.ortsilhouette_plan("ruine", x1, y1, zelle),
-                        tags=("weltort", "weltruine"))
-                elif tile.resources:
-                    # Ein Rohstoffvorkommen ist KEIN Gebaeude (astra Welt 3: „Rohstoffvorkommen
-                    # nicht als Gebaeude bezeichnen") — es bekommt keinen Ortsbau, nur einen Punkt.
-                    cx, cy = x1 + zelle / 2.0, y1 + zelle / 2.0
-                    canvas.create_oval(cx - 4, cy - 4, cx + 4, cy + 4, fill="#F2C94C",
-                                       outline="#17212B", tags=("weltort", "weltvorkommen"))
-        # Der eigene Ort: weiße Fahne auf blauem Sockel, daneben „Hier" (astra A3)
-        for s in self.state.settlements:
-            if s.map_id != self.state.current_map:
-                continue
-            welt_optik.zeichne(canvas,
-                               welt_optik_fein.fahne_plan_fein(s.x * zelle, s.y * zelle, zelle),
-                               tags=("welthier",))
-            canvas.create_text(s.x * zelle + zelle / 2.0, s.y * zelle + zelle * 0.95,
-                               text="Hier", fill="#F3F4F6",
-                               font=("TkDefaultFont", 8, "bold"), tags="welthier")
-        if getattr(self, "welt_auswahl", None):
-            ax, ay = int(self.welt_auswahl[0]), int(self.welt_auswahl[1])
-            welt_optik.zeichne(canvas,
-                               welt_optik_fein.auswahl_plan_fein(ax * zelle, ay * zelle, zelle),
-                               tags=("welt_auswahl",))
-        start = getattr(self, "_welt_start", None)
-        if start:
-            sx, sy = int(start[0]), int(start[1])
-            canvas.create_rectangle(sx * zelle + 3, sy * zelle + 3,
-                                    (sx + 1) * zelle - 3, (sy + 1) * zelle - 3,
-                                    outline="#FDBA74", width=2, tags="weltstart")
-        jetzt = float(self.state.spielsekunden)
-        for m in self.state.movements[:]:
-            rest = max(0, int(m["arrival"] - jetzt))
-            if rest <= 0:
-                continue
-            stunden, rest = divmod(rest, 3600)
-            minuten, sekunden = divmod(rest, 60)
-            try:
-                tx, ty = (int(t) for t in str(m["to"]).split(":"))
-            except (TypeError, ValueError):
-                continue
-            cx, cy = tx * zelle + zelle / 2.0, ty * zelle + zelle / 2.0
-            canvas.create_text(cx, cy, text=f"{stunden:02d}:{minuten:02d}:{sekunden:02d}",
-                               fill="#FFD166", font=("TkDefaultFont", 8, "bold"))
-        self._welt_uebersicht_zeichnen()
-        if _ansicht is not None:                                   # A2: Ansicht zurueckholen
-            try:
-                canvas.xview_moveto(_ansicht[0])
-                canvas.yview_moveto(_ansicht[1])
-            except Exception:
-                pass
+
+
+
+
+
+
+
+
+
+
+
+
     # ---------- Angriff: kampf + kampfbericht (Umsetzungsplan, Abschnitte 1.3 und 2) ----------
     #
     # Vorher rechnete die Oberflaeche mit einer eigenen Daumenformel ("mehr Kampfkraft als der
@@ -16113,52 +15625,7 @@ class NebelseetalApp:
         self._log(f"Gewechselt zu {map_id}. Nächster Wechsel: {self.state.map_switch_cost}")
         self._render_view()
 
-    def _station_on_map(self, map_id: str):
-        total = sum(self.state.units[u].count for u in self.state.units)
-        if total <= 0:
-            self._log("Keine Truppen zum Stationieren.")
-            return
-        move = min(total, 50)
-        for u in self.state.units:
-            if move <= 0:
-                break
-            if self.state.units[u].count > 0:
-                take = min(self.state.units[u].count, move)
-                self.state.units[u].count -= take
-                move -= take
-                self.state.map_garrison.setdefault(map_id, {})
-                self.state.map_garrison[map_id][u] = self.state.map_garrison[map_id].get(u, 0) + take
-        self._log(f"Truppen auf {map_id} stationiert.")
-        self._render_view()
 
-    def _on_map_click(self, event):
-        """Ein Klick WÄHLT NUR AUS (astra A3) — kein stiller Nebenwirkung mehr.
-
-        Erkunden, Bewegen und Stationieren laufen über ausdrücklich benannte Schaltflächen im
-        Detailpanel. Ausnahme: Ist ein Zug gestartet („Truppen von hier bewegen"), führt ein Klick
-        auf ein NACHBARFELD den Zug aus.
-        """
-        if self.welt_gebiet != self.state.current_map:
-            return
-        canvas = getattr(self, "map_canvas", None)
-        if canvas is None or not canvas.winfo_exists():
-            return
-        gitter = max(1, int(self._map_size or 20))
-        zelle = int(getattr(self, "welt_zelle", WELT_ZOOM_STANDARD))
-        x = int(canvas.canvasx(event.x) // zelle)
-        y = int(canvas.canvasy(event.y) // zelle)
-        if not (0 <= x < gitter and 0 <= y < gitter):
-            return
-        start = getattr(self, "_welt_start", None)
-        if start is not None:
-            if abs(int(start[0]) - x) + abs(int(start[1]) - y) == 1:
-                self._welt_bewegen((int(start[0]), int(start[1])), (x, y))
-                return
-            self._welt_start = None
-            self._log("Zug abgebrochen: nur ein Nachbarfeld ist ein Ziel.")
-        self.welt_auswahl = (x, y)
-        self._welt_detail_zeichnen()
-        self._draw_map()
 
     def _bot_doerfer_im_raster(self, kante: int, welt_nummer: int = 0) -> list:
         """Alle fremden Doerfer, die auf DIESER Weltkarte in ein kante x kante-Raster passen.
@@ -16672,103 +16139,9 @@ class NebelseetalApp:
                                            font=("Segoe UI Emoji", max(8, int(zelle * 0.30))),
                                            tags=("drachenflamme",))   # Zeichen unter dem Fuss
 
-    def _welt_bewegung_starten(self):
-        if not getattr(self, "welt_auswahl", None):
-            self._log("Erst ein Feld auswählen.")
-            return
-        self._welt_start = (int(self.welt_auswahl[0]), int(self.welt_auswahl[1]))
-        self._log(f"Zug vorbereitet ab {self._welt_koordinate(*self._welt_start)} — "
-                  f"jetzt ein Nachbarfeld anklicken.")
-        self._welt_detail_zeichnen()
-        self._draw_map()
 
-    def _welt_bewegung_abbrechen(self):
-        self._welt_start = None
-        self._log("Zug abgebrochen.")
-        self._welt_detail_zeichnen()
-        self._draw_map()
 
-    def _welt_bewegen(self, start, ziel):
-        """Truppen von einem Feld auf ein Nachbarfeld schicken (alter Ablauf, ausdrücklich gestartet)."""
-        moving = {u: self.state.units[u].count for u in self.state.units
-                  if self.state.units[u].count > 0}
-        if sum(moving.values()) <= 0:
-            self._welt_start = None
-            self._log("Keine Truppen zum Bewegen.")
-            self._welt_detail_zeichnen()
-            self._draw_map()
-            return
-        # Daniel 05.11.2026: auf einer Drachen- oder Ruinenkoordinate steht man nicht.
-        if self.state.drachen_blockiert(int(self.state.eigene_dimension), ziel[0], ziel[1]):
-            self._welt_start = None                                # Zug aufloesen
-            self._log("Dieses Feld ist gesperrt: dort steht ein Drache oder eine Ruine.")
-            self._welt_detail_zeichnen()                           # Anzeige auffrischen
-            self._draw_map()                                       # Karte neu zeichnen
-            return                                                 # kein Marsch
-        abstand = abs(int(start[0]) - int(ziel[0])) + abs(int(start[1]) - int(ziel[1]))
-        # E3 (Daniel 31.10.2026, "ein Bewegungssystem"): derselbe Weg wie im Auftrags-Pfad.
-        # Vorher stand hier `dauer = max(2, abstand * 5)` MINUTEN - ohne Geschwindigkeit, ohne
-        # Rueckweg. Jetzt gilt `auftraege.reisezeit_sekunden` (Faktor 2, GS der langsamsten
-        # Einheit); `state.movements` fuehrt Spielsekunden, deshalb keine Umrechnung noetig.
-        _gs = auftraege.tempo_der_gruppe(moving)
-        # V-5: das Volk des Spielers reist schneller (elfisch +5 %) - Zeitfaktor, nicht Geschwindigkeit.
-        _reise_faktor = boni.reisezeitfaktor(
-            str(getattr(self.state, "spieler_fraktion", "") or ""))
-        dauer_sekunden = (auftraege.reisezeit_sekunden(abstand, _gs, _reise_faktor)
-                          if _gs > 0 else 0.0)
-        if dauer_sekunden <= 0:
-            # Ohne bekannte Geschwindigkeit wird NICHT bewegt (vorher: erfundene 5 Minuten/Feld).
-            self._welt_start = None
-            self._log("Bewegung abgebrochen: die Geschwindigkeit der Truppe ist unbekannt.")
-            self._welt_detail_zeichnen()
-            self._draw_map()
-            return
-        ziel_bot = None
-        for bot in self.state.bots:
-            if random.random() < 0.3:
-                ziel_bot = bot
-                break
-        self.state.movements.append({
-            "from": f"{int(start[0])}:{int(start[1])}",
-            "to": f"{int(ziel[0])}:{int(ziel[1])}",
-            "units": dict(moving),
-            "start": float(self.state.spielsekunden),
-            "arrival": float(self.state.spielsekunden) + float(dauer_sekunden),
-            "map": self.state.current_map,
-            "target_bot": ziel_bot.name if ziel_bot else None,
-            "tile_key": f"{int(ziel[0])}:{int(ziel[1])}",
-            "rueckweg": False,
-        })
-        for u, anzahl in moving.items():
-            self.state.units[u].count = max(0, self.state.units[u].count - anzahl)
-        self._welt_start = None
-        self.welt_auswahl = (int(ziel[0]), int(ziel[1]))
-        self._log(f"Truppen bewegen nach {self._welt_koordinate(*ziel)}. "
-                  f"Ankunft in {dauer_sekunden / 3600.0:.1f} Spielstunden "
-                  f"(GS {_gs}, Strecke {abstand}).")
-        self._welt_detail_zeichnen()
-        self._draw_map()
 
-    def _welt_ort_erkunden(self, x: int, y: int):
-        """Den gewählten Ort erforschen — bewusst über eine Schaltfläche, nicht über den Klick."""
-        tile = self.state.get_tile(int(x), int(y), self._map_size)
-        if tile is None:
-            return
-        ort = self._welt_koordinate(int(x), int(y))
-        tile.discovered = True
-        if tile.quest and not tile.quest_done:
-            tile.quest_done = True
-            self.state.ruf += 15
-            self.state.resources["gold"].amount += 20
-            self._log(f"Aufgabe abgeschlossen: {tile.quest} ({ort}). Ruf +15, Gold +20")
-        elif tile.resources:
-            stoffe = ", ".join(f"{k}: {int(v)}" for k, v in tile.resources.items())
-            self._log(f"{ort} erkundet ({tile.terrain}): {stoffe}")
-        else:
-            self._log(f"{ort} erkundet ({tile.terrain}).")
-        self.welt_auswahl = (int(x), int(y))
-        self._welt_detail_zeichnen()
-        self._draw_map()
     def _render_diplomacy(self):
         tk.Label(self.content, text="Diplomatie", font=("Blackletter", 20, "bold"), fg=self.skin["gold"], bg=self.skin["bg"]).pack(anchor=tk.W, padx=10, pady=(10, 5))
         for bot in self.state.bots:
@@ -19020,12 +18393,6 @@ class NebelseetalApp:
                 self.state.movements.remove(m)
         self._ereignis_overlay_pruefen()                       # S4-5: offenes Ereignis als Dialog
         self._render()
-        if getattr(self, "current_view", "") == "Karten" and hasattr(self, "map_canvas"):
-            try:
-                if self.map_canvas.winfo_exists():
-                    self._draw_map(getattr(self, "_map_size", 20))
-            except Exception:
-                pass
         self.root.after(1000, self._tick_loop)
 
     def _render(self):

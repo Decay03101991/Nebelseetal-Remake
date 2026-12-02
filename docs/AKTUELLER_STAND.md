@@ -1,3 +1,27 @@
+# STAND 02.12.2026, 02:01 - Aufgeraeumt: toter Weltkarten-Cluster weg, 240 Wachen ohne Ausnahme (Register 704-709)
+
+**Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.6**, gearbeitet wird an **V_0.0.7**.
+**Sammellauf: 240 von 240 gruen, 0 rot, 0 ausgesetzt**, 240 Dateien, **12.382 Pruefungen, 0 Fehler**, 1118 s
+(`docs/audits/sammellauf_20261202_0142.log`).
+
+| Register | Was | Wirkung |
+|---|---|---|
+| 704 | alte Weltkarten-Ansicht geloescht | 152 Zeilen |
+| 705 | Stadt-Kulissen PNG auf JPEG q95 | 64,8 auf 16,5 MB |
+| 706 | A3 senkrecht mittig (63/64 px gemessen) | Wache auf die neue Zusage gestellt |
+| 707 | zwei sinnlose Wachen ins Archiv | keine Ausnahmen mehr |
+| **708** | **toter Weltkarten-Cluster geloescht** (starkes Modell + eigene AST-Nachpruefung) | **`main.py` 19.428 auf 18.794 Zeilen** |
+| 709 | voller Lauf danach | **240/240 gruen, 0 ausgesetzt** |
+
+## Was als Naechstes ansteht
+
+1. **A3 waagerecht**: Daniels Wahl zwischen Karte oben mittig mit Spalte darunter (A) und der heutigen
+   Anordnung (B). Bild liegt vor (`a3_varianten.png`).
+2. **V_0.0.7 bauen**, wenn Daniel es sagt - eine EXE, kein Zwischenbau.
+3. Ressourcenleiste wartet auf Daniels Design; Dezember-Bildpaket weiter 0 von 18.
+
+---
+
 # STAND 02.12.2026, 01:00 - alte Weltkarte GELOESCHT, Kulissen 54 MB leichter (Register 704/705)
 
 **Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.6.** Gearbeitet wird an **V_0.0.7**.

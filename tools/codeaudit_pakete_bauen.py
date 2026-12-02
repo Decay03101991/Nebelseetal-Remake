@@ -139,7 +139,7 @@ def dateien_fuer(kennung: str) -> list[str]:
         "P1": ["src/main.py"],
         "P2": ["src/kampf.py", "src/kampf_alt_handbuch_2009.py"],
         "P3": ["src/auftraege.py", "src/spieloekonomie.py", "src/werkstatt.py", "src/kampfbericht.py"],
-        "P4": ["src/welt_optik.py", "src/welt_optik_fein.py", "src/karten_optik.py", "src/karten_optik_fein.py"],
+        "P4": ["src/karten_optik.py", "src/karten_optik_fein.py"],
         "P5": [],
     }[kennung]
 
