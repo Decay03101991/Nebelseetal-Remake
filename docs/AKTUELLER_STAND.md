@@ -1,3 +1,31 @@
+# STAND 02.12.2026, 13:47 - Sitzungsende: 240/240 gruen, 0.0.7 NICHT gebaut (Bau = naechster Schritt)
+
+**Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.6.** `data/version.json` steht auf **zaehler 6**.
+**Sammellauf: 240 von 240 gruen, 0 rot, 0 ausgesetzt**, 240 Dateien, **12.382 Pruefungen, 0 Fehler**, 1196 s
+(`docs/audits/sammellauf_20261202_1325.log`).
+
+## Was diese Sitzung geleistet hat (Register 703-712)
+
+| Register | Was | Wirkung |
+|---|---|---|
+| 704 | alte Weltkarten-Ansicht geloescht | 152 Zeilen |
+| 705 | Stadt-Kulissen PNG auf JPEG q95 | 64,8 auf 16,5 MB |
+| 706 | A3 senkrecht mittig | 63/64 px gemessen |
+| 707 | zwei sinnlose Wachen ins Archiv | keine Ausnahmen mehr |
+| 708 | toter Weltkarten-Cluster geloescht | `main.py` 19.428 auf 18.794 Zeilen |
+| 709 | voller Lauf danach | 240/240, 0 ausgesetzt |
+| 710/711 | Karte mittig versucht, Bauform bewiesen, zurueckgenommen | Auftrag fuer den naechsten Schnitt |
+| 712 | voller Lauf vor dem geplanten Bau | 240/240, Bau auf Wunsch nicht ausgefuehrt |
+
+## Was als Naechstes ansteht
+
+1. **V_0.0.7 bauen:** voller Sammellauf, `zaehler` auf 7, `Nebelseetal_Pre_Release_V_0.0.7.exe`, Startpruefung,
+   Quell-ZIP, Release per REST. Die Fassung ist rund 48 MB leichter als 0.0.6.
+2. **Karte mittig (Weg 1)** als eigener Schnitt - Auftrag und Messwerte in Register 711 und in der Uebergabe.
+3. **F-52 entscheiden lassen** (Klebekopf in der gestapelten Fassung), Ressourcenleiste, Dezember-Paket 0/18.
+
+---
+
 # STAND 02.12.2026, 02:01 - Aufgeraeumt: toter Weltkarten-Cluster weg, 240 Wachen ohne Ausnahme (Register 704-709)
 
 **Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.6**, gearbeitet wird an **V_0.0.7**.
