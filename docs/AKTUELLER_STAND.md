@@ -1,7 +1,7 @@
 # STAND 02.12.2026, 01:00 - alte Weltkarte GELOESCHT, Kulissen 54 MB leichter (Register 704/705)
 
 **Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.6.** Gearbeitet wird an **V_0.0.7**.
-**Sammellauf: 242 von 242 gruen, 0 rot, 2 ausgesetzt**, 244 Dateien, **12.585 Pruefungen, 0 Fehler**, 1143 s
+**Sammellauf: 242 von 242 gruen, 0 rot, keine ausgesetzten mehr** (Register 707), 242 Dateien in `tests/`, **12.585 Pruefungen, 0 Fehler**, 1143 s
 (`docs/audits/sammellauf_20261202_0037.log`) - gelaufen NACH Loeschung und Kulissen-Umstellung.
 
 ## Was diese Sitzung nach der Veroeffentlichung gemacht hat
@@ -21,7 +21,7 @@ geloeschte Ansicht aufrief); **A1 ist echt** (Kacheln 256 px laufen im Portal).
    rund 290 Zeilen) ist weiterhin da. Er haengt an `_activate_map`/`_attack_map`, die `test_durchspiel`
    benutzt - vor dem Loeschen muss je Methode belegt sein, dass keine lebende Mechanik sie braucht.
 2. **V_0.0.7** bauen, wenn Daniel es sagt: `zaehler` auf 7, voller Sammellauf, Startpruefung, Release.
-3. **A3 `mittig`** ist offen - das Spielfeld steht rechts neben der Spalte (F-47).
+3. **A3 waagerecht mittig** braucht Daniels Wahl zwischen zwei Varianten (Bild liegt vor): Karte oben mittig mit Spalte darunter, oder Karte im Rest neben der Spalte. Senkrecht ist es gebaut (Register 706).
 4. Ressourcenleiste wartet auf Daniels Design; Dezember-Bildpaket weiter 0 von 18.
 
 ---
@@ -51,7 +51,7 @@ SHA256 `195482f3160f6d8141d5531ac0c771045a6042ba00754e01aa2d0b287cf2396c`, genau
 | Wappen | 6 | Detailpanel bei 64 px (nicht auf der Weltkarte, F-100) |
 | A1 Gelaendekacheln | 7 | 256 px statt 64 px - keine Hochrechnung mehr auf der Weltkarte |
 | A2 Ansicht halten | - | die Karte springt nach einer Aenderung nicht mehr an den Anfang |
-| A3 festes Spielfeld | - | **berichtigt 02.12.2026 (Register 703):** die lebende Siedlungskarte ist schon ein festes Feld (658 x 658 gemessen, Seite rollt nicht, Spalte rollt innen); der Einbau von 692 steht in der stillgelegten Weltkarten-Ansicht und hat keine Wirkung |
+| A3 festes Spielfeld | - | festes Feld (658 x 658, Seite rollt nicht, Spalte rollt innen); **seit 02.12.2026 mittig** (Register 706): Abstand oben 63 px, unten 64 px - waagerecht ist auf der festen 1151-px-Buehne kein Platz, zwei Varianten liegen Daniel als Bild vor |
 
 **Bilanz der 151 gelieferten Bilder: 125 im Spiel, 5 ohne Platz, 21 im Archiv** - jede Zeile mit Grund in
 `docs/DESIGNPAKET_20261201.md`.

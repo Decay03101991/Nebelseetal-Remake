@@ -174,8 +174,12 @@ def aufbau():
     breite, hoehe = inhalt.winfo_width(), inhalt.winfo_height()
     x = leinwand.winfo_rootx() - inhalt.winfo_rootx()
     y = leinwand.winfo_rooty() - inhalt.winfo_rooty()
-    check("die Karte beginnt ganz oben (y = 0) - ueber ihr steht nichts",
-          y == 0, "y = %d" % y)
+    # Daniel 02.12.2026: "Die karte auf der man baut sollte mittig sitzen." Damit gilt die alte
+    # Forderung "y = 0" nicht mehr; die Karte soll im Block ZENTRIERT stehen (gleicher Abstand oben
+    # und unten, Toleranz 2 px). Gemessen wird der Abstand, nicht die Behauptung.
+    unten = hoehe - (y + leinwand.winfo_height())
+    check("die Karte steht mittig im Block (Abstand oben = Abstand unten, +-2 px)",
+          abs(y - unten) <= 2, "oben %d, unten %d" % (y, unten))
     check("die Karte steht rechts von der Spalte (x > Spaltenbreite)",
           x > 300, "x = %d" % x)
     check("die Karte ist ganz sichtbar (rechte Kante und Unterkante in der Flaeche)",

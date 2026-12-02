@@ -13077,7 +13077,8 @@ class NebelseetalApp:
         # Karte, nicht darunter. Dafür rückt die Karte in einen waagerechten Block (`eltern`)
         # und liegt dort links. Ohne `eltern` bleibt der alte Weg (untereinander) gültig.
         if eltern is not None:
-            canvas.pack(side=tk.LEFT, anchor=tk.NW)
+            # A3 (Daniel 02.12.2026): die Karte sitzt MITTIG in ihrem Block, nicht links oben.
+            canvas.pack(anchor=tk.CENTER, expand=True)
         else:
             canvas.pack(anchor=tk.W, padx=10)
         gewaehlt = getattr(self, "karten_feld", None)
@@ -13621,12 +13622,14 @@ class NebelseetalApp:
         self._spalte_breite = _spalte_breite                                # fuer Pruefdatei/Masse
         _text_breite = _spalte_breite - 24                                  # Umbruch der Widgets
         _reihe = tk.Frame(self.content, bg=self.skin["bg"])
-        _reihe.pack(anchor=tk.W)
+        # A3 (Daniel 02.12.2026): "Die karte auf der man baut sollte mittig sitzen." Darum fuellt die
+        # Reihe die volle Breite, und die Karte bekommt den freien Rest und wird darin zentriert.
+        _reihe.pack(fill=tk.X)
         if _gespalten:                                                      # Spalte links
             _spalte_halter = _reihe
         else:                                                               # Karte oben, Spalte unten
             _oben = tk.Frame(_reihe, bg=self.skin["bg"])
-            _oben.pack(anchor=tk.E)                                         # Karte rechtsbuendig
+            _oben.pack(fill=tk.X, expand=True)                              # A3: Karte mittig oben
             _spalte_halter = tk.Frame(_reihe, bg=self.skin["bg"])
             _spalte_halter.pack(anchor=tk.W, pady=(SIEDLUNGS_LUFT, 0))
         _leinwand = tk.Canvas(_spalte_halter, width=_spalte_breite, height=_hoehe,
@@ -13665,7 +13668,8 @@ class NebelseetalApp:
         # sie oben im Geruest, die Spalte darunter.
         kartenblock = _oben if not _gespalten else tk.Frame(_reihe, bg=self.skin["bg"])
         if _gespalten:
-            kartenblock.pack(side=tk.LEFT, anchor=tk.N)
+            # A3: der Kartenblock bekommt den freien Rest der Reihe und zentriert die Karte darin.
+            kartenblock.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         self._zeichne_siedlungskarte(siedlung, karte, eltern=kartenblock,
                                      zelle=int(_masse.get("feld") or 64))
         info = tk.Frame(spalte, bg=_panel, highlightbackground="#5D4037",
