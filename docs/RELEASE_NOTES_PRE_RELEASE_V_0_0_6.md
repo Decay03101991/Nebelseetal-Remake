@@ -18,7 +18,7 @@ gelieferten Bildern und dem Platz oder Grund je Bild steht in `docs/DESIGNPAKET_
 | **Menue-Icons** | 4 von 9 im Spiel (Dorfzentrum, Lager, Kaserne, Forschung). Die uebrigen fuenf Menuepunkte (Uebersicht, Markt, Gilde, Portal, Diplomatie) haben **kein Gebaeude** — dort bleibt bewusst kein Bild, die Wache `test_gebaeude_icons` haelt das fest | **ja** |
 | **Wappen** | sechs Wappen freigestellt und im Detailpanel bei 64 px, mit Fraktionsnamen. **Nicht** auf der Weltkarte (F-100) — bei 19 bis 40 px waeren es Farbflecken | **ja** |
 | **A1 Gelaendekacheln** | von 64 auf **256 px**: die Weltkarte zeichnet je Feld 16 bis 96 px, eine 64-px-Datei wurde bei 96 px hochgerechnet und unscharf | **ja** — Weltkarte |
-| **A2 Ansicht halten** | die Karte springt nach dem Aendern einer Kachel nicht mehr an den Anfang; die Ansicht wird vorher gemerkt und zurueckgesetzt | **ja** |
+| **A2 Ansicht halten** | **berichtigt am 02.12.2026 (Register 704):** der Einbau steht in `_draw_map`, und `_draw_map` wurde NUR von der alten Weltkarten-Ansicht aufgerufen - die am 02.12.2026 geloescht wurde. Der Einbau war also **wirkungslos**. Die Beschwerde der Testerin betrifft die Siedlungskarte; dort ist das Feld fest und ohne eigenes Rollen, ein Wegscrollen ist dort nicht moeglich (gemessen, `test_a3_festes_spielfeld`) | nein (berichtigt) |
 | **A3 festes Spielfeld** | **berichtigt am 02.12.2026 (Register 703):** die Siedlungskarte ist schon ein festes Spielfeld (658 x 658 px gemessen), die Seite rollt nicht, die Textspalte rollt innen - das ist die Zusage der Rueckmeldung. Der Einbau von Register 692 landete dagegen in der seit 01.11.2026 STILLGELEGTEN Weltkarten-Ansicht und hat keine Wirkung | **ja, aber nicht durch den Einbau von 692** |
 | **Schalter** | `data/meshy_designs.json` entscheidet je Kategorie; aus = altes Bild, fehlende Datei = alter Pfad | nein |
 
@@ -60,3 +60,7 @@ Diese Fassung hat A3 (festes Spielfeld) als eingebaut gefuehrt. Nachgemessen am 
   Rollen der Spalte an seiner Stelle (Versatz 0,0). Neue Wache: `tests/test_a3_festes_spielfeld.py` (13 Pruefungen).
 - Was weiter offen ist, ist nur „mittig“: das Spielfeld steht rechts neben der Textspalte - so ist es mit F-47
   entschieden.
+- **A3 ist berichtigt (Register 703/704):** der Einbau von 692 lag in der stillgelegten Weltkarten-Ansicht,
+  die am 02.12.2026 geloescht wurde; die Zusage (festes Spielfeld) traegt die lebende Siedlungskarte schon.
+- **A2 ist berichtigt (Register 704):** der Einbau in `_draw_map` war wirkungslos, weil diese Zeichenflaeche nur
+  von der geloeschten Ansicht benutzt wurde. Wirksam aus der Rueckmeldung bleibt **A1** (Kacheln 256 px, im Portal).

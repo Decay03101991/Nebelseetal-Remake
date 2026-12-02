@@ -1,0 +1,615 @@
+{
+ "stand": "2026-12-02",
+ "zweck": "Stadt-Kulissen von PNG auf JPEG q88 verkleinert (Daniel 01.12.2026: kulissen verkleinern).",
+ "qualitaet": 95,
+ "pruefung": "je Bild mittlerer und groesster Farbfehler gegen das PNG gerechnet",
+ "anzahl": 30,
+ "vorher_byte": 67932163,
+ "nachher_byte": 17351641,
+ "gespart_byte": 50580522,
+ "gespart_mb": 48.2,
+ "groesster_mittlerer_kanalfehler": 3.66,
+ "png_ablage": "archiv/eingaben/20261130_meshy_bildassets/kulissen_gross",
+ "bilder": [
+  {
+   "datei": "bg_town_elfisch_barracks.png",
+   "jpg": "bg_town_elfisch_barracks.jpg",
+   "vorher_byte": 2299964,
+   "nachher_byte": 586934,
+   "faktor": 3.92,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.96,
+     1.42,
+     3.1
+    ],
+    "max_je_kanal": [
+     24,
+     13,
+     57
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_elfisch_temple.png",
+   "jpg": "bg_town_elfisch_temple.jpg",
+   "vorher_byte": 2411676,
+   "nachher_byte": 628435,
+   "faktor": 3.84,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.23,
+     1.49,
+     3.37
+    ],
+    "max_je_kanal": [
+     30,
+     15,
+     61
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_elfisch_town_center.png",
+   "jpg": "bg_town_elfisch_town_center.jpg",
+   "vorher_byte": 2108002,
+   "nachher_byte": 510980,
+   "faktor": 4.13,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.78,
+     1.27,
+     2.54
+    ],
+    "max_je_kanal": [
+     26,
+     16,
+     47
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_elfisch_warehouse.png",
+   "jpg": "bg_town_elfisch_warehouse.jpg",
+   "vorher_byte": 1911072,
+   "nachher_byte": 466290,
+   "faktor": 4.1,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.98,
+     1.18,
+     2.47
+    ],
+    "max_je_kanal": [
+     34,
+     18,
+     70
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_elfisch_workshop.png",
+   "jpg": "bg_town_elfisch_workshop.jpg",
+   "vorher_byte": 2156868,
+   "nachher_byte": 538491,
+   "faktor": 4.01,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.87,
+     1.3,
+     2.61
+    ],
+    "max_je_kanal": [
+     33,
+     16,
+     49
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_ghule_barracks.png",
+   "jpg": "bg_town_ghule_barracks.jpg",
+   "vorher_byte": 2273628,
+   "nachher_byte": 571232,
+   "faktor": 3.98,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.0,
+     1.41,
+     2.44
+    ],
+    "max_je_kanal": [
+     43,
+     19,
+     61
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_ghule_temple.png",
+   "jpg": "bg_town_ghule_temple.jpg",
+   "vorher_byte": 2581248,
+   "nachher_byte": 682963,
+   "faktor": 3.78,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.42,
+     1.58,
+     3.14
+    ],
+    "max_je_kanal": [
+     48,
+     26,
+     71
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_ghule_town_center.png",
+   "jpg": "bg_town_ghule_town_center.jpg",
+   "vorher_byte": 2454684,
+   "nachher_byte": 617616,
+   "faktor": 3.97,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.18,
+     1.51,
+     2.76
+    ],
+    "max_je_kanal": [
+     62,
+     27,
+     44
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_ghule_warehouse.png",
+   "jpg": "bg_town_ghule_warehouse.jpg",
+   "vorher_byte": 2271370,
+   "nachher_byte": 558791,
+   "faktor": 4.06,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.86,
+     1.36,
+     2.17
+    ],
+    "max_je_kanal": [
+     56,
+     22,
+     31
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_ghule_workshop.png",
+   "jpg": "bg_town_ghule_workshop.jpg",
+   "vorher_byte": 2311651,
+   "nachher_byte": 582887,
+   "faktor": 3.97,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.09,
+     1.47,
+     2.17
+    ],
+    "max_je_kanal": [
+     49,
+     21,
+     29
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_gnome_barracks.png",
+   "jpg": "bg_town_gnome_barracks.jpg",
+   "vorher_byte": 2400899,
+   "nachher_byte": 618830,
+   "faktor": 3.88,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.19,
+     1.47,
+     2.81
+    ],
+    "max_je_kanal": [
+     39,
+     22,
+     65
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_gnome_temple.png",
+   "jpg": "bg_town_gnome_temple.jpg",
+   "vorher_byte": 2445279,
+   "nachher_byte": 665653,
+   "faktor": 3.67,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.7,
+     1.6,
+     3.66
+    ],
+    "max_je_kanal": [
+     47,
+     19,
+     68
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_gnome_town_center.png",
+   "jpg": "bg_town_gnome_town_center.jpg",
+   "vorher_byte": 2599004,
+   "nachher_byte": 704300,
+   "faktor": 3.69,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.59,
+     1.62,
+     3.51
+    ],
+    "max_je_kanal": [
+     37,
+     28,
+     71
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_gnome_warehouse.png",
+   "jpg": "bg_town_gnome_warehouse.jpg",
+   "vorher_byte": 2275374,
+   "nachher_byte": 598276,
+   "faktor": 3.8,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.41,
+     1.43,
+     2.98
+    ],
+    "max_je_kanal": [
+     40,
+     25,
+     77
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_gnome_workshop.png",
+   "jpg": "bg_town_gnome_workshop.jpg",
+   "vorher_byte": 2302280,
+   "nachher_byte": 601908,
+   "faktor": 3.82,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.29,
+     1.43,
+     3.0
+    ],
+    "max_je_kanal": [
+     47,
+     23,
+     69
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_menschlich_barracks.png",
+   "jpg": "bg_town_menschlich_barracks.jpg",
+   "vorher_byte": 2444128,
+   "nachher_byte": 625750,
+   "faktor": 3.91,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.04,
+     1.46,
+     2.84
+    ],
+    "max_je_kanal": [
+     33,
+     18,
+     56
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_menschlich_temple.png",
+   "jpg": "bg_town_menschlich_temple.jpg",
+   "vorher_byte": 2270755,
+   "nachher_byte": 580591,
+   "faktor": 3.91,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.07,
+     1.37,
+     3.08
+    ],
+    "max_je_kanal": [
+     33,
+     14,
+     72
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_menschlich_town_center.png",
+   "jpg": "bg_town_menschlich_town_center.jpg",
+   "vorher_byte": 2408260,
+   "nachher_byte": 627939,
+   "faktor": 3.84,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.32,
+     1.49,
+     3.28
+    ],
+    "max_je_kanal": [
+     40,
+     23,
+     75
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_menschlich_warehouse.png",
+   "jpg": "bg_town_menschlich_warehouse.jpg",
+   "vorher_byte": 2279034,
+   "nachher_byte": 592204,
+   "faktor": 3.85,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.18,
+     1.39,
+     3.01
+    ],
+    "max_je_kanal": [
+     40,
+     21,
+     58
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_menschlich_workshop.png",
+   "jpg": "bg_town_menschlich_workshop.jpg",
+   "vorher_byte": 2187759,
+   "nachher_byte": 563040,
+   "faktor": 3.89,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.11,
+     1.33,
+     2.8
+    ],
+    "max_je_kanal": [
+     40,
+     20,
+     54
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_trolle_barracks.png",
+   "jpg": "bg_town_trolle_barracks.jpg",
+   "vorher_byte": 2374396,
+   "nachher_byte": 615481,
+   "faktor": 3.86,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.26,
+     1.47,
+     2.95
+    ],
+    "max_je_kanal": [
+     40,
+     23,
+     51
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_trolle_temple.png",
+   "jpg": "bg_town_trolle_temple.jpg",
+   "vorher_byte": 2440056,
+   "nachher_byte": 622329,
+   "faktor": 3.92,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.18,
+     1.49,
+     3.1
+    ],
+    "max_je_kanal": [
+     41,
+     24,
+     57
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_trolle_town_center.png",
+   "jpg": "bg_town_trolle_town_center.jpg",
+   "vorher_byte": 2310239,
+   "nachher_byte": 587726,
+   "faktor": 3.93,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.05,
+     1.42,
+     2.93
+    ],
+    "max_je_kanal": [
+     42,
+     27,
+     62
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_trolle_warehouse.png",
+   "jpg": "bg_town_trolle_warehouse.jpg",
+   "vorher_byte": 2181115,
+   "nachher_byte": 552706,
+   "faktor": 3.95,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.13,
+     1.34,
+     2.51
+    ],
+    "max_je_kanal": [
+     34,
+     22,
+     74
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_trolle_workshop.png",
+   "jpg": "bg_town_trolle_workshop.jpg",
+   "vorher_byte": 2165167,
+   "nachher_byte": 540943,
+   "faktor": 4.0,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.9,
+     1.32,
+     2.38
+    ],
+    "max_je_kanal": [
+     41,
+     20,
+     73
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_zwergisch_barracks.png",
+   "jpg": "bg_town_zwergisch_barracks.jpg",
+   "vorher_byte": 1997804,
+   "nachher_byte": 504201,
+   "faktor": 3.96,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.12,
+     1.28,
+     2.65
+    ],
+    "max_je_kanal": [
+     38,
+     22,
+     61
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_zwergisch_temple.png",
+   "jpg": "bg_town_zwergisch_temple.jpg",
+   "vorher_byte": 2066288,
+   "nachher_byte": 522726,
+   "faktor": 3.95,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.25,
+     1.36,
+     3.12
+    ],
+    "max_je_kanal": [
+     47,
+     27,
+     76
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_zwergisch_town_center.png",
+   "jpg": "bg_town_zwergisch_town_center.jpg",
+   "vorher_byte": 1850710,
+   "nachher_byte": 441735,
+   "faktor": 4.19,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.65,
+     1.08,
+     2.31
+    ],
+    "max_je_kanal": [
+     34,
+     16,
+     63
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_zwergisch_warehouse.png",
+   "jpg": "bg_town_zwergisch_warehouse.jpg",
+   "vorher_byte": 1946745,
+   "nachher_byte": 466342,
+   "faktor": 4.17,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     1.79,
+     1.19,
+     2.43
+    ],
+    "max_je_kanal": [
+     33,
+     18,
+     54
+    ]
+   }
+  },
+  {
+   "datei": "bg_town_zwergisch_workshop.png",
+   "jpg": "bg_town_zwergisch_workshop.jpg",
+   "vorher_byte": 2206708,
+   "nachher_byte": 574342,
+   "faktor": 3.84,
+   "fehler": {
+    "masse_gleich": true,
+    "mittel_je_kanal": [
+     2.31,
+     1.37,
+     3.17
+    ],
+    "max_je_kanal": [
+     39,
+     22,
+     68
+    ]
+   }
+  }
+ ]
+}

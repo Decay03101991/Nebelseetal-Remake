@@ -1,3 +1,31 @@
+# STAND 02.12.2026, 01:00 - alte Weltkarte GELOESCHT, Kulissen 54 MB leichter (Register 704/705)
+
+**Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.6.** Gearbeitet wird an **V_0.0.7**.
+**Sammellauf: 242 von 242 gruen, 0 rot, 2 ausgesetzt**, 244 Dateien, **12.585 Pruefungen, 0 Fehler**, 1143 s
+(`docs/audits/sammellauf_20261202_0037.log`) - gelaufen NACH Loeschung und Kulissen-Umstellung.
+
+## Was diese Sitzung nach der Veroeffentlichung gemacht hat
+
+| Register | Was | Wirkung |
+|---|---|---|
+| 703 | A3 nachgemessen: der Einbau von 692 stand in der stillgelegten Weltkarten-Ansicht | neue Wache `test_a3_festes_spielfeld` (13) |
+| **704** | **Alte Weltkarten-Ansicht GELOESCHT** (Daniel: „dann weg damit bitte wenn es alter code ist“): `_render_maps`, `_welt_zeichnen_aufbau`, `_welt_startansicht` = 152 Zeilen | weniger toter Code; `MAPS` bleibt (lebender Code) |
+| **705** | **Stadt-Kulissen PNG auf JPEG q95**: 64,8 MB auf 16,5 MB, **48,2 MB gespart**, groesster mittlerer Kanalfehler 3,66/255, PSNR 36,1-39,0 dB (q88 verworfen: Klötzchen, 33,8 dB) | naechste EXE rund 48 MB kleiner |
+
+**Nebenbefund, der im Register steht:** auch **A2** war wirkungslos (Einbau in `_draw_map`, das nur die
+geloeschte Ansicht aufrief); **A1 ist echt** (Kacheln 256 px laufen im Portal).
+
+## Was als Naechstes ansteht
+
+1. **Der Rest des alten Weltkarten-Clusters** (`_draw_map`, `_on_map_click`, `_welt_bewegen`, `_welt_*`,
+   rund 290 Zeilen) ist weiterhin da. Er haengt an `_activate_map`/`_attack_map`, die `test_durchspiel`
+   benutzt - vor dem Loeschen muss je Methode belegt sein, dass keine lebende Mechanik sie braucht.
+2. **V_0.0.7** bauen, wenn Daniel es sagt: `zaehler` auf 7, voller Sammellauf, Startpruefung, Release.
+3. **A3 `mittig`** ist offen - das Spielfeld steht rechts neben der Spalte (F-47).
+4. Ressourcenleiste wartet auf Daniels Design; Dezember-Bildpaket weiter 0 von 18.
+
+---
+
 # STAND 01.12.2026, 21:16 - V_0.0.6 ONLINE, Sammellauf 241/241 (Register 700/701)
 
 **Kopf:** `git log -1` ist massgeblich. **Sammellauf: 241 von 241 gruen, 0 rot, 2 ausgesetzt**, 243 Dateien,

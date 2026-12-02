@@ -3,9 +3,10 @@
 
 HINTERGRUND. Die anonyme Rueckmeldung vom 01.12.2026 sagte: "Da eventuell das Spielfeld mittig fest
 platzieren, damit es immer fester Bestandteil des Gesamten ist. Und die uebrigen Sachen koennen
-gescrollt werden." Der Einbau von Register 692 landete in `_render_maps` - und diese Ansicht ist
-seit 01.11.2026 (Schnitt S-2, Daniel M-10) STILLGELEGT und in keiner Ansichtstabelle verdrahtet.
-Der Code war also nicht erreichbar.
+gescrollt werden." Der Einbau von Register 692 landete in `_render_maps` - einer Ansicht, die seit
+01.11.2026 (Schnitt S-2, Daniel M-10) stillgelegt und nie verdrahtet war. Daniels Wort am 02.12.2026:
+"dann weg damit bitte wenn es alter code ist" - die Ansicht samt der A3-Helfer ist GELOESCHT
+(Register 704). Diese Wache haelt beide Seiten fest: die Loeschung und die Zusage der lebenden Ansicht.
 
 Die Messung am 01.12.2026 zeigt: die Zusage traegt bereits die LEBENDE Ansicht
 `_render_settlement_map` - die Seite rollt nicht (Rollbereich = sichtbare Hoehe), die Textspalte hat
@@ -13,8 +14,9 @@ ihren eigenen Rollbalken, das Spielfeld steht als eigene Leinwand daneben. Was f
 "mittig" - und rechts neben der Spalte ist mit F-47 entschieden.
 
 Was diese Datei zusichert:
-  1. VERDRAHTUNG: `Siedlungskarte` zeigt auf `_render_settlement_map`; `_render_maps` wird von
-     NIRGENDS aufgerufen (der A3-Code von 692 ist toter Beleg, nicht Wirkung).
+  1. VERDRAHTUNG: `Siedlungskarte` zeigt auf `_render_settlement_map`; die alte Ansicht
+     `_render_maps` und ihre A3-Helfer sind GELOESCHT (02.12.2026). `MAPS` bleibt - es wird vom
+     lebenden Code gebraucht.
   2. SEITE: der Inhalt passt in das Fenster - kein Rollen der ganzen Seite, also kann das Spielfeld
      nicht wegscrollen.
   3. SPALTE: die Textspalte rollt INNEN (eigener Rollbalken) - "die uebrigen Sachen" sind scrollbar.
@@ -74,13 +76,15 @@ def verdrahtung():
           '"Siedlungskarte": self._render_settlement_map' in text)
     check("die alte Weltkarte ist NICHT verdrahtet ('Karten' fehlt in der Tabelle)",
           '"Karten": self._render_maps' not in text and '"Weltkarte": self._render_maps' not in text)
-    check("_render_maps wird von NIRGENDS aufgerufen",
-          "self._render_maps(" not in text)
-    check("der A3-Code von 692 steht in der stillgelegten Ansicht (Beleg, keine Wirkung)",
-          hasattr(main.NebelseetalApp, "_welt_startansicht")
-          and "_welt_startansicht" in quelle())
-    doc = (main.NebelseetalApp._render_maps.__doc__ or "").lower()
-    check("_render_maps nennt sich selbst stillgelegt", "stillgelegt" in doc, doc[:60])
+    check("die alte Ansicht ist GELOESCHT (kein _render_maps mehr)", not hasattr(
+        main.NebelseetalApp, "_render_maps"))
+    check("auch die A3-Helfer von 692 sind geloescht",
+          not hasattr(main.NebelseetalApp, "_welt_zeichnen_aufbau")
+          and not hasattr(main.NebelseetalApp, "_welt_startansicht")
+          and "self._welt_zeichnen_aufbau(" not in text)
+    check("MAPS bleibt stehen - der lebende Code braucht die Kartenmasse",
+          isinstance(getattr(main, "MAPS", None), list) and len(main.MAPS) >= 5,
+          str(len(getattr(main, "MAPS", []) or [])))
 
 
 def fenster():

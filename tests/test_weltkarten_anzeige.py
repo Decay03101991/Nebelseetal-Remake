@@ -66,18 +66,18 @@ def _pruefungen_menue():
 
 
 def _pruefungen_ansicht():
-    abschnitt("2. Die alte Weltkarte ist stillgelegt, nicht heimlich verdrahtet")
+    abschnitt("2. Die alte Weltkarte ist ENTFERNT (Daniel 02.12.2026: 'dann weg damit')")
     quelltext = inspect.getsource(main)
     check("keine Ansicht Karten mehr verdrahtet", '"Karten": self.' not in quelltext,
           "Verdrahtung im Ansichts-Verzeichnis")
-    check("die alte Ansicht existiert noch als Beleg", hasattr(main.NebelseetalApp, "_render_maps"),
-          "Methode _render_maps")
-    doc = (main.NebelseetalApp._render_maps.__doc__ or "")
-    check("ihr Docstring sagt STILLGELEGT und nennt die Entscheidung",
-          "STILLGELEGT" in doc and "S-2" in doc, doc[:80])
-    check("der alte Titel der Ansicht steht weiter im Belegtext",
-          "Weltkarte" in _code(main.NebelseetalApp._render_maps),
-          "Titel der stillgelegten Ansicht")
+    check("die alte Ansicht ist geloescht (Methode _render_maps fehlt)",
+          not hasattr(main.NebelseetalApp, "_render_maps"), "Methode _render_maps")
+    check("auch die A3-Helfer der toten Ansicht sind weg",
+          not hasattr(main.NebelseetalApp, "_welt_zeichnen_aufbau")
+          and not hasattr(main.NebelseetalApp, "_welt_startansicht"),
+          "_welt_zeichnen_aufbau / _welt_startansicht")
+    check("der Belegtext nennt die Loeschung", "geloescht" in quelltext.lower()
+          or "entfernt" in quelltext.lower(), "Vermerk im Quelltext")
 
 
 def _pruefungen_anzeige():

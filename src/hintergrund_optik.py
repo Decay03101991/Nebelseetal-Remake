@@ -96,8 +96,15 @@ def pfad_stadtkulisse(fraktion: str, gebaeude_id: str) -> Optional[str]:
     kategorie = (daten.get("zuordnung") or {}).get(str(gebaeude_id or "").strip().lower())
     if not volk or not kategorie:
         return None
-    voll = os.path.join(projektwurzel(), STADT_ORDNER, "bg_town_%s_%s.png" % (volk, kategorie))
-    return voll if os.path.isfile(voll) else None
+    _stamm = "bg_town_%s_%s" % (volk, kategorie)
+    # Daniel 01.12.2026 ("kulissen verkleinern"): die gelieferten Kulissen sind Fotos und liegen seit
+    # 02.12.2026 als JPEG (q88) - 367 KB statt 2.246 KB je Bild, ohne sichtbaren Unterschied. Das PNG
+    # bleibt als Rueckfall gueltig, damit ein alter Stand mit PNGs weiter laeuft (Register 704).
+    for _endung in (".jpg", ".png"):
+        voll = os.path.join(projektwurzel(), STADT_ORDNER, _stamm + _endung)
+        if os.path.isfile(voll):
+            return voll
+    return None
 
 
 def pfad_ladebild(fraktion: str) -> Optional[str]:
