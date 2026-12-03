@@ -117,8 +117,27 @@ def gegenprobe():
     messwert("gegenprobe_ausgang", erg["ausgang"], "-")
 
 
+def drache():
+    """4. Ein Drachenkampf hat eigene Schwellen - dort wuerfelt Regel 2 NICHT.
+
+    W-14: der Drache kennt keinen Wall, sondern zwei Schwellen. Wuerde hier zusaetzlich gewuerfelt,
+    flieht der Angreifer doppelt so leicht - eine Balance-Aenderung, die niemand entschieden hat.
+    """
+    abschnitt("4. Drachenkampf: Regel 2 greift nicht")
+    treffer = 0
+    for saat in range(1, 61):
+        erg = kampf.fuehre_schlacht({"Krieger": 4}, {"Paladin": 20}, wall_stufe=0,
+                                    wall_zustand=100.0, schwellen=(1, 1),
+                                    rng=random.Random(saat))
+        if erg.get("flucht"):
+            treffer += 1
+    check("in 60 Keimen Drachenkampf kommt keine Flucht vor", treffer == 0, str(treffer))
+    messwert("drache_fluchten", treffer, "von 60")
+
+
 if __name__ == "__main__":
     rechnung()
     schlacht()
     gegenprobe()
+    drache()
     sys.exit(bericht())
