@@ -1,8 +1,12 @@
-# STAND 03.12.2026, 10:20 - KARTE MITTIG GEBAUT (Register 716, V_0.0.8 in Arbeit)
+# STAND 03.12.2026, 11:10 - V_0.0.8 GEBAUT UND ONLINE (Register 716/717)
 
-**Kopf:** `git log -1` ist massgeblich. Diese Sitzung baut die Fassung **0.0.8**: der Schnitt
-„Karte mittig“ (A3, Weg 1) ist gebaut, die betroffenen Wachen sind gruen. **Online ist V_0.0.7**
-(`/releases/tag/v_0.0.7`), `data/version.json` steht noch auf **zaehler 7**.
+**Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.8**
+(`https://github.com/Decay03101991/Nebelseetal-Remake/releases/tag/v_0.0.8`, Pre-Release,
+Release-ID 467551917), `data/version.json` steht auf **zaehler 8**.
+**Sammellauf: 240 von 240 gruen, 0 rot, 0 ausgesetzt, 12.408 Pruefungen, 0 Fehler**, 1124 s
+(`docs/audits/sammellauf_20261203_1042.log`). EXE **105.457.805 Byte**, SHA256 `3398730f…`,
+ZIP **105.174.356 Byte**, SHA256 `8b7bc92a…`; beide Assets per API gelesen, die EXE zusaetzlich
+heruntergeladen -> Hash identisch.
 
 ## Was gebaut ist (gemessen im Fenster, Inhaltsflaeche 1151 x 785)
 
