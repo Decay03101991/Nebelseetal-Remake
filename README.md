@@ -125,10 +125,10 @@ daraus hervorgegangene, offizielle Pre-Release-Stand.
   5.000 bleibt in `data/welten.json` stehen) — Register 664.
 - **Die sechs Welten stehen.** `data/welten.json` führt sechs Dimensionen, alle mit einer belegten Welt
   belegt; der Umbau von zwanzig Limbus-Plätzen auf diese sechs ist abgeschlossen.
-- **Zwei Kampfregeln sind noch offen:** die Fluchtformel und eine Mauerreparatur-Sonderregel aus dem
-  Handbuch. Beute-Reihenfolge (Gold zuerst) und die Mauerreparatur mit Bauzeit sind gebaut.
-- **Diplomatie ist gebaut:** Gunst, Status, Nichtangriffspakt, Verträge, Rachetopf und die drei Ereignisse.
-  Offen ist nur das Handelsabkommen als eigener Vertragstyp.
+- **Alle acht Kampfregeln des Handbuchs sind gebaut** (Stand 03.12.2026): Fußtruppen-Begriff,
+  Fluchtformel, Beute-Verteilung, Beute-Reihenfolge (Gold zuerst), Turmschaden, Mauerreparatur
+  mit Bauzeit, Vorrunden-Wiederholung und Gerätebeute.
+- **Diplomatie ist gebaut:** Gunst, Status, drei Vertragstypen (Nichtangriffspakt, **Handelsabkommen**, Durchmarschrecht), Rachetopf und die drei Ereignisse. Das Handelsabkommen nutzt den vorhandenen Handelsweg (`spieloekonomie.handel_start`), es gibt keinen zweiten.
 - **Handelspunkte** werden je abgeschlossenem Handelsvertrag gebucht.
 - **Kein Ton, keine Musik.** Die Oberfläche ist eine Windows-Oberfläche mit Ingame-Fenstern.
 - **Nur auf Windows getestet** (Windows 11, 64 Bit). Windows 10, ARM und kleine Displays sind ungeprüft.
