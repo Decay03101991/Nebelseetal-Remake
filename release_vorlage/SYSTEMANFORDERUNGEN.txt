@@ -1,5 +1,5 @@
 NEBELSEETAL REMAKE - SYSTEMANFORDERUNGEN (vorlaeufig)
-Stand: 18.11.2026 | Version V_0.0.4 | Oeffentliche Windows-Testversion
+Stand: 03.12.2026 | Version V_0.0.8 | Oeffentliche Windows-Testversion
 
 NACHGEWIESENE TESTUMGEBUNG
 - Windows 11 Home, 64 Bit (Build 26300)
