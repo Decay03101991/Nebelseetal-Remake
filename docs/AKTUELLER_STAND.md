@@ -1,12 +1,11 @@
-# STAND 03.12.2026, 11:10 - V_0.0.8 GEBAUT UND ONLINE (Register 716/717)
+# STAND 03.12.2026, 12:55 - V_0.0.9 ONLINE: Kampfregel 2 (Fluchtformel) gebaut (Register 719-721)
 
-**Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.8**
-(`https://github.com/Decay03101991/Nebelseetal-Remake/releases/tag/v_0.0.8`, Pre-Release,
-Release-ID 467551917), `data/version.json` steht auf **zaehler 8**.
-**Sammellauf: 240 von 240 gruen, 0 rot, 0 ausgesetzt, 12.408 Pruefungen, 0 Fehler**, 1124 s
-(`docs/audits/sammellauf_20261203_1042.log`). EXE **105.457.805 Byte**, SHA256 `3398730f…`,
-ZIP **105.174.356 Byte**, SHA256 `8b7bc92a…`; beide Assets per API gelesen, die EXE zusaetzlich
-heruntergeladen -> Hash identisch.
+**Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.9**
+(`https://github.com/Decay03101991/Nebelseetal-Remake/releases/tag/v_0.0.9`, Pre-Release,
+Release-ID 467650946), `data/version.json` steht auf **zaehler 9**.
+**Sammellauf: 241 von 241 gruen, 0 rot, 0 ausgesetzt, 12.731 Pruefungen, 0 Fehler**, 1092 s
+(`docs/audits/sammellauf_20261203_1211.log`). EXE **105.459.676 Byte**, SHA256 `79b4727c…`,
+ZIP **105.174.112 Byte**, SHA256 `5f2c2542…`; beide Assets per API gelesen.
 
 ## Was gebaut ist (gemessen im Fenster, Inhaltsflaeche 1151 x 785)
 
