@@ -139,6 +139,17 @@ def _sieggeraete(geraete, sequenzen, rng):
     return entkommen, verloren
 
 
+def flucht_grenze(sequenz: int) -> int:
+    """Erfolgsgrenze des Fluchtwurfs nach Regel 2 (Register 719).
+
+    Handbuch (S. 22): "Jede Einheit hat 40 % Fluchtchance, die pro Kampfsequenz um 5 %
+    steigt" - daraus 40 + 5 x Sequenznummer, nach oben bei 100 gedeckelt. Die Schwelle, AB
+    der gewuerfelt wird (50 Prozent einsatzfaehige Nahkaempfer), steht in `fuehre_schlacht`;
+    sie ist der VORSCHLAG aus `docs/ENTSCHEIDUNGEN_KAMPFREGELN_20261103.md`.
+    """
+    return min(100, 40 + 5 * max(0, int(sequenz)))                   # Grenze in Prozent
+
+
 def _beute(karren, vorraete, faktor: float = 1.0):
     """Wie viel Beute die mitgefuehrten Karren aus dem Vorrat tragen koennen (Ladeplaetze mal Anzahl).
 
@@ -285,6 +296,10 @@ def fuehre_schlacht(angreifer: Dict[str, int], verteidiger: Dict[str, int],
 
     result["vorrunde_bestanden"] = True
     result["kampf_stattgefunden"] = True
+    # Regel 2 (Register 719): Maszstab der 50-Prozent-Schwelle sind die einsatzfaehigen
+    # Nahkaempfer BEIM ANTRETEN - gezaehlt nach der Vorrunde, aber vor dem ersten Fernkampf,
+    # damit "Schlachtbeginn" nicht von der Reihenfolge der Wuerfe abhaengt.
+    flucht_start = {"angreifer": len(_nah(A)), "verteidiger": len(_nah(V))}
 
     # Schutz in Türmen: jeweils beste 10/30 Nahkämpfer des Angreifers.
     schutz = 10 * int(belagerung.get("Belagerungsturm", 0)) + \
@@ -403,6 +418,38 @@ def fuehre_schlacht(angreifer: Dict[str, int], verteidiger: Dict[str, int],
             logs.append(zeile)                                            # im Bericht sichtbar
             result["sequenzen"].append(zeile)                             # eigene Sequenz
             result["zweite_phase"].update({"ausgeloest": True, "verluste": len(getroffen)})
+        # Regel 2 (Fluchtformel, abgesegnet 03.11.2026, gebaut Register 719): nach JEDER Sequenz
+        # wuerfelt eine Seite, deren einsatzfaehige Nahkaempfer UNTER DER HAELFTE des
+        # Schlachtbeginns stehen. Erfolg bei <= flucht_grenze(seq); dann flieht die GANZE Armee
+        # und die Einheiten stehen danach wieder zur Verfuegung (`rueckzug` = geflohen).
+        for seite, truppe in (("angreifer", A), ("verteidiger", V)):
+            if result.get("flucht"):                                    # es flieht nur EINE Seite
+                break                                                   # Wurf fuer die andere entfaellt
+            start = flucht_start.get(seite, 0)                          # Nahkaempfer beim Antreten
+            aktiv = len(_nah(truppe))                                   # einsatzfaehig jetzt
+            if not start or not aktiv:                                  # keine Nahkaempfer (mehr)
+                continue                                                # dann kein Wurf - Tote fliehen nicht
+            if aktiv * 2 >= start:                                      # nicht unter der Haelfte
+                continue                                                # kein Wurf
+            wurf = rng.randint(1, 100)                                  # EIN Wurf je Seite und Sequenz
+            grenze = flucht_grenze(seq)                                 # 40 + 5 x Sequenz, max 100
+            if wurf > grenze:                                           # Wurf misslungen
+                zeile = ("Flucht %s: %d von %d Nahkaempfern, Wurf %d gegen Grenze %d - die Armee haelt"
+                         % (seite, aktiv, start, wurf, grenze))
+                logs.append(zeile)                                      # im Bericht sichtbar
+                result["sequenzen"].append(zeile)                       # eigene Zeile
+                continue
+            for u in truppe:                                            # die GANZE Armee
+                if not u["tot"]:                                        # Tote fliehen nicht
+                    u["rueckzug"] = True                                # geflohen, spaeter verfuegbar
+            result["flucht"] = {"seite": seite, "sequenz": seq,
+                                "wurf": wurf, "grenze": grenze}         # fuer Bericht und Wachen
+            zeile = ("Flucht: %s unter %d von %d Nahkaempfern, Wurf %d gegen Grenze %d - "
+                     "die ganze Armee zieht sich zurueck" % (seite, aktiv, start, wurf, grenze))
+            logs.append(zeile)                                          # im Bericht sichtbar
+            result["sequenzen"].append(zeile)                           # eigene Zeile
+        if result.get("flucht"):                                        # eine Seite ist geflohen
+            break                                                       # Sequenzschleife endet
         if not _alle(V) or not _nah(A):
             break
 

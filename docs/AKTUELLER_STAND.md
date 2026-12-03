@@ -35,7 +35,7 @@ Siedlungs-Wachen gruen. Bericht: `docs/audits/A3_KARTE_MITTIG_20261203.md`.
    Quell-ZIP, Release per REST - wie bei 0.0.7.
 3. **Daniels Sichtpruefung** der neuen Anordnung; offene Stellschraube ist die Hoehe des
    Kastens (`SIEDLUNGS_SPALTE_UNTER_MIN`, 190 px) - mehr Hoehe kostet Feldgroesse.
-4. **Regel 2 (Fluchtformel)** ist der naechste freie Schnitt: Bauplan mit fuenf Schritten, Einbau-Stelle und Testplan liegt in `docs/AUFTRAG_FLUCHTFORMEL_20261203.md` (Register 718). Offen ist nur eine Entscheidung: vierter Ausgang `flucht` oder Dreiklang behalten (Empfehlung: Dreiklang plus Feld `flucht`).
+4. **Regel 2 (Fluchtformel) ist GEBAUT** (Register 719, Daniel 03.12.2026: Dreiklang bleibt, Feld `flucht`; Wache `test_kampf_flucht` 316/0/0). **Naechster Schnitt nach dem abgesegneten Ablauf: Regel 4** (Beute-Reihenfolge Gold zuerst in `kampfbericht.beute_staffel`, heute alphabetisch sortiert) - reine Rechenaenderung, dann Regel 6 (Mauerreparatur mit Bauzeit).
 5. **Ressourcenleiste** bleibt gezeichnet, bis Daniels Design kommt; Dezember-Bildpaket 0 von 18.
 
 ---
