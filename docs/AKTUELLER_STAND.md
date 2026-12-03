@@ -1,3 +1,40 @@
+# STAND 03.12.2026, 10:20 - KARTE MITTIG GEBAUT (Register 716, V_0.0.8 in Arbeit)
+
+**Kopf:** `git log -1` ist massgeblich. Diese Sitzung baut die Fassung **0.0.8**: der Schnitt
+„Karte mittig“ (A3, Weg 1) ist gebaut, die betroffenen Wachen sind gruen. **Online ist V_0.0.7**
+(`/releases/tag/v_0.0.7`), `data/version.json` steht noch auf **zaehler 7**.
+
+## Was gebaut ist (gemessen im Fenster, Inhaltsflaeche 1151 x 785)
+
+| Groesse | vorher | nachher |
+|---|---|---|
+| Karte | 658 px, x = 493 | **558 x 558 px, x = 296, y = 16** |
+| Luft links / rechts | 493 / 0 px | **296 / 297 px** |
+| Info-Kasten | 476 x 785 px links daneben | **541 x 195 px bei x = 296, y = 574** |
+| Rollbalken | 17 px neben der Spalte | **17 px, immer da, rechts im Kasten** |
+| Feldgroesse | 64 px | **54 px** (F-52: Klebekopf bleibt) |
+
+Der Kasten ist so breit wie die Karte und steht mittig unter ihr; das Mausrad rollt ihn, wenn der
+Zeiger darueber liegt. Der Klebekopf hat eine eigene Leinwand (Tk zeichnet Canvas-Fenster immer
+ueber Canvas-Elementen - im selben Canvas war er gestapelt kaputt).
+
+## Wachen (nachgezogen, nicht abgeschwaecht)
+
+`test_siedlungsansicht_a9` 54/0/0, `test_siedlungsansicht_a10` 47/0/0, `test_klebekopf_f52`
+19/0/0, `test_dpi_f51` 53/0/0, `test_a3_festes_spielfeld` 13/0/0, dazu 13 weitere
+Siedlungs-Wachen gruen. Bericht: `docs/audits/A3_KARTE_MITTIG_20261203.md`.
+
+## Was als Naechstes ansteht
+
+1. **Voller Sammellauf** ueber alle Pruefdateien (Start nach dem letzten Fix dieser Sitzung).
+2. **V_0.0.8 bauen** (zaehler 8, `Nebelseetal_Pre_Release_V_0.0.8.exe`), Startpruefung,
+   Quell-ZIP, Release per REST - wie bei 0.0.7.
+3. **Daniels Sichtpruefung** der neuen Anordnung; offene Stellschraube ist die Hoehe des
+   Kastens (`SIEDLUNGS_SPALTE_UNTER_MIN`, 190 px) - mehr Hoehe kostet Feldgroesse.
+4. **Ressourcenleiste** bleibt gezeichnet, bis Daniels Design kommt; Dezember-Bildpaket 0 von 18.
+
+---
+
 # STAND 02.12.2026, 14:15 - V_0.0.7 GEBAUT, STARTGEPRUEFT und ONLINE (Register 713/714)
 
 **Kopf:** `git log -1` ist massgeblich. **Online ist V_0.0.7** (`/releases/tag/v_0.0.7`), `data/version.json`

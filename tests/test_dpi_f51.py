@@ -276,47 +276,45 @@ if bewusst is not None:
     messwert("schriftart_20_fett_bewusst", bewusst["schrift20fett"], "-")
 
 # ==========================================================================
-abschnitt("5. Folgen fuer die Siedlung: S = W - rb - R (F-57)")
+abschnitt("5. Folgen fuer die Siedlung: Karte oben, Rollkasten darunter (A3/F-57)")
 # ==========================================================================
 # F-57 (Daniel 12.11.2026): der Abstand Spalte/Karte ist der GEMESSENE Rollbalken. Mit rb 21 ist
 # die Spalte bei (1127, 764) 448 breit, mit rb 17 bei (1037, 589) 432 - nicht mehr 453 / 433.
 # Diese Rechnung ist reine Arithmetik mit festen Eingaben und darum unabhaengig vom Schirm.
-for (breite, hoehe, rb), soll in (((1127, 764, 21), {"feld": 64, "karte": 658, "spalte": 448}),
-                                  ((1037, 589, 17), {"feld": 57, "karte": 588, "spalte": 432})):
+for (breite, hoehe, rb), soll in (
+        ((1127, 764, 21), {"feld": 52, "karte": 538, "spalte": 517, "spalte_hoehe": 194}),
+        ((1037, 589, 17), {"feld": 34, "karte": 358, "spalte": 341, "spalte_hoehe": 199})):
     masse = main.siedlungs_masse(breite, hoehe, rollbalken=rb)
     for schluessel, wert in soll.items():
         check("%d x %d (rb %d): %s = %d" % (breite, hoehe, rb, schluessel, wert),
               masse[schluessel] == wert, str(masse[schluessel]))
-    check("%d x %d: Spalte + Rollbalken + Karte fuellen die Breite genau" % (breite, hoehe),
-          masse["spalte"] + rb + masse["karte"] == breite,
-          "%d + %d + %d" % (masse["spalte"], rb, masse["karte"]))
+    check("%d x %d: Leinwand + Rollbalken ergeben die Kartenbreite" % (breite, hoehe),
+          masse["spalte"] + rb == masse["karte"],
+          "%d + %d gegen %d" % (masse["spalte"], rb, masse["karte"]))
+    check("%d x %d: KOPF + Karte + LUFT + Rollkasten fuellen die Hoehe" % (breite, hoehe),
+          masse["kopf"] + masse["karte"] + main.SIEDLUNGS_LUFT + masse["spalte_hoehe"] == hoehe,
+          "%d + %d + %d + %d gegen %d" % (masse["kopf"], masse["karte"], main.SIEDLUNGS_LUFT,
+                                          masse["spalte_hoehe"], hoehe))
+    check("%d x %d: die Ansicht stapelt (A3: Karte oben, Rollkasten darunter)" % (breite, hoehe),
+          masse["uebereinander"] is True, str(masse["uebereinander"]))
     messwert("siedlung_%dx%d" % (breite, hoehe), masse["feld"], "px Feld")
 _neu = main.siedlungs_masse(1127, 764, rollbalken=21)
-check("bei der neuen Flaeche ist das Feld auf dem Originalmass 64 gedeckelt",
-      _neu["feld"] == main.SIEDLUNGS_FELD_MAX, str(_neu["feld"]))
-check("das historische Kartenbild wird dann NICHT mehr verkleinert (10 x 64 = 640)",
-      10 * _neu["feld"] == 640, str(10 * _neu["feld"]))
+check("bei 1127 x 764 ist das Feld 52 px (der Rollkasten behaelt seine 190 px)",
+      _neu["feld"] == 52, str(_neu["feld"]))
+check("die Karte ist dann 538 px (10 x 52 plus 18)", _neu["karte"] == 538, str(_neu["karte"]))
 # Und mit dem GEMESSENEN Rollbalken aus dem bewussten Prozess muss die Rechnung genauso aufgehen.
 if bewusst is not None and bewusst.get("rollbalken") and bewusst.get("flaeche"):
     _gemessen = main.siedlungs_masse(bewusst["flaeche"][0], bewusst["flaeche"][1],
                                      rollbalken=int(bewusst["rollbalken"]))
-    # F6 (16.11.2026): die Identitaet gilt nur im NEBENEINANDER. Ist die Flaeche zu klein, steht die
-    # Karte uebereinander und nimmt die volle Breite - dann ist die Zusage eine andere.
-    if _gemessen.get("uebereinander"):
-        befund("Flaeche %s zu klein fuer Spalte und Karte nebeneinander - die Ansicht ist gestapelt"
-               % (bewusst["flaeche"],))
-        check("gestapelt: die Spalte nimmt die volle Breite, die Karte steht darueber",
-              _gemessen["spalte"] == bewusst["flaeche"][0]
-              and _gemessen["karte"] <= bewusst["flaeche"][0],
-              "spalte %d, karte %d, Flaeche %d" % (_gemessen["spalte"], _gemessen["karte"],
-                                                   bewusst["flaeche"][0]))
-    else:
-        check("mit dem gemessenen Rollbalken (rb %s) fuellen Spalte + Rollbalken + Karte die Flaeche"
-              % bewusst.get("rollbalken"),
-              _gemessen["spalte"] + int(bewusst["rollbalken"]) + _gemessen["karte"]
-              == bewusst["flaeche"][0],
-              "%d + %d + %d gegen %d" % (_gemessen["spalte"], int(bewusst["rollbalken"]),
-                                         _gemessen["karte"], bewusst["flaeche"][0]))
+    # A3 (Register 716) hat die Nebeneinander-Fassung abgeloest: die Karte steht immer oben, der
+    # Rollkasten darunter. Die Zusage ist darum: der Kasten ist Karte minus Rollbalken breit und
+    # die Karte passt in die Flaeche.
+    check("gestapelt: der Rollkasten ist Karte minus Rollbalken breit (rb %s) und mittig"
+          % bewusst.get("rollbalken"),
+          _gemessen["spalte"] == _gemessen["karte"] - int(bewusst["rollbalken"])
+          and _gemessen["karte"] <= bewusst["flaeche"][0],
+          "spalte %d, karte %d, Flaeche %d" % (_gemessen["spalte"], _gemessen["karte"],
+                                               bewusst["flaeche"][0]))
 # Quelltext-Wache: die beiden von Hand gesetzten Konstanten sind weg (F-57).
 check("SIEDLUNGS_ABSTAND gibt es nicht mehr",
       not hasattr(main, "SIEDLUNGS_ABSTAND"), str(getattr(main, "SIEDLUNGS_ABSTAND", "-")))
@@ -329,7 +327,7 @@ check("rollbalken_breite() liefert ohne Messung den Startwert",
       str(main.rollbalken_breite()))
 # GEGENPROBE: ohne Rollbalken waere die Spalte um genau rb breiter - die Zahl kommt also aus rb.
 _ohne = main.siedlungs_masse(1127, 764, rollbalken=0)
-check("Gegenprobe: mit rb 0 ist die Spalte 21 px breiter (469 statt 448)",
-      _ohne["spalte"] == 469, str(_ohne["spalte"]))
+check("Gegenprobe: mit rb 0 ist die Leinwand 21 px breiter (538 statt 517)",
+      _ohne["spalte"] == 538, str(_ohne["spalte"]))
 
 bericht()

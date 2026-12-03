@@ -3945,7 +3945,10 @@ LAGER_SYMBOL_HOEHE = 56            # px Symbolkastenhoehe
 SIEDLUNGS_ROLLBALKEN_ERWARTET = 17  # Startwert (F-57): die Messung ersetzt ihn im Prozess
 _ROLLBALKEN_GEMESSEN = None         # im Prozess gemessene Breite (None = noch nicht gemessen)
 SIEDLUNGS_LUFT = 16               # senkrechter Abstand Karte/Spalte, nur im gestapelten Fall
-SIEDLUNGS_SPALTE_MIN = 300        # Wunschbreite der Bauauswahl (gemessen)
+# A3 (Register 716): `SIEDLUNGS_SPALTE_MIN` und `SIEDLUNGS_SCHWELLE_UEBEREINANDER` werden NICHT
+# mehr gelesen - die Spalte ist Karte minus Rollbalken, und gestapelt ist immer. Sie bleiben als
+# Zahlen der Herleitung stehen (F-47), damit die alte Rechnung nachvollziehbar bleibt.
+SIEDLUNGS_SPALTE_MIN = 300        # Wunschbreite der Bauauswahl (gemessen, nur Historie)
 SIEDLUNGS_SCHLEIER_RAND = 8       # Innenabstand des Schleiers links und rechts
 SIEDLUNGS_SCHWELLE_UEBEREINANDER = 50   # darunter: uebereinander statt nebeneinander
 SIEDLUNGS_FELD_MAX = 64           # groesser wird das Feld nie (Originalmass)
@@ -3958,6 +3961,11 @@ SIEDLUNGS_SCHLEIER_DECKUNG = 80        # Prozent (F-48); 79 waere die Untergrenz
 # beim Rollen stehen, der Rest rollt darunter (Vorlage A4 aus Claudes Antwort Nr. 13). Die 60 px
 # sind die entschiedene Mindesthoehe; ist der gemessene Kopf hoeher, gilt die Messung.
 SIEDLUNGS_KOPF_HOEHE = 60         # Mindesthoehe des klebenden Kopfes in Pixeln (F-52)
+# A3 (Daniel 02.12.2026, Register 716): "Die karte auf der man baut sollte mittig sitzen."
+# Weg 1: die Karte steht oben MITTIG, die Info-Spalte liegt darunter in einem eigenen Rollkasten.
+# Darum ist die Anordnung IMMER gestapelt - die Nebeneinander-Fassung (F-47) ist damit abgeloest.
+SIEDLUNGS_KOPF = 16               # Luft ueber der Karte (Oberkante Flaeche bis Kartenoberkante)
+SIEDLUNGS_SPALTE_UNTER_MIN = 190  # Mindesthoehe des Rollkastens unter der Karte (F-52, Reg. 715)
 
 # ---------- A-10 (12.11.2026, Register 518): Farben und Masse der Spalte ----------
 # Claudes Antwort Nr. 12, Abschnitt B2: Schriftgroessen in PIXELN (negative Tk-Groesse), kein Text
@@ -3989,39 +3997,46 @@ def rollbalken_breite(messwert: int = None) -> int:
 
 
 def siedlungs_masse(breite: int, hoehe: int, rollbalken: int = None) -> Dict[str, Any]:
-    """Feldgroesse, Kartenmass, Spaltenbreite und Anordnung der Siedlungsansicht.
+    """Feldgroesse, Kartenmass, Spaltenkasten und Anordnung der Siedlungsansicht.
 
-    Claudes Regel aus Auftrag Nr. 9, von Daniel am 12.11.2026 bestaetigt (Register 511):
+    A3 (Daniel 02.12.2026, Register 716): "Die karte auf der man baut sollte mittig sitzen" -
+    gebaut wird Weg 1. Darum steht die Karte IMMER oben mittig, und die Info-Spalte liegt
+    darunter in einem eigenen Rollkasten; eine Nebeneinander-Fassung gibt es nicht mehr.
 
-        f = min(64, (H - 18) // 10, (W - rb - 300 - 18) // 10)
+        f = min(64, (H - KOPF - 18 - LUFT - SPALTE_UNTER_MIN) // 10, (W - rb - 18) // 10)
+        Karte        = 10 * f + 18
+        Spaltenhoehe = H - KOPF - Karte - LUFT     (mindestens SPALTE_UNTER_MIN)
 
-    `rb` ist der Rollbalken (F-57): der Abstand zwischen Spalte und Karte IST der Rollbalken,
-    gemessen im Prozess. Damit gilt S = W - rb - R und die Spalte passt samt Rollbalken genau
-    neben die Karte. Bei (1127, 764, rb 21) ergibt das S = 448, bei (1037, 589, rb 17) S = 432.
+    KOPF (16 px) ist die Luft ueber der Karte, LUFT (16 px) der Abstand zwischen Karte und
+    Rollkasten, SPALTE_UNTER_MIN (190 px) die Mindesthoehe des Rollkastens. F-52 ist damit
+    entschieden (Register 715): der Klebekopf bleibt gestapelt, das Feld faellt von 64 auf 54 px.
+    `rb` ist der GEMESSENE Rollbalken (F-57); er steht rechts neben der Leinwand, darum ist die
+    Leinwand Karte - rb breit (A3) - samt Rollbalken so breit wie die Karte.
 
-    Ist f kleiner als 50, stehen Karte und Spalte UEBEREINANDER: dann darf die Karte die volle
-    Breite nutzen, das Feld wird nur noch von der Hoehe und der Breite begrenzt.
-
-    Rueckgabe: Woerterbuch mit `feld`, `karte`, `spalte`, `rollbalken`, `uebereinander`.
+    Rueckgabe: Woerterbuch mit `feld`, `karte`, `spalte` (Breite der Leinwand), `spalte_hoehe`
+    (Hoehe des Rollkastens), `kopf`, `rollbalken`, `uebereinander` (immer True), `breite`, `hoehe`.
     Reine Rechnung, kein Tk - die Pruefdatei rechnet dieselben Zahlen ohne Fenster nach.
     """
-    rb = rollbalken_breite() if rollbalken is None else max(0, int(rollbalken))
-    breite, hoehe = max(1, int(breite)), max(1, int(hoehe))
-    rand = SIEDLUNGS_LEISTE
-    neben = min(SIEDLUNGS_FELD_MAX,
-                (hoehe - rand) // 10,
-                (breite - rb - rand
-                 - SIEDLUNGS_SPALTE_MIN - 2 * SIEDLUNGS_SCHLEIER_RAND) // 10)
-    if neben >= SIEDLUNGS_SCHWELLE_UEBEREINANDER:                    # nebeneinander
-        feld = max(SIEDLUNGS_FELD_MIN, neben)
-        karte = 10 * feld + rand
-        return {"feld": feld, "karte": karte,
-                "spalte": max(0, breite - rb - karte), "rollbalken": rb,
-                "uebereinander": False, "breite": breite, "hoehe": hoehe}
-    gestapelt = max(SIEDLUNGS_FELD_MIN,
-                    min(SIEDLUNGS_FELD_MAX, (hoehe - rand) // 10, (breite - rb - rand) // 10))
-    return {"feld": gestapelt, "karte": 10 * gestapelt + rand, "spalte": breite,
-            "rollbalken": rb, "uebereinander": True, "breite": breite, "hoehe": hoehe}
+    rb = rollbalken_breite() if rollbalken is None else max(0, int(rollbalken))   # Rollbalken
+    breite, hoehe = max(1, int(breite)), max(1, int(hoehe))                 # nie null
+    rand = SIEDLUNGS_LEISTE                                                 # Koordinatenleiste
+    gestapelt = max(SIEDLUNGS_FELD_MIN,                                     # Feld nie unter 20
+                    min(SIEDLUNGS_FELD_MAX,                                 # nie ueber 64
+                        (hoehe - SIEDLUNGS_KOPF - rand - SIEDLUNGS_LUFT
+                         - SIEDLUNGS_SPALTE_UNTER_MIN) // 10,               # Hoehe begrenzt
+                        (breite - rb - rand) // 10))                        # Breite begrenzt
+    karte = 10 * gestapelt + rand                                           # Kartenkante
+    spalte_hoehe = max(SIEDLUNGS_SPALTE_UNTER_MIN,                          # Mindesthoehe
+                       hoehe - SIEDLUNGS_KOPF - karte - SIEDLUNGS_LUFT)     # Rest unter der Karte
+    # A3: der Rollkasten steht MITTIG unter der Karte und ist so breit wie sie (minus
+    # Rollbalken). Gemessen: eine leinwandbreite Spalte (1134 px) beginnt bei links=27 im
+    # Panorama und braucht Quelle bis x=1161 - das Panorama ist 1142 px breit.
+    return {"feld": gestapelt, "karte": karte,                              # Feld und Karte
+            "spalte": max(0, karte - rb),                                   # Breite = Karte - rb
+            "spalte_hoehe": spalte_hoehe,                                   # Hoehe des Rollkastens
+            "kopf": SIEDLUNGS_KOPF,                                         # Luft ueber der Karte
+            "rollbalken": rb, "uebereinander": True,                        # immer gestapelt (A3)
+            "breite": breite, "hoehe": hoehe}                               # die Eingabe zurueck
 
 
 MAPS = [
@@ -10544,6 +10559,21 @@ class NebelseetalApp:
         """Mausrad im Inhaltsbereich — schuetzt sich selbst, falls noch kein Rollbereich da ist."""
         if self._overlay_offen():                                      # Ingame-Dialog ist offen
             return                                                     # dann rollt der Inhalt NICHT darunter weg
+        # A3 (Register 716): die Seite rollt in der Siedlungsansicht nicht mehr - der Rollkasten
+        # unter der Karte rollt. Liegt der Zeiger darueber, rollt DIESER (sonst muesste man den
+        # schmalen Rollbalken ziehen).
+        spalte = getattr(self, "_spalte_leinwand", None)               # Rollkasten der Ansicht
+        if spalte is not None:                                         # gibt es eine Spalte
+            try:
+                if spalte.winfo_exists() and spalte.winfo_ismapped():  # sie lebt und ist sichtbar
+                    x0 = spalte.winfo_rootx()                          # linke Kante auf dem Schirm
+                    y0 = spalte.winfo_rooty()                          # obere Kante auf dem Schirm
+                    if (x0 <= ereignis.x_root <= x0 + spalte.winfo_width()
+                            and y0 <= ereignis.y_root <= y0 + spalte.winfo_height()):
+                        spalte.yview_scroll(int(-ereignis.delta / 120), "units")   # Kasten rollt
+                        return                                         # die Seite bleibt stehen
+            except tk.TclError:                                        # Flaeche ist weg
+                pass
         try:
             if self.content_canvas.winfo_exists():
                 self.content_canvas.yview_scroll(int(-ereignis.delta / 120), "units")
@@ -13283,12 +13313,13 @@ class NebelseetalApp:
         Darum wird hier genauso abgerundet, und zwar unabhaengig davon, ob das grosse Bild schon
         gebaut ist (sonst haengt das Ergebnis von der Reihenfolge ab).
         """
-        ziel = tuple(getattr(self, "_siedlungs_groesse", (0, 0)) or (0, 0))
-        breite, hoehe = int(ziel[0] or 0), int(ziel[1] or 0)
-        if breite < 64 or hoehe < 64:                                       # noch nicht gebaut
-            breite, hoehe = self._siedlungs_flaeche()
-            breite = max(64, (int(breite) // 64) * 64)                      # wie `_bauen`
-            hoehe = max(64, (int(hoehe) // 64) * 64)
+        # A3 (Register 716): NICHT `_siedlungs_groesse` lesen - die waechst waehrend des Aufbaus
+        # (gemessen 1088x192 -> 1088x768), und die Spalte bekam ihren Ausschnitt dann aus einer
+        # anderen Stelle des Panoramas als der Hintergrund dahinter (Versatz 464 statt 176).
+        # Die Inhaltsflaeche steht dagegen fest und ist die Groesse, in der das Panorama endet.
+        breite, hoehe = self._siedlungs_flaeche()                           # die Inhaltsflaeche
+        breite = max(64, (int(breite) // 64) * 64)                          # wie `_bauen`
+        hoehe = max(64, (int(hoehe) // 64) * 64)
         return hintergrund_optik.versatz(breite, hoehe)
 
     def _spalte_ton_ermitteln(self, breite: int, hoehe: int) -> None:
@@ -13321,62 +13352,45 @@ class NebelseetalApp:
         """Die Panel-Farbe der bedienbaren Bloecke: Schleier-Ton E, sonst die Skin-Farbe."""
         return str(getattr(self, "_spalte_schleier_ton", "") or self.skin["panel"])
 
-    def _spalte_kopf_kleben(self, leinwand, kopf: dict, breite: int, ton: str,
-                            rollbalken=None) -> int:
-        """F-52: Titel und Name der Siedlungskarte bleiben beim Rollen oben stehen.
+    def _spalte_kopf_bauen(self, kasten, breite: int, ton: str):
+        """F-52: der klebende Kopf als EIGENE Leinwand ueber dem Rollkasten.
 
-        Daniels Entscheidung vom 12.11.2026 (Register 538, woertlich: "Klebender Kopf: JA - der Kopf
-        der Siedlungskarte (Titel + Name, 60 px) bleibt beim Rollen stehen, der Rest rollt darunter",
-        Vorlage A4 aus Claudes Antwort Nr. 13). Am 18.11.2026 hat er den Einbau als naechsten
-        Code-Schritt gewaehlt.
+        Warum nicht im selben Canvas: Tk zeichnet Canvas-FENSTER immer ueber allen
+        Canvas-Elementen - `tag_raise` kann einen Text nicht darueber legen. Gemessen am
+        03.12.2026 (Register 716): beim Rollen schob sich die Bauauswahl ueber den Kopf.
+        Die eigene Leinwand liegt als Widget ueber der Spalten-Leinwand, bleibt beim Rollen
+        stehen und deckt alles, was darunter durchlaeuft.
 
-        Umgesetzt OHNE zweite Flaeche: der Kopf besteht schon aus Canvas-Elementen (`_spalte_bloecke`,
-        Block 1). Er bekommt eine DECKENDE Unterlage im Ton E (derselbe Ton wie die bedienbaren
-        Bloecke, damit beim Rollen nichts durch den Text scheint) und wird bei jeder Bewegung des
-        Rollbalkens auf die Oberkante des SICHTBAREN Bereichs gesetzt (`canvasy(0)`). Die Unterlage
-        und die Texte werden danach nach vorn gestellt, sonst schoebe der rollende Inhalt darueber.
-
-        Eingabe: `leinwand` (die Spalten-Leinwand), `kopf` (Block 1 aus `_spalte_bloecke`, mit `feld`
-        und `items`), `breite` (Spaltenbreite), `ton` (Ersatzfarbe E), `rollbalken` (oder None).
-        Rueckgabe: die gemessene Kopfhoehe in Pixeln - sie steht fuer die Pruefdatei in
-        `self._klebekopf_hoehe` und wird ins Register eingetragen.
+        Eingabe: `kasten` (Rahmen des Rollkastens), `breite`, `ton` (Ersatzfarbe E).
+        Rueckgabe: die Leinwand mit der DECKENDEN Unterlage (Tag `klebekopf_unterlage`).
         """
-        feld = kopf.get("feld") or (0, 0, int(breite), SIEDLUNGS_KOPF_HOEHE)   # Block 1
-        # F-52 nennt 60 px; ist der gemessene Block hoeher, gilt die MESSUNG (kein Abschneiden).
-        hoehe = max(SIEDLUNGS_KOPF_HOEHE, int(feld[3]))
-        unterlage = leinwand.create_rectangle(0, 0, int(breite), hoehe, fill=ton,
-                                             outline="", tags=("klebekopf_unterlage",))
-        texte = list(kopf.get("items") or [])                                # die Kopf-Texte
-        teile = [unterlage] + texte                                          # Unterlage zuerst
-        zustand = {"versatz": 0}                                            # bisherige Verschiebung
+        leinwand = tk.Canvas(kasten, width=int(breite), height=SIEDLUNGS_KOPF_HOEHE,
+                             bg=ton, highlightthickness=0, bd=0)        # Kopf-Kasten
+        leinwand.create_rectangle(0, 0, int(breite), SIEDLUNGS_KOPF_HOEHE, fill=ton, outline="",
+                                  tags=("klebekopf_unterlage",))        # deckende Unterlage
+        leinwand.place(x=0, y=0)                                        # Oberkante des Kastens
+        # `Canvas.lift` ist in Tkinter `tag_raise` (Elemente, keine Widgets) - darum der direkte
+        # Tk-Aufruf: das WIDGET Kopf-Leinwand ueber seine Geschwister heben.
+        leinwand.tk.call("raise", str(leinwand))                         # ueber der Spalten-Leinwand
+        return leinwand
 
-        def _nachziehen(_ereignis=None):
-            """Setzt Kopf und Unterlage auf die Oberkante des sichtbaren Bereichs."""
-            ziel = int(round(float(leinwand.canvasy(0))))                     # Oberkante in Leinwand-y
-            delta = ziel - zustand["versatz"]                                # noetige Verschiebung
-            if delta:                                                        # nur bei Aenderung
-                for teil in teile:                                           # Unterlage und Texte
-                    leinwand.move(teil, 0, delta)                            # gemeinsam verschieben
-                zustand["versatz"] = ziel                                    # Versatz merken
-            for teil in teile:                                               # Reihenfolge halten
-                try:
-                    leinwand.tag_raise(teil)                                 # ueber den rollenden Inhalt
-                except tk.TclError:                                          # Flaeche schon weg
-                    return                                                   # nichts mehr zu tun
+    def _spalte_kopf_hoehe(self, leinwand, block: dict) -> int:
+        """Setzt den Kopf auf die GEMESSENE Blockhoehe (F-52: nie unter 60 px).
 
-        if rollbalken is not None:                                           # Rollen ueber den Balken
-            def _bei_rollen(erste, letzte):
-                """Rollbalken weiterstellen UND den Kopf nachziehen (ein Weg, kein zweiter)."""
-                rollbalken.set(erste, letzte)                                # Balken wie bisher
-                _nachziehen()                                                # Kopf mitnehmen
-
-            leinwand.configure(yscrollcommand=_bei_rollen)                   # EINE Rollstelle
-        leinwand.bind("<Configure>", lambda _e: _nachziehen(), add="+")      # bei Groessenaenderung
-        _nachziehen()                                                        # Startzustand setzen
-        self._klebekopf_items = teile                                        # fuer die Pruefdatei
+        Block 1 der Textbloecke wird in DIESE Leinwand gezeichnet; seine Feldhoehe ist die
+        gemessene Hoehe (Unterkante der Texte plus Innenabstand). Rueckgabe: die Hoehe, die
+        `self._klebekopf_hoehe` fuellt und die Pruefdatei nachliest.
+        """
+        feld = block.get("feld") or (0, 0, 0, SIEDLUNGS_KOPF_HOEHE)     # Block 1
+        hoehe = max(SIEDLUNGS_KOPF_HOEHE, int(feld[3]))                 # nie unter 60 px
+        leinwand.configure(height=hoehe)                                # Leinwand auf Mass
+        unterlage = leinwand.find_withtag("klebekopf_unterlage")        # die Unterlage
+        if unterlage:                                                   # auf die neue Hoehe ziehen
+            leinwand.coords(unterlage[0], 0, 0, int(feld[2]), hoehe)
         return hoehe
 
-    def _spalte_bloecke(self, leinwand, siedlung, karte, breite: int, nahrungssperre: str = ""):
+    def _spalte_bloecke(self, leinwand, siedlung, karte, breite: int, nahrungssperre: str = "",
+                        kopf_leinwand=None):
         """A-10: die FUENF Textbloecke der Spalte als Canvas-Elemente (`create_text`).
 
         Claudes Antwort Nr. 12, Abschnitt B1: Text, Zahl und Erklaerung kommen auf die Leinwand,
@@ -13393,16 +13407,23 @@ class NebelseetalApp:
         textbreite = breite - 2 * rand
         bloecke = []
         zustand = {"y": rand}
+        # F-52 (Register 716): der Kopf wird in seine EIGENE Leinwand gezeichnet - sie liegt als
+        # Widget ueber dem Rollkasten und bleibt beim Rollen stehen.
+        kopf_lw = kopf_leinwand if kopf_leinwand is not None else leinwand
 
-        def _text(y, inhalt, farbe, font, luft: int = 0):
-            """Einen Canvas-Text setzen und die gemessene Unterkante zurueckgeben."""
-            item = leinwand.create_text(rand, y, text=inhalt, anchor=tk.NW, fill=farbe,
-                                        font=font, width=textbreite, justify=tk.LEFT)
+        def _text(y, inhalt, farbe, font, luft: int = 0, flaeche=None):
+            """Einen Canvas-Text setzen und die gemessene Unterkante zurueckgeben.
+
+            `flaeche` ist die Leinwand, auf die gezeichnet wird - ohne Angabe die Spalten-Leinwand.
+            """
+            ziel = leinwand if flaeche is None else flaeche                  # Ziel-Leinwand
+            item = ziel.create_text(rand, y, text=inhalt, anchor=tk.NW, fill=farbe,
+                                    font=font, width=textbreite, justify=tk.LEFT)
             try:
-                leinwand.update_idletasks()                                 # bbox braucht die Schrift
+                ziel.update_idletasks()                                     # bbox braucht die Schrift
             except tk.TclError:
                 pass
-            kasten = leinwand.bbox(item) or (rand, y, rand + textbreite, y + 18)
+            kasten = ziel.bbox(item) or (rand, y, rand + textbreite, y + 18)
             return item, int(kasten[3]) + int(luft)
 
         def _feld(start, ende):
@@ -13417,11 +13438,12 @@ class NebelseetalApp:
         # ---- Block 1: Kopf (Titel und Name) ----
         start = zustand["y"]
         items = []
-        item, y = _text(start, "Siedlungskarte", SPALTE_GOLD, ("Blackletter", -20, "bold"))
+        item, y = _text(start, "Siedlungskarte", SPALTE_GOLD, ("Blackletter", -20, "bold"),
+                        flaeche=kopf_lw)                                    # Titel in die Kopf-Leinwand
         items.append(item)
         item, y = _text(y + 4, "%s - %s" % (str(getattr(siedlung, "name", "")),
                                             str(karte.get("typ_name") or "")),
-                        SPALTE_CREME, ("Arial", -13))
+                        SPALTE_CREME, ("Arial", -13), flaeche=kopf_lw)      # Name darunter
         items.append(item)
         _merken("kopf", start, items, y)
         zustand["y"] = y + 3 * rand
@@ -13502,7 +13524,7 @@ class NebelseetalApp:
         return bloecke, zustand["y"]
 
     def _spalte_schleier_bauen(self, leinwand, bloecke, rahmen, y_widget: int, hoehe_fenster: int,
-                              gespalten: bool) -> None:
+                              gespalten: bool = False) -> None:
         """A-10: das Panorama mit eingerechneten Schleiern hinter die Spalte legen.
 
         Zwei Durchgaenge wie in Claudes Antwort Nr. 12 (B3): die Texte stehen schon, ihre `bbox` ist
@@ -13556,11 +13578,9 @@ class NebelseetalApp:
             leinwand.create_image(0, 0, anchor=tk.NW, image=bild, tags=("schleier",))
             leinwand.tag_lower("schleier")                                   # ganz nach hinten
             leinwand.image = bild                                            # Referenz halten
-            if gespalten:                                                    # nebeneinander: Spalte rollt
-                leinwand.configure(scrollregion=leinwand.bbox("all"))
-            else:                                                            # gestapelt: waechst mit
-                leinwand.configure(height=max(200, unten),
-                                   scrollregion=leinwand.bbox("all"))
+            # A3 (Register 716): der Rollkasten hat eine FESTE Hoehe - der Inhalt waechst nicht
+            # mehr in die Seite hinein, sondern rollt innen; die Seite selbst rollt nie.
+            leinwand.configure(scrollregion=leinwand.bbox("all"))
             leinwand._schleier_fertig = True
         except tk.TclError:                                                  # Flaeche weg
             return
@@ -13608,68 +13628,87 @@ class NebelseetalApp:
         # 80-Prozent-Schleier EINGERECHNET sind (Claudes Antwort Nr. 12, Abschnitte A und B).
         # Der Ortsbestand behaelt seine eigene deckende Flaeche (#1B2A2F, B5), die bedienbaren
         # Bloecke (Bauauswahl, Dorfuebersicht) bleiben Widgets auf der Ersatzfarbe E (Abschnitt D).
-        _karte_px = int(_masse.get("karte") or 588)
-        _gespalten = not _masse.get("uebereinander")
-        _hoehe = max(200, int(_masse.get("hoehe") or 589))
-        if _gespalten:                                                      # Spalte links
-            # F-57: `spalte` = W - rb - Karte. Der Rollbalken steht NEBEN der Leinwand und fuellt
-            # den Rest bis zur Karte - darum keine zweite Abzugsrechnung mehr.
-            _spalte_breite = max(200, int(_masse.get("spalte") or 433))
-        else:                                                               # schmales Fenster
-            _spalte_breite = max(200, int(_masse.get("spalte") or 615)
-                                 - int(_masse.get("rollbalken") or SIEDLUNGS_ROLLBALKEN_ERWARTET))
+        # A3 (Daniel 02.12.2026, Register 716): "Die karte auf der man baut sollte mittig sitzen."
+        # Weg 1 ist gebaut: die Karte steht oben MITTIG im Inhalt, die Info-Spalte liegt darunter
+        # in einem eigenen Rollkasten. Eine Nebeneinander-Fassung gibt es nicht mehr; die Breite
+        # des Rollkastens kommt aus `siedlungs_masse` (`spalte` = Inhaltsbreite minus Rollbalken).
+        _karte_px = int(_masse.get("karte") or 588)                         # Kartenkante in px
+        _hoehe_spalte = max(120, int(_masse.get("spalte_hoehe") or 190))    # Hoehe des Rollkastens
+        _spalte_breite = max(200, int(_masse.get("spalte") or 1037))        # Breite der Leinwand
         self._spalte_breite = _spalte_breite                                # fuer Pruefdatei/Masse
+        self._spalte_hoehe_sicht = _hoehe_spalte                            # sichtbare Rollhoehe
         _text_breite = _spalte_breite - 24                                  # Umbruch der Widgets
-        _reihe = tk.Frame(self.content, bg=self.skin["bg"])
-        # A3 (Daniel 02.12.2026): "Die karte auf der man baut sollte mittig sitzen." Darum fuellt die
-        # Reihe die volle Breite, und die Karte bekommt den freien Rest und wird darin zentriert.
-        _reihe.pack(fill=tk.X)
-        if _gespalten:                                                      # Spalte links
-            _spalte_halter = _reihe
-        else:                                                               # Karte oben, Spalte unten
-            _oben = tk.Frame(_reihe, bg=self.skin["bg"])
-            _oben.pack(fill=tk.X, expand=True)                              # A3: Karte mittig oben
-            _spalte_halter = tk.Frame(_reihe, bg=self.skin["bg"])
-            _spalte_halter.pack(anchor=tk.W, pady=(SIEDLUNGS_LUFT, 0))
-        _leinwand = tk.Canvas(_spalte_halter, width=_spalte_breite, height=_hoehe,
-                              bg=self.skin["bg"], highlightthickness=0, bd=0)
-        _leinwand.pack(side=tk.LEFT, anchor=tk.N)
-        if _gespalten:                                                      # eigener Rollbalken
-            _rollbalken = tk.Scrollbar(_spalte_halter, orient=tk.VERTICAL, command=_leinwand.yview)
-            _leinwand.configure(yscrollcommand=_rollbalken.set)
-            _rollbalken.pack(side=tk.LEFT, anchor=tk.N, fill=tk.Y)
-            self._spalte_rollbalken = _rollbalken
-        self._spalte_leinwand = _leinwand
+        _reihe = tk.Frame(self.content, bg=self.skin["bg"])                 # Geruest der Ansicht
+        _reihe.pack(fill=tk.BOTH, expand=True)                              # A3: fuellt die Flaeche
+        # A3: die Karte bekommt oben und unten GLEICH viel Luft - der Rest des Geruests wird
+        # halbiert (`KOPF` + `LUFT` der Formel). Damit steht sie senkrecht mittig.
+        _kartenluft = max(0, (int(_masse.get("hoehe") or 785)
+                              - int(_masse.get("spalte_hoehe") or 190) - _karte_px) // 2)
+        _oben = tk.Frame(_reihe, bg=self.skin["bg"])                        # Block der Karte
+        _oben.pack(fill=tk.BOTH, expand=True, pady=(_kartenluft, 0))        # A3: Karte mittig oben
+        _spalte_halter = tk.Frame(_reihe, bg=self.skin["bg"], height=_hoehe_spalte)
+        _spalte_halter.pack(fill=tk.X, anchor=tk.W)                         # Streifen unter der Karte
+        _spalte_halter.pack_propagate(False)                                # feste Hoehe, waechst nicht
+        _kasten = tk.Frame(_spalte_halter, bg=self.skin["bg"])              # Leinwand + Rollbalken
+        _kasten.pack(anchor=tk.CENTER)                                      # A3: mittig unter der Karte
+        _leinwand = tk.Canvas(_kasten, width=_spalte_breite, height=_hoehe_spalte,
+                              bg=self.skin["bg"], highlightthickness=0, bd=0)  # Inhalt des Kastens
+        _leinwand.pack(side=tk.LEFT, anchor=tk.N)                           # links, volle Hoehe
+        # F-52 (Register 715): der Rollbalken ist IMMER da und steht VOR dem Inhalt - der
+        # Klebekopf haengt an ihm und zieht bei jeder Bewegung nach. Ohne ihn klebte nichts.
+        _rollbalken = tk.Scrollbar(_kasten, orient=tk.VERTICAL, command=_leinwand.yview)
+        _leinwand.configure(yscrollcommand=_rollbalken.set)                 # eine Rollstelle
+        _rollbalken.pack(side=tk.LEFT, anchor=tk.N, fill=tk.Y)              # rechts neben der Leinwand
+        self._spalte_rollbalken = _rollbalken                               # fuer Pruefdatei
+        self._spalte_leinwand = _leinwand                                   # fuer Pruefdatei
         # Die Ersatzfarbe E der bedienbaren Bloecke MUSS vor ihnen feststehen (Antwort Nr. 12, D).
-        self._spalte_ton_ermitteln(_spalte_breite, min(_hoehe, 640))
-        _panel = self._panel_ton()
+        self._spalte_ton_ermitteln(_spalte_breite, min(_hoehe_spalte, 640))
+        _panel = self._panel_ton()                                          # Ton der Widgets
         # Die Wache `test_spieltest1_befunde` verlangt, dass die Sperre HIER gefragt wird
         # (eine Rechenstelle, nicht vier) - darum wird der Text an die Bloecke uebergeben.
-        _nahrungssperre_text = self._nahrungssperre(siedlung)
+        _nahrungssperre_text = self._nahrungssperre(siedlung)               # Text der Sperre
+        # F-52 (Daniel 12.11.2026, Register 538/669): Titel und Name bleiben beim Rollen oben
+        # stehen. Der Kopf ist eine EIGENE Leinwand ueber dem Rollkasten (Register 716) - seine
+        # Hoehe wird GEMESSEN (Block 1), 60 px ist die Untergrenze.
+        _kopf_leinwand = self._spalte_kopf_bauen(_kasten, _spalte_breite, _panel)   # Kopf-Leinwand
         _bloecke, _y_widget = self._spalte_bloecke(_leinwand, siedlung, karte, _spalte_breite,
-                                                  _nahrungssperre_text)
-        # F-52 (Daniel 12.11.2026, Register 538): Titel und Name bleiben beim Rollen oben stehen.
-        # Die Hoehe wird GEMESSEN (block 1 der Bloecke), nicht geschaetzt; 60 px ist die Untergrenze.
-        self._klebekopf_hoehe = self._spalte_kopf_kleben(
-            _leinwand, _bloecke[0], _spalte_breite, _panel,
-            _rollbalken if _gespalten else None)
+                                                  _nahrungssperre_text,
+                                                  kopf_leinwand=_kopf_leinwand)   # fuenf Textbloecke
+        self._klebekopf_hoehe = self._spalte_kopf_hoehe(_kopf_leinwand, _bloecke[0])
+        self._kopf_leinwand = _kopf_leinwand                                # fuer Pruefdatei
+        self._klebekopf_items = ([_kopf_leinwand.find_withtag("klebekopf_unterlage")[0]]
+                                 + list(_bloecke[0]["items"]))              # fuer Pruefdatei
         # Die bedienbaren Bloecke: EIN Rahmen im Ton E, darin Bauauswahl und Dorfuebersicht.
-        spalte = tk.Frame(_leinwand, bg=_panel)
-        _leinwand.create_window((0, _y_widget), window=spalte, anchor=tk.NW, width=_spalte_breite)
-        spalte.bind("<Configure>", lambda _e: _leinwand.configure(
-            scrollregion=_leinwand.bbox("all")))
-        self._spalte_frame = spalte
+        spalte = tk.Frame(_leinwand, bg=_panel)                             # Widget-Rahmen
+        _fensteritem = _leinwand.create_window((0, _y_widget), window=spalte, anchor=tk.NW,
+                                               width=_spalte_breite)        # als Canvas-Fenster
+
+        def _fenster_hoehe(_ereignis=None):
+            """Gibt dem Canvas-Fenster die WUNSCHhoehe des Rahmens.
+
+            Ein Canvas-Fenster ausserhalb des Sichtbereichs wird von Tk nicht zugeordnet und
+            meldet 1 x 1 px (gemessen Register 711: die Dorfuebersicht mass 1 px). Die Hoehe wird
+            darum aus `winfo_reqheight` gesetzt - die Wunschhoehe kennt Tk auch ohne Zuordnung.
+            """
+            try:
+                spalte.update_idletasks()                                   # Tk rechnet die Wunschhoehe
+                _leinwand.itemconfigure(_fensteritem,
+                                        height=max(1, int(spalte.winfo_reqheight())))
+                _leinwand.configure(scrollregion=_leinwand.bbox("all"))     # Rollweg nachziehen
+            except tk.TclError:                                             # Flaeche ist weg
+                pass
+
+        spalte.bind("<Configure>", _fenster_hoehe)                          # bei jeder Aenderung
+        _leinwand.after_idle(_fenster_hoehe)                                # und einmal sofort
+        _leinwand.after_idle(lambda: _leinwand.after_idle(_fenster_hoehe))  # nach dem Aufbau
+        self._spalte_frame = spalte                                         # fuer Pruefdatei
         self._spalte_bloecke_merken = (_bloecke, spalte)                    # fuer Pruefdatei
         _leinwand.after_idle(lambda: self._spalte_schleier_bauen(_leinwand, _bloecke, spalte,
-                                                                 _y_widget, _hoehe, _gespalten))
-        # Die Karte steht rechts neben der Spalte (F-47) und wird HIER gezeichnet: sie braucht die
-        # volle Hoehe, damit alle 100 Felder ohne Rollen sichtbar sind. Bei "uebereinander" liegt
-        # sie oben im Geruest, die Spalte darunter.
-        kartenblock = _oben if not _gespalten else tk.Frame(_reihe, bg=self.skin["bg"])
-        if _gespalten:
-            # A3: der Kartenblock bekommt den freien Rest der Reihe und zentriert die Karte darin.
-            kartenblock.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
-        self._zeichne_siedlungskarte(siedlung, karte, eltern=kartenblock,
+                                                                 _y_widget, _hoehe_spalte))
+        # Die Karte steht UEBER dem Rollkasten und wird HIER gezeichnet: sie braucht die volle
+        # Hoehe, damit alle 100 Felder ohne Rollen sichtbar sind. Im Block `_oben` zentriert
+        # `_zeichne_siedlungskarte` sie (anchor CENTER, expand=True) - also mittig in der Flaeche.
+        self._zeichne_siedlungskarte(siedlung, karte, eltern=_oben,
                                      zelle=int(_masse.get("feld") or 64))
         info = tk.Frame(spalte, bg=_panel, highlightbackground="#5D4037",
                         highlightthickness=1)

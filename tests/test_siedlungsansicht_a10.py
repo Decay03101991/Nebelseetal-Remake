@@ -201,8 +201,14 @@ def fenster():
               list(leinwand.find_withtag("schleier")) == [bilder[0]],
               str(list(leinwand.find_withtag("schleier"))))
     # 2. Die fuenf Textbloecke sind Canvas-Elemente
+    # Register 716: der Kopf (Titel und Name) steht seit dem 03.12.2026 auf einer EIGENEN
+    # Leinwand ueber dem Rollkasten - Tk zeichnet Canvas-Fenster immer ueber Canvas-Elementen.
+    # Fuer die Textpruefung gehoeren beide Leinwaende zusammen.
+    kopf = getattr(app, "_kopf_leinwand", None)
     texte = [leinwand.itemcget(i, "text") for i in leinwand.find_all()
              if leinwand.type(i) == "text"]
+    if kopf is not None:
+        texte += [kopf.itemcget(i, "text") for i in kopf.find_all() if kopf.type(i) == "text"]
     zusammen = " | ".join(texte)
     for anfang in ("Siedlungskarte", "W\u00e4hle ein Feld auf der Karte", "Ortsbestand dieser Siedlung",
                    "Zum Vergleich das ganze Reich", "Vorteil:", "Sumpf ist nicht bebaubar"):
@@ -234,6 +240,10 @@ def fenster():
         for block in gefunden:
             if block.get("deckend"):
                 deckend += 1
+                continue
+            if block["name"] == "kopf":
+                # Register 716: der Kopf hat seine EIGENE Leinwand mit deckender Unterlage - er
+                # liegt nicht mehr auf der Spalten-Leinwand und hat darum kein Schleierfeld.
                 continue
             kaesten = [leinwand.bbox(i) for i in block["items"] if leinwand.bbox(i)]
             if not kaesten:
