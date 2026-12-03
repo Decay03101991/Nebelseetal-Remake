@@ -1,9 +1,9 @@
-NEBELSEETAL REMAKE - OEFFENTLICHE WINDOWS-TESTVERSION V_0.0.8
+NEBELSEETAL REMAKE - OEFFENTLICHE WINDOWS-TESTVERSION V_0.0.9
 (kein fertiges Spiel - eine Vorabversion zum Ausprobieren und Fehlersammeln)
 Stand: 03.12.2026
 
 1. Den gesamten ZIP-Inhalt in einen NEUEN, leeren Ordner entpacken.
-2. Nebelseetal_Pre_Release_V_0.0.8.exe per Doppelklick starten. Python ist nicht noetig.
+2. Nebelseetal_Pre_Release_V_0.0.9.exe per Doppelklick starten. Python ist nicht noetig.
 3. Beim ersten Start ein EIGENES Passwort festlegen und gut notieren.
    Gespeichert wird nur ein Pruefwert davon, nie das Passwort selbst.
 4. Danach eine neue Partie beginnen: Siedlung gruenden, Berater oeffnen.
@@ -14,9 +14,10 @@ WICHTIG
 - Eigener Speicherordner: %LOCALAPPDATA%\Nebelseetal_Remake\Demo
   (Passwort vergessen? Datei tor.json dort loeschen, Spielstand bleibt.)
 - KEINE ADMIN-FUNKTIONEN in dieser Fassung.
-- NEU in dieser Fassung: die Siedlungskarte steht MITTIG oben, die Infos liegen
-  in einem eigenen Rollkasten gleicher Breite darunter. Titel und Name bleiben
-  beim Rollen oben stehen; das Mausrad rollt den Kasten.
+- NEU in dieser Fassung (Kampfregel 2, Fluchtformel): faellt eine Seite unter die
+  Haelfte ihrer Nahkaempfer, wuerfelt sie - bei Erfolg zieht sich die GANZE Armee
+  zurueck und steht nach der Schlacht wieder zur Verfuegung. Im Kampfbericht steht
+  die Zeile "Flucht: ...". Ein Drachenkampf ist ausgenommen (eigene Schwellen).
 - Die GESTALTUNG ist noch nicht fertig: im Dezember werden 18 Bilddateien
   und sechs neue Haus-Wappen nachgeliefert. Bis dahin zeichnet das Spiel an
   diesen Stellen eine gezeichnete Ersatzflaeche - es fehlt Aussehen, keine

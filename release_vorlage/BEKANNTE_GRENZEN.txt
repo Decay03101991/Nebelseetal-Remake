@@ -1,5 +1,5 @@
 NEBELSEETAL REMAKE - TESTGRENZEN UND DATENSCHUTZ
-Stand: 03.12.2026 | Version V_0.0.8 | achte veroeffentlichte Vorabversion
+Stand: 03.12.2026 | Version V_0.0.9 | neunte veroeffentlichte Vorabversion
 
 WAS SCHON GEHT
 - Siedlungen gruenden und ausbauen, Rohstoffe, Waren, Werkstaetten, Handel

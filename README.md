@@ -7,7 +7,7 @@
 **Ein Einzelspieler-Remake des historischen Browserspiels Nebelseetal.** Läuft lokal, offline,
 kostenlos. Windows-Testversion als `.exe`, kein Python nötig.
 
-> **Dies ist eine Vorabversion** (`V_0.0.8`, 03.12.2026). Sie ist zum Ausprobieren und Fehlersammeln
+> **Dies ist eine Vorabversion** (`V_0.0.9`, 03.12.2026). Sie ist zum Ausprobieren und Fehlersammeln
 > gedacht, nicht als fertiges Spiel. Was fehlt, steht ehrlich unter [Bekannte Grenzen](#bekannte-grenzen).
 > **Die Gestaltung ist noch nicht fertig:** im Dezember werden 18 Bilddateien und sechs neue
 > Haus-Wappen nachgeliefert — bis dahin zeichnet das Spiel an diesen Stellen gezeichnete
@@ -35,10 +35,10 @@ Ausführlicher: [Die offizielle Erklärung](SPIEL_ERKLAERUNG.md) · [Die Chronik
 
 ## Diese Version herunterladen und starten
 
-1. Im Bereich **Releases** das Paket `Nebelseetal_Pre_Release_V_0.0.8.zip` herunterladen (rund 101 MB,
-   direkt: [V_0.0.8](https://github.com/Decay03101991/Nebelseetal-Remake/releases/tag/v_0.0.8)).
+1. Im Bereich **Releases** das Paket `Nebelseetal_Pre_Release_V_0.0.9.zip` herunterladen (rund 101 MB,
+   direkt: [V_0.0.9](https://github.com/Decay03101991/Nebelseetal-Remake/releases/tag/v_0.0.9)).
 2. ZIP-Inhalt in einen **neuen leeren Ordner** entpacken (nicht in einen Windows-geschützten Ordner).
-3. `Nebelseetal_Pre_Release_V_0.0.8.exe` per Doppelklick starten. Python ist nicht nötig.
+3. `Nebelseetal_Pre_Release_V_0.0.9.exe` per Doppelklick starten. Python ist nicht nötig.
 4. Beim ersten Start ein **eigenes Passwort** festlegen und notieren — es bleibt lokal auf dem Rechner.
 5. Spielen. Fehler bitte nach `FEHLER_MELDEN.txt` (liegt im ZIP) notieren.
 
@@ -117,7 +117,7 @@ daraus hervorgegangene, offizielle Pre-Release-Stand.
 ## Bekannte Grenzen
 
 - **Vorabversion.** Kein fertiges Spiel, keine Kompatibilitätszusage.
-- **Stand dieser Fassung:** 03.12.2026, Prüfstand **240 von 240 grün** (12.408 Prüfungen, 0 Fehler).
+- **Stand dieser Fassung:** 03.12.2026, Prüfstand **241 von 241 grün** (12.731 Prüfungen, 0 Fehler).
 - **Die Gestaltung folgt im Dezember:** 18 Bilddateien (Kopfbänder, Kennzeichen, Rahmen,
   Hintergründe, zwei Ladebilder, drei Portraits, drei Wappen, zwei Leisten-Endstücke) und sechs neue
   Haus-Wappen. Sollwerte: `data/bildpaket_dezember.json`, Bestellliste `docs/BILDPAKET_DEZEMBER_2026.md`.
