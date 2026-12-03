@@ -34,7 +34,8 @@ Siedlungs-Wachen gruen. Bericht: `docs/audits/A3_KARTE_MITTIG_20261203.md`.
    Quell-ZIP, Release per REST - wie bei 0.0.7.
 3. **Daniels Sichtpruefung** der neuen Anordnung; offene Stellschraube ist die Hoehe des
    Kastens (`SIEDLUNGS_SPALTE_UNTER_MIN`, 190 px) - mehr Hoehe kostet Feldgroesse.
-4. **Alle acht Kampfregeln sind gebaut** - Regel 2 heute (Register 719), Regel 4 und 6 schon am 05./06.11.2026 (Register 724 berichtigt meine falsche Aussage "noch offen"). **Naechste Spielarbeit (nicht Doku, nicht Release):** das **Handelsabkommen als eigener Vertragstyp** (README, Bekannte Grenzen) und danach die Gestaltung, sobald Daniels Lieferungen da sind.
+4. **Alle acht Kampfregeln sind gebaut.** Auch das **Handelsabkommen** ist gebaut (`diplomatie.VERTRAGSARTEN`, Wache `test_diplomatie_vertraege`) - meine frueheren Angaben "noch offen" waren falsch (Register 724).
+5. **NAECHSTER BLOCK (freigegeben 18.11.2026, Register 725):** die drei restlichen Schritte des Weltkarten-Konzepts - **(a) die zwei Schnappschuss-Regeln** (Marsch behaelt seinen Startpunkt, Rueckkehr an die aktuelle Position; springt das Ziel, trifft der Angriff das FELD und meldet "Ziel verzogen"), **(b) die Portalversetzung einer Siedlung** (`Settlement` traegt die Position, die Innensicht haengt nicht an x/y), **(c) die Fruehwarnung** (Sichtradius und Anzeige). Schritt 1 (Spionage) ist gebaut. Nach Daniels Regel 723: **diese drei zusammen, EIN Release am Ende.**
 5. **Neue Arbeitsregel (Daniel 03.12.2026, Register 723):** erst ein ganzer Block, dann ein Release - nicht je Schnitt. Bis zum naechsten Release wird gesammelt und am Spiel gearbeitet.
 6. **Ressourcenleiste** bleibt gezeichnet, bis Daniels Design kommt; Dezember-Bildpaket 0 von 18.
 
